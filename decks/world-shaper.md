@@ -6,7 +6,7 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 1 (Crop Rotation)
 - **Bracket:** 3 (one Game Changer; Planetary Annihilation is borderline mass land denial)
-- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18)
+- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29)
 
 ## Commander (1)
 1 Hearthhull, the Worldseed
@@ -87,6 +87,7 @@
 1 Cinder Glade
 1 Command Tower
 1 Dakmor Salvage
+1 Echoing Deeps
 1 Escape Tunnel
 1 Eumidian Hatchery
 1 Evolving Wilds
@@ -94,7 +95,6 @@
 1 Festering Thicket
 1 Jund Panorama
 1 Karplusan Forest
-1 Llanowar Wastes
 1 Lotus Field
 1 Maestros Theater
 1 Mountain Valley
@@ -145,3 +145,4 @@
   - +Ramunap Ruins / −Mountain
   - +Juri, Master of the Revue / −Retreat to Hagra (owned, from the loose pile)
   - +Bojuka Bog / −Swamp (owned, from the loose pile)
+- 2026-11-29 — +Echoing Deeps / −Llanowar Wastes (bought): enters as a copy of any land card in a graveyard, so it is a second Lotus Field or Bojuka Bog, and Crop Rotation can fetch it right after its own sacrifice. Llanowar Wastes only fixed green and black, the two deepest colours; all 14 basics stay for the 15 cards that fetch only basics.

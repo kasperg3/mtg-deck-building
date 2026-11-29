@@ -269,7 +269,7 @@
             "title": "Tips",
             "points": [
               "Zuran Orb and Sylvan Safekeeper cost nothing and work at instant speed: sacrifice in response to land destruction, or on an opponent's turn when the drain finishes someone. Undergrowth Recon brings a land back on your upkeep.",
-              "Lotus Field sacrifices two lands when it enters; play it when Hearthhull is at 8+ or a replay engine is out. Crop Rotation ({G}, instant) can fetch it, Ramunap Ruins, or Bojuka Bog to exile a graveyard in response.",
+              "Lotus Field sacrifices two lands when it enters; play it when Hearthhull is at 8+ or a replay engine is out. Crop Rotation ({G}, instant) can fetch it, Ramunap Ruins, or Bojuka Bog to exile a graveyard in response. Echoing Deeps enters as a copy of any land card in a graveyard and gets its enters ability: copy Lotus Field for two more sacrifices or Bojuka Bog for a second graveyard exile. Crop Rotation sacrifices its land before it searches, so there is always something to copy.",
               "Ramunap Excavator, Conduit of Worlds and Szarel let you play lands from the graveyard, not extra lands. Extra land plays come from Azusa (two), Hearthhull, Exploration Broodship (at 3+ counters), Oracle of Mul Daya, The Gitrog Monster and Nahiri's Lithoforming.",
               "Nahiri's Lithoforming makes your lands enter tapped for the rest of the turn. Horizon Explorer makes the lands from Genesis Device, Planar Engineering, Splendid Reclamation and Undergrowth Recon enter untapped.",
               "Stationing taps your creatures, and they stay tapped until your next untap step, so they can't block. Hold Tamiyo's Safekeeping or Defend the Rider for Hearthhull: they protect it even before it is a creature, which Snakeskin Veil and Sylvan Safekeeper can't.",
@@ -546,6 +546,12 @@
       "in": "Bojuka Bog",
       "out": "Swamp",
       "why": "Back from the loose pile. The land recursion replays it, so it exiles an opponent's graveyard again and again."
+    },
+    {
+      "date": "2026-11-29",
+      "in": "Echoing Deeps",
+      "out": "Llanowar Wastes",
+      "why": "Enters as a copy of any land card in any graveyard, and the copied land's enters ability triggers: a second Lotus Field (two more land sacrifices, three mana) or a second Bojuka Bog. Crop Rotation sacrifices a land before it searches, so fetching Echoing Deeps at instant speed always has a land to copy, and the land recursion replays it as a different land each time. Llanowar Wastes only fixed green and black, the deck's two deepest colours (16 and 15 sources against red's 11); cutting it instead of a Forest keeps all 14 basics for the 15 cards that can only fetch basics."
     }
   ]
 }
