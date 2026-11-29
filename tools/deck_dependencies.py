@@ -1,25 +1,28 @@
 """What else in the deck needs a card you are about to cut?
 
 Used by verify_comparison.py on every cut (directions, deck_changes, bracket 3).
-Three checks, all read from rules text:
+It never fails a check: a cut can be meant to drop a mechanic or change what the
+deck does. It flags cuts to review, and notes smaller effects. Three checks, all
+read from rules text:
 
   references  Other cards whose text names one of the cut card's subtypes or
               its "basic" supertype ("Forest", "Desert", "Zombie", "basic land").
-              Reported when the deck ends up with fewer of them; a problem when it
+              Noted when the deck ends up with fewer of them; flagged when it
               ends up with none.
   searches    Search effects the cut card is a target for ("search your library
               for a basic land card", "up to two Forest cards"). For each one, the
               cards it can find are compared with the demand of every effect that
               can only find a subset of those cards. Cutting a target when demand is
-              already above supply is a problem: it devalues all those searchers.
+              already above supply is flagged: it devalues all those searchers.
               (World Shaper: 15 cards that can only fetch basics want about 22 of
               them and the deck runs 14, so cutting a Forest was wrong.)
   engines     Land sacrifice, landfall and mill, each as enablers and payoffs.
-              Cutting the last card on one side while the other side is still in
-              the deck is a problem; cutting from the thinner side is reported.
+              Cutting the last enabler while payoffs stay is flagged; cutting
+              from the thinner side is noted.
 
-A swap can carry "tradeoff": "<why it is acceptable>"; its problems are then
-reported as accepted instead of failing the check.
+A swap can carry "dependency_note": "<why>": an accepted cost, or a deliberate
+change of plan ("landfall is no longer the plan"). Its flags are then shown as
+explained.
 """
 
 import re
@@ -154,12 +157,12 @@ def engine_sides(card):
 
 
 def check_cut(cut, added, pool, info):
-    """Problems and notes for cutting `cut` (adding `added`), judged on `pool`:
+    """Flags and notes for cutting `cut` (adding `added`), judged on `pool`:
     the deck after the swaps, as {name: qty}. `info(name)` gives the rules text."""
-    problems, notes = [], []
+    flags, notes = [], []
     c = info(cut)
     if not c:
-        return problems, notes
+        return flags, notes
     live = {n: q for n, q in pool.items() if q > 0}
     before = dict(live)
     before[cut] = before.get(cut, 0) + 1
@@ -185,9 +188,8 @@ def check_cut(cut, added, pool, info):
             worst = (demand - supply, spec, supply, demand, sorted({m for m, _ in rivals}))
     if worst:
         _, spec, supply, demand, who = worst
-        problems.append(f"{describe(spec)}: {supply} left for {demand} wanted by {len(who)} cards "
-                        f"that can only find them ({', '.join(who)}); cut a card none of them "
-                        "can fetch instead")
+        flags.append(f"{describe(spec)}: {supply} left for {demand} wanted by {len(who)} cards "
+                        f"that can only find them ({', '.join(who)})")
 
     # references to the cut card's subtypes and basic supertype
     # ("basic" is left out when the search check above already reported it)
@@ -209,7 +211,7 @@ def check_cut(cut, added, pool, info):
             continue
         msg = f"{p} cards {n_before} -> {n_after}, named by {', '.join(deps[:8])}" \
               + (f" and {len(deps) - 8} more" if len(deps) > 8 else "")
-        (problems if n_after == 0 else notes).append(msg)
+        (flags if n_after == 0 else notes).append(msg)
 
     # engines
     # a side with one card before the cut was no engine: losing it is only a note
@@ -220,11 +222,11 @@ def check_cut(cut, added, pool, info):
         en = sum(q for n, q in live.items() if engine_sides(info(n))[eng][0])
         pay = sum(q for n, q in live.items() if engine_sides(info(n))[eng][1])
         if is_en and en == 0 and pay >= 2:
-            problems.append(f"{eng}: last enabler gone, {pay} payoffs left with nothing to trigger them")
+            flags.append(f"{eng}: last enabler gone, {pay} payoffs left with nothing to trigger them")
         elif is_pay and pay == 0 and en:
             notes.append(f"{eng}: the deck's only payoff, {en} enabler(s) left without it")
         elif is_en and en < pay:
             notes.append(f"{eng}: cuts an enabler from the thinner side ({en} enablers, {pay} payoffs)")
         elif is_pay and pay < en and not is_en:
             notes.append(f"{eng}: cuts a payoff from the thinner side ({pay} payoffs, {en} enablers)")
-    return problems, notes
+    return flags, notes

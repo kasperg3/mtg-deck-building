@@ -24,8 +24,10 @@ Checks, per direction, with the core package applied first:
   * dependencies of every cut (directions, deck_changes, bracket3; see
     tools/deck_dependencies.py): cards that name the cut card's subtypes or
     "basic", search effects left with fewer targets than they want, and land
-    sacrifice / landfall / mill engines left without enablers or payoffs. A swap
-    with "tradeoff": "<why>" is reported as accepted instead of failing
+    sacrifice / landfall / mill engines left without enablers. These are listed
+    for review in their own section and never change the exit code: a cut may
+    be meant to drop a mechanic. "dependency_note": "<why>" on a swap marks a
+    flag as explained (an accepted cost or a change of plan)
 
 Rules text comes from one Scryfall /cards/collection call (<=75 names) and is
 cached in .cache/oracle.json, so repeat runs are offline. --offline uses only
@@ -125,6 +127,7 @@ def main():
 
     fails, warns = [], []
     seen = set()
+    dep_open, dep_explained = [], []   # dependency flags: never fail, only for review
 
     def counts(pool):
         out = {}
@@ -138,16 +141,16 @@ def main():
         for c in commanders:   # the commander counts: Spock is a Vulcan
             pool[c] = pool.get(c, 0) + 1
         for s in swaps_:
-            problems, notes = check_cut(s["out"], s["in"], pool, info)
+            flags, notes = check_cut(s["out"], s["in"], pool, info)
             head = f"{label}: -{s['out']} / +{s['in']}: "
-            for msg in problems:
+            for msg in flags:
                 if (head + msg) in seen:
                     continue
                 seen.add(head + msg)
-                if s.get("tradeoff"):
-                    warns.append(head + msg + f" (accepted: {s['tradeoff']})")
+                if s.get("dependency_note"):
+                    dep_explained.append(head + msg + f"\n      note: {s['dependency_note']}")
                 else:
-                    fails.append(head + msg + ', or say why it is acceptable in "tradeoff"')
+                    dep_open.append(head + msg)
             for msg in notes:
                 if (head + msg) not in seen:
                     seen.add(head + msg)
@@ -332,6 +335,17 @@ def main():
         print("  !", f)
     for w in warns:
         print("  ~", w)
+    if dep_open or dep_explained:
+        print()
+        print(f"=== {len(dep_open)} dependency flag(s) to review, {len(dep_explained)} explained "
+              "(cuts that weaken cards that stay; never a failure) ===")
+        for f in dep_open:
+            print("  ?", f)
+        if dep_open:
+            print('    Intended (the mechanic is meant to go) or an accepted cost? Say so in the swap\'s '
+                  '"dependency_note"; otherwise cut a card nothing depends on.')
+        for f in dep_explained:
+            print("  =", f)
     sys.exit(1 if fails else 0)
 
 

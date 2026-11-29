@@ -160,7 +160,7 @@
         "in": "Zuran Orb",
         "out": "Wastes",
         "why": "0 mana: sacrifice a land and gain 2 life. With Hearthhull at 8+ each opponent also loses 2, so any spare land becomes a drain, at instant speed and for no mana. With Sylvan Safekeeper it is one of the two free sacrifice outlets the deck is built on. Wastes was the only colourless basic in a three-colour deck.",
-        "tradeoff": "Flagged by the dependency check on 2026-11-29: 16 basics left for about 17 wanted by the basic-only fetches. Kept, because Wastes was a basic none of them wanted to find: it adds no colour, so fetching it was the worst result of every one of those cards."
+        "dependency_note": "Flagged by the dependency check on 2026-11-29: 16 basics left for about 17 wanted by the basic-only fetches. Kept, because Wastes was a basic none of them wanted to find: it adds no colour, so fetching it was the worst result of every one of those cards."
       }
     ]
   },
@@ -508,7 +508,7 @@
         "in": "Field of the Dead",
         "out": "Forest",
         "why": "Game Changer. The deck plays 28 differently named lands, so once seven are out, every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard. Crop Rotation fetches it. It replaces one of the eight Forests.",
-        "tradeoff": "Flagged by the dependency check on 2026-11-29: 15 cards can only fetch basics and want about 22, so every basic cut makes each of them weaker. Every remaining nonbasic land is a fetch, a fetch target or a utility land, so if you take Field of the Dead, cut a nonland card instead of the Forest if one can go."
+        "dependency_note": "Flagged by the dependency check on 2026-11-29: 15 cards can only fetch basics and want about 22, so every basic cut makes each of them weaker. Every remaining nonbasic land is a fetch, a fetch target or a utility land, so if you take Field of the Dead, cut a nonland card instead of the Forest if one can go."
       },
       {
         "in": "Seedborn Muse",
@@ -536,7 +536,7 @@
       "in": "Ramunap Ruins",
       "out": "Mountain",
       "why": "A red source that can pay {2}{R}{R} and sacrifice itself for 2 damage to each opponent, plus Hearthhull's drain at 8+. Ramunap Excavator, Szarel or Conduit of Worlds replay it every turn.",
-      "tradeoff": "Flagged by the dependency check on 2026-11-29 (the swap predates it): 14 basics left for about 22 wanted by the basic-only fetches. Kept for now because red is the thinnest colour and Ruins keeps a red source; when a slot opens, put a basic Mountain back for the weakest nonland card."
+      "dependency_note": "Flagged by the dependency check on 2026-11-29 (the swap predates it): 14 basics left for about 22 wanted by the basic-only fetches. Kept for now because red is the thinnest colour and Ruins keeps a red source; when a slot opens, put a basic Mountain back for the weakest nonland card."
     },
     {
       "date": "2026-11-18",
@@ -549,7 +549,7 @@
       "in": "Bojuka Bog",
       "out": "Swamp",
       "why": "Back from the loose pile. The land recursion replays it, so it exiles an opponent's graveyard again and again.",
-      "tradeoff": "Flagged by the dependency check on 2026-11-29 (the swap predates it): 14 basics left for about 22 wanted by the basic-only fetches. Kept because Bojuka Bog is the deck's only graveyard hate and Crop Rotation's best instant-speed target."
+      "dependency_note": "Flagged by the dependency check on 2026-11-29 (the swap predates it): 14 basics left for about 22 wanted by the basic-only fetches. Kept because Bojuka Bog is the deck's only graveyard hate and Crop Rotation's best instant-speed target."
     },
     {
       "date": "2026-11-29",

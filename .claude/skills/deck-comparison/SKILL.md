@@ -126,7 +126,10 @@ Rules that came out of getting this wrong:
    pick a cut, ask what in the deck **searches for it, counts it, or names its
    type** ("basic land", "Forest card", "Desert", "Vulcan", "Zombie"), and
    whether it is an **enabler or payoff of an engine** the deck runs (land
-   sacrifice, landfall, mill). Prefer a cut nothing else depends on.
+   sacrifice, landfall, mill). Prefer a cut nothing else depends on, unless
+   dropping that mechanic is the point: a direction can change what the deck
+   does, and then the dependants should go too (cut them or list them as next
+   cuts), not just lose their support.
 
 ### Search by role, never by memory
 
@@ -293,9 +296,11 @@ creatures.
    rate (see **Check cuts against EDHREC**). Record the reason in the swap's
    `why`. Then ask **what else needs it** (rule 7 under **Every direction is
    a plan**): the cards that search for it or name its subtypes, and the
-   engine side it sits on. `verify_comparison.py` checks this mechanically
-   (step 4); if a cut it flags is still the right one, say why in the swap's
-   `"tradeoff"`.
+   engine side it sits on. `verify_comparison.py` lists these mechanically
+   (step 4). For each flag, decide which it is and say so in the swap's
+   `"dependency_note"`: an accepted cost ("keeps the only red source"), or a
+   change of plan ("landfall is no longer the plan; Tireless Tracker was its
+   last payoff"). Otherwise pick a different cut.
 3. **Check each new card's interactions.** Confirm each claimed combo actually
    works by its text (e.g. moving a counter is "putting" one, so +1 effects
    apply). Drop any claim you can't confirm.
@@ -313,21 +318,24 @@ creatures.
    the stock count, and warns when the spec doesn't count win conditions at
    all.
    **Dependencies of every cut** (directions, `deck_changes`, `bracket3`;
-   `tools/deck_dependencies.py`), read from rules text:
-   - *Searches*: a cut that a search effect in the deck can find, when the
-     cards those effects can find are already fewer than they want (basics in
-     World Shaper: 14 for about 22). Fails.
+   `tools/deck_dependencies.py`), read from rules text, in their own section
+   of the output. They **never fail the check**: cutting a mechanic can be the
+   point of a direction, so a flag is a question, not an error.
+   - *Searches* (flag): a cut that a search effect in the deck can find, when
+     the cards those effects can find are already fewer than they want
+     (basics in World Shaper: 14 for about 22).
    - *References*: other cards that name the cut card's subtype or "basic"
-     ("Forest card", "Affinity for Vulcans"). Reported when there are fewer of
-     them afterwards, fails when none are left. Cards that make their own
+     ("Forest card", "Affinity for Vulcans"). A note when there are fewer of
+     them afterwards, a flag when none are left. Cards that make their own
      tokens of that type (Avenger of Zendikar's Plants) don't count, and the
      commander counts as a card in the deck.
-   - *Engines*: land sacrifice, landfall and mill enablers and payoffs. Fails
-     when the last enabler goes while 2+ payoffs stay; reported when a cut
-     comes from the thinner side. Counter engines aren't matched from text
-     (too fuzzy); count those in the ledger by hand.
-   A flagged swap that is still right carries `"tradeoff": "<why>"` and is
-   then reported as accepted instead of failing.
+   - *Engines*: land sacrifice, landfall and mill enablers and payoffs. A flag
+     when the last enabler goes while 2+ payoffs stay; a note when a cut comes
+     from the thinner side. Counter engines aren't matched from text (too
+     fuzzy); count those in the ledger by hand.
+   Every flag needs a decision before the list is final: a `"dependency_note"`
+   on the swap (accepted cost or change of plan), or a different cut. Mention
+   open flags in the review you report to the user.
    Exit code 1 blocks the commit. Add `--offline` when Scryfall is
    unreachable; it works from `.cache/oracle.json`.
    For a per-direction card list, `python3 tools/build_comparison.py
@@ -500,7 +508,7 @@ For a new comparison on an already-upgraded deck, point the spec's `deck` at
         "sections": [{"title": "Turns 1–3", "points": ["Short, concrete play tips naming the deck's cards"]}]
       },
       "swaps": [{"in": "Card In", "out": "Card Out", "why": "...", "pending": true}]   // pending: optional, recommended but not bought or applied yet
-      // any swap (core, direction, deck_changes, bracket3) may add "tradeoff": "..." — why a cut the dependency check flags is still right
+      // any swap (core, direction, deck_changes, bracket3) may add "dependency_note": "..." — why a cut the dependency check flags is fine: an accepted cost or a change of plan
     }
   ],
   "recommendation": "Which direction and why, in one or two sentences.",
