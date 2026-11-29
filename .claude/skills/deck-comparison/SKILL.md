@@ -118,6 +118,15 @@ Rules that came out of getting this wrong:
 6. **Engine cards don't outrank finishers.** When choosing between another
    payoff for an engine that already works and keeping a finisher, keep the
    finisher. More engine on top of a working engine is win-more.
+7. **A cut can weaken the cards that stay.** World Shaper runs 15 cards that
+   can only fetch basic lands (fetch lands, Harrow, Planar Engineering, Horizon
+   Explorer, …), wanting about 22 basics from the 14 in the deck. Cutting a
+   Forest for Echoing Deeps would have made every one of them worse; Llanowar
+   Wastes, a painland none of them can find, was the right slot. Before you
+   pick a cut, ask what in the deck **searches for it, counts it, or names its
+   type** ("basic land", "Forest card", "Desert", "Vulcan", "Zombie"), and
+   whether it is an **enabler or payoff of an engine** the deck runs (land
+   sacrifice, landfall, mill). Prefer a cut nothing else depends on.
 
 ### Search by role, never by memory
 
@@ -282,7 +291,11 @@ creatures.
    deck's finishers? If either is yes, cut a different card, or (for a
    finisher) make sure the direction adds one back. Check its EDHREC inclusion
    rate (see **Check cuts against EDHREC**). Record the reason in the swap's
-   `why`.
+   `why`. Then ask **what else needs it** (rule 7 under **Every direction is
+   a plan**): the cards that search for it or name its subtypes, and the
+   engine side it sits on. `verify_comparison.py` checks this mechanically
+   (step 4); if a cut it flags is still the right one, say why in the swap's
+   `"tradeoff"`.
 3. **Check each new card's interactions.** Confirm each claimed combo actually
    works by its text (e.g. moving a counter is "putting" one, so +1 effects
    apply). Drop any claim you can't confirm.
@@ -298,7 +311,24 @@ creatures.
    names`, `Extra land drops`, `Landfall payoffs`) so hand-counted numbers can't
    drift. It also fails a direction whose `Win conditions` metric is below
    the stock count, and warns when the spec doesn't count win conditions at
-   all. Exit code 1 blocks the commit. Add `--offline` when Scryfall is
+   all.
+   **Dependencies of every cut** (directions, `deck_changes`, `bracket3`;
+   `tools/deck_dependencies.py`), read from rules text:
+   - *Searches*: a cut that a search effect in the deck can find, when the
+     cards those effects can find are already fewer than they want (basics in
+     World Shaper: 14 for about 22). Fails.
+   - *References*: other cards that name the cut card's subtype or "basic"
+     ("Forest card", "Affinity for Vulcans"). Reported when there are fewer of
+     them afterwards, fails when none are left. Cards that make their own
+     tokens of that type (Avenger of Zendikar's Plants) don't count, and the
+     commander counts as a card in the deck.
+   - *Engines*: land sacrifice, landfall and mill enablers and payoffs. Fails
+     when the last enabler goes while 2+ payoffs stay; reported when a cut
+     comes from the thinner side. Counter engines aren't matched from text
+     (too fuzzy); count those in the ledger by hand.
+   A flagged swap that is still right carries `"tradeoff": "<why>"` and is
+   then reported as accepted instead of failing.
+   Exit code 1 blocks the commit. Add `--offline` when Scryfall is
    unreachable; it works from `.cache/oracle.json`.
    For a per-direction card list, `python3 tools/build_comparison.py
    comparisons/<deck>-upgrades.json --after <direction-id>` still prints it.
@@ -470,6 +500,7 @@ For a new comparison on an already-upgraded deck, point the spec's `deck` at
         "sections": [{"title": "Turns 1–3", "points": ["Short, concrete play tips naming the deck's cards"]}]
       },
       "swaps": [{"in": "Card In", "out": "Card Out", "why": "...", "pending": true}]   // pending: optional, recommended but not bought or applied yet
+      // any swap (core, direction, deck_changes, bracket3) may add "tradeoff": "..." — why a cut the dependency check flags is still right
     }
   ],
   "recommendation": "Which direction and why, in one or two sentences.",

@@ -21,6 +21,11 @@ Checks, per direction, with the core package applied first:
   * bracket3 package (swaps against the played deck): cuts in the deck, additions
     not, 100 cards, colour identity, legality, at most three Game Changers with
     every premium option, budget, and win conditions not below the current count
+  * dependencies of every cut (directions, deck_changes, bracket3; see
+    tools/deck_dependencies.py): cards that name the cut card's subtypes or
+    "basic", search effects left with fewer targets than they want, and land
+    sacrifice / landfall / mill engines left without enablers or payoffs. A swap
+    with "tradeoff": "<why>" is reported as accepted instead of failing
 
 Rules text comes from one Scryfall /cards/collection call (<=75 names) and is
 cached in .cache/oracle.json, so repeat runs are offline. --offline uses only
@@ -38,6 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_comparison import key, parse_deck  # noqa: E402
+from deck_dependencies import check_cut  # noqa: E402
 
 CACHE = ROOT / ".cache" / "oracle.json"
 UA = {"User-Agent": "mtg-deck-building/1.0", "Accept": "application/json",
@@ -56,7 +62,9 @@ TEXT_METRICS = {
 
 def load_oracle(names, offline=False):
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    todo = sorted({n for n in names if key(n) not in cache})
+    # double-faced cards were once cached without their faces' text: fetch them again
+    todo = sorted({n for n in names if key(n) not in cache
+                   or ("//" in cache[key(n)]["type_line"] and not cache[key(n)]["oracle_text"])})
     if todo and not offline:
         for i in range(0, len(todo), 75):
             batch = todo[i:i + 75]
@@ -71,7 +79,8 @@ def load_oracle(names, offline=False):
             for c in r["data"]:
                 cache[key(c["name"])] = {
                     "name": c["name"], "cmc": c["cmc"], "type_line": c["type_line"],
-                    "oracle_text": c.get("oracle_text") or "",
+                    "oracle_text": c.get("oracle_text")
+                    or "\n//\n".join(f.get("oracle_text", "") for f in c.get("card_faces") or []),
                     "color_identity": c.get("color_identity") or [],
                     "commander": c["legalities"].get("commander"),
                 }
@@ -115,6 +124,34 @@ def main():
         return re.search(r"\bland\b", info(n).get("type_line", "").lower()) is not None
 
     fails, warns = [], []
+    seen = set()
+
+    def counts(pool):
+        out = {}
+        for q, n in pool:
+            out[n] = out.get(n, 0) + q
+        return out
+
+    def dependencies(label, swaps_, pool):
+        """What else in `pool` (the deck after the swaps, {name: qty}) needs each cut card."""
+        pool = dict(pool)
+        for c in commanders:   # the commander counts: Spock is a Vulcan
+            pool[c] = pool.get(c, 0) + 1
+        for s in swaps_:
+            problems, notes = check_cut(s["out"], s["in"], pool, info)
+            head = f"{label}: -{s['out']} / +{s['in']}: "
+            for msg in problems:
+                if (head + msg) in seen:
+                    continue
+                seen.add(head + msg)
+                if s.get("tradeoff"):
+                    warns.append(head + msg + f" (accepted: {s['tradeoff']})")
+                else:
+                    fails.append(head + msg + ', or say why it is acceptable in "tradeoff"')
+            for msg in notes:
+                if (head + msg) not in seen:
+                    seen.add(head + msg)
+                    warns.append(head + msg)
 
     # --- swap integrity ----------------------------------------------------
     deck_names = {n for _, n in cards} | set(commanders)
@@ -191,6 +228,7 @@ def main():
                 fails.append(f"{d['name']}: metric '{k}' = {v}, rules text says {m[k]}")
         if gc:
             warns.append(f"{d['name']} adds Game Changers: {', '.join(sorted(set(gc)))}")
+        dependencies(d["name"], core + d["swaps"], counts(pool))
         wins = d.get("metrics", {}).get(WIN_KEY)
         if stock_wins is not None:
             if wins is None:
@@ -203,12 +241,6 @@ def main():
                 warns.append(f"{d['name']}: {WIN_KEY} {stock_wins} -> {wins} (explained in win_conditions_note)")
 
     # --- the deck as played ------------------------------------------------
-    def counts(pool):
-        out = {}
-        for q, n in pool:
-            out[n] = out.get(n, 0) + q
-        return out
-
     def swap(pool, s, label):
         if pool.get(s["out"], 0) < 1:
             fails.append(f"{label}: cut card not in the deck: {s['out']}")
@@ -238,6 +270,7 @@ def main():
             fails.append(f"{spec['played_deck']} differs from the picked direction plus deck_changes: "
                          f"deck has {missing or 'nothing extra'}, comparison has {surplus or 'nothing extra'}. "
                          "Add the swap to \"deck_changes\" (or mark an unbought swap \"pending\").")
+        dependencies("deck change", changes, have)
         pend = [s["in"] for d in picked for s in d["swaps"] if s.get("pending")]
         print(f"played deck: {spec['played_deck']} = stock + {len(applied)} swaps + {len(changes)} later change(s)"
               + (f" + {b3['name']} ({len(b3_in_deck)})" if b3_in_deck else "")
@@ -263,6 +296,8 @@ def main():
         after_core = dict(pool)
         for s in b3.get("premium", []):
             swap(pool, s, f"{b3['name']} (premium)")
+        dependencies(b3["name"], b3.get("swaps", []), after_core)
+        dependencies(f"{b3['name']} (premium)", b3.get("premium", []), pool)
         for label, pl in (("package", after_core), ("package + premium", pool)):
             n = sum(pl.values()) + len(commanders)
             if n != 100:
