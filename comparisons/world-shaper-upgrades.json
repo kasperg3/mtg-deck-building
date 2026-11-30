@@ -444,7 +444,8 @@
     "notes": [
       "Planetary Annihilation: bracket 3 does not allow mass land denial. The card leaves every player six lands, so most tables accept it, but ask yours. Toxic Deluge (about €4) is the replacement if they don't.",
       "How it wins faster: with Hearthhull at 8+ charge counters, Sylvan Safekeeper or Zuran Orb turns every land into 2 life from each opponent for no mana. Genesis Device and Planar Engineering sacrifice several lands in one card and fetch new ones; Nahiri's Lithoforming draws a card for each land and lets you play that many more. Avenger of Zendikar turns the landfall from those turns into an army.",
-      "Changed on 2026-11-15: Genesis Device replaced Lotus Cobra in the package, and Scapeshift (about €31) is no longer a premium option because Genesis Device does the same thing."
+      "Changed on 2026-11-15: Genesis Device replaced Lotus Cobra in the package, and Scapeshift (about €31) is no longer a premium option because Genesis Device does the same thing.",
+      "Changed on 2026-11-30: the premium options are now the cards picked in the 2026-11-30 review: Doubling Season, Seedborn Muse, Field of the Dead, Hew the Entwood, Squandered Resources, Scute Swarm and Stable Wormhole, each with a cut checked by the dependency check. Seedborn Muse now replaces Conduit of Worlds instead of Windgrace's Judgment (spot removal is one below target), and Field of the Dead replaces Jund Panorama instead of a Forest (the deck is short of basics). Hew the Entwood takes Scapeshift's place: the same drain for under a euro."
     ],
     "win_conditions": {
       "now": 20,
@@ -505,15 +506,39 @@
     ],
     "premium": [
       {
-        "in": "Field of the Dead",
-        "out": "Forest",
-        "why": "Game Changer. The deck plays 28 differently named lands, so once seven are out, every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard. Crop Rotation fetches it. It replaces one of the eight Forests.",
-        "dependency_note": "Flagged by the dependency check on 2026-11-29: 15 cards can only fetch basics and want about 22, so every basic cut makes each of them weaker. Every remaining nonbasic land is a fetch, a fetch target or a utility land, so if you take Field of the Dead, cut a nonland card instead of the Forest if one can go."
+        "in": "Doubling Season",
+        "out": "Roiling Regrowth",
+        "why": "Doubles every token and counter you make. Here that is mostly big bodies: Omnath's 5/5s, Titania's 5/3s, both Baloths' 4/4s and Formless Genesis's X/X, so one fetch land with Omnath and Titania out makes 30 power instead of 15. It also doubles station counters, so Hearthhull reaches 8 with half the creature power. It doesn't double the drains (Hearthhull's 2 per land, Sabotender, Tannuk, Mayhem Devil, Valakut Exploration), and Baloth Prime enters with 12 stun counters instead of 6. Roiling Regrowth only fetches basics, which the deck has too few of."
       },
       {
         "in": "Seedborn Muse",
-        "out": "Windgrace's Judgment",
-        "why": "Game Changer. It untaps everything you control on each opponent's turn, so Hearthhull's ability (sacrifice a land: draw two cards) works four times a round instead of once, and at 8+ counters every use drains the table."
+        "out": "Conduit of Worlds",
+        "why": "Game Changer. It untaps everything you control on each opponent's turn, so Hearthhull's ability ({1}, tap, sacrifice a land: draw two cards) works on every player's turn instead of once a round, and at 8+ counters every use also drains the table. Conduit of Worlds is one of six ways to play lands from the graveyard (Ramunap Excavator, Szarel, Undergrowth Recon, Titania, Splendid Reclamation and Aftermath Analyst stay). If you take this, rewrite the tip that names Conduit."
+      },
+      {
+        "in": "Field of the Dead",
+        "out": "Jund Panorama",
+        "why": "Game Changer. With seven differently named lands out (the deck plays 29), every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard and both halves of a fetch. Crop Rotation fetches it. Jund Panorama is a slow fetch that only finds basics; land for land, the deck keeps 40 lands and all 14 basics."
+      },
+      {
+        "in": "Hew the Entwood",
+        "out": "Planar Engineering",
+        "why": "Sacrifice any number of lands, then put the lands and artifacts among that many cards from the top of your library onto the battlefield. With Hearthhull at 8+ that is 2 life from each opponent per land, so ten lands is a 20-point drain: a second one-card kill next to Genesis Device, for under a euro (Scapeshift does the same for about €29 and gets every land back). Planar Engineering wants four basics, the most of any card in the deck. If you take this, rewrite the How to play point that names Planar Engineering."
+      },
+      {
+        "in": "Squandered Resources",
+        "out": "Skyshroud Claim",
+        "why": "Sacrifice a land: add one mana it could make. A third free sacrifice outlet next to Zuran Orb and Sylvan Safekeeper, and the only one that pays you back, so a big Hew the Entwood or Genesis Device turn costs less. Skyshroud Claim was brought back in October for its two untapped Forests; this undoes that. The most expensive option for the least new effect."
+      },
+      {
+        "in": "Scute Swarm",
+        "out": "Springbloom Druid",
+        "why": "A landfall payoff, the side the deck is short on: with six lands, every land that enters copies every Swarm. It gives Hearthhull cheap power to station with and spreads Mazirek's counters. Springbloom Druid only fetches basics. Your own Blasphemous Act and Planetary Annihilation kill the Swarms."
+      },
+      {
+        "in": "Stable Wormhole",
+        "out": "Augur of Autumn",
+        "why": "Whenever you attack, create a New Planet land token: another land entering for the landfall payoffs and a free land to sacrifice for the sacrifice payoffs, so your real lands stay. This deck attacks late (Hearthhull at 8+, Omnath's tokens), so it fires less often than in Landing Party. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya, which also gives an extra land drop."
       }
     ],
     "applied": "2026-11-16"
