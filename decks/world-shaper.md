@@ -6,17 +6,16 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 1 (Crop Rotation)
 - **Bracket:** 3 (one Game Changer; Planetary Annihilation is borderline mass land denial)
-- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29)
+- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30)
 
 ## Commander (1)
 1 Hearthhull, the Worldseed
 
-## Creatures (30)
+## Creatures (29)
 1 Sylvan Safekeeper
 1 Aftermath Analyst
 1 Juri, Master of the Revue
 1 Sabotender
-1 Augur of Autumn
 1 Azusa, Lost but Seeking
 1 Braids, Arisen Nightmare
 1 Countryside Crusher
@@ -76,7 +75,8 @@
 1 Genesis Device
 1 Conduit of Worlds
 
-## Enchantments (2)
+## Enchantments (3)
+1 Stable Wormhole
 1 Undergrowth Recon
 1 Valakut Exploration
 
@@ -146,3 +146,4 @@
   - +Juri, Master of the Revue / −Retreat to Hagra (owned, from the loose pile)
   - +Bojuka Bog / −Swamp (owned, from the loose pile)
 - 2026-11-29 — +Echoing Deeps / −Llanowar Wastes (bought): enters as a copy of any land card in a graveyard, so it is a second Lotus Field or Bojuka Bog, and Crop Rotation can fetch it right after its own sacrifice. Llanowar Wastes only fixed green and black, the two deepest colours; all 14 basics stay for the 15 cards that fetch only basics.
+- 2026-11-30 — +Stable Wormhole / −Augur of Autumn (pulled from a pack): every attack makes a New Planet land token, another land entering for the landfall payoffs and a free land to sacrifice to Hearthhull, Zuran Orb or Sylvan Safekeeper without losing a real land. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya.

@@ -445,7 +445,8 @@
       "Planetary Annihilation: bracket 3 does not allow mass land denial. The card leaves every player six lands, so most tables accept it, but ask yours. Toxic Deluge (about €4) is the replacement if they don't.",
       "How it wins faster: with Hearthhull at 8+ charge counters, Sylvan Safekeeper or Zuran Orb turns every land into 2 life from each opponent for no mana. Genesis Device and Planar Engineering sacrifice several lands in one card and fetch new ones; Nahiri's Lithoforming draws a card for each land and lets you play that many more. Avenger of Zendikar turns the landfall from those turns into an army.",
       "Changed on 2026-11-15: Genesis Device replaced Lotus Cobra in the package, and Scapeshift (about €31) is no longer a premium option because Genesis Device does the same thing.",
-      "Changed on 2026-11-30: the premium options are now the cards picked in the 2026-11-30 review: Doubling Season, Seedborn Muse, Field of the Dead, Hew the Entwood, Squandered Resources, Scute Swarm and Stable Wormhole, each with a cut checked by the dependency check. Seedborn Muse now replaces Conduit of Worlds instead of Windgrace's Judgment (spot removal is one below target), and Field of the Dead replaces Jund Panorama instead of a Forest (the deck is short of basics). Hew the Entwood takes Scapeshift's place: the same drain for under a euro."
+      "Changed on 2026-11-30: the premium options are now the cards picked in the 2026-11-30 review: Doubling Season, Seedborn Muse, Field of the Dead, Hew the Entwood, Squandered Resources, Scute Swarm and Stable Wormhole, each with a cut checked by the dependency check. Seedborn Muse now replaces Conduit of Worlds instead of Windgrace's Judgment (spot removal is one below target), and Field of the Dead replaces Jund Panorama instead of a Forest (the deck is short of basics). Hew the Entwood takes Scapeshift's place: the same drain for under a euro.",
+      "Changed on 2026-11-30: Stable Wormhole is no longer a premium option; it went into the deck as a deck change (pulled from a pack)."
     ],
     "win_conditions": {
       "now": 20,
@@ -534,11 +535,6 @@
         "in": "Scute Swarm",
         "out": "Springbloom Druid",
         "why": "A landfall payoff, the side the deck is short on: with six lands, every land that enters copies every Swarm. It gives Hearthhull cheap power to station with and spreads Mazirek's counters. Springbloom Druid only fetches basics. Your own Blasphemous Act and Planetary Annihilation kill the Swarms."
-      },
-      {
-        "in": "Stable Wormhole",
-        "out": "Augur of Autumn",
-        "why": "Whenever you attack, create a New Planet land token: another land entering for the landfall payoffs and a free land to sacrifice for the sacrifice payoffs, so your real lands stay. This deck attacks late (Hearthhull at 8+, Omnath's tokens), so it fires less often than in Landing Party. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya, which also gives an extra land drop."
       }
     ],
     "applied": "2026-11-16"
@@ -581,6 +577,12 @@
       "in": "Echoing Deeps",
       "out": "Llanowar Wastes",
       "why": "Enters as a copy of any land card in any graveyard, and the copied land's enters ability triggers: a second Lotus Field (two more land sacrifices, three mana) or a second Bojuka Bog. Crop Rotation sacrifices a land before it searches, so fetching Echoing Deeps at instant speed always has a land to copy, and the land recursion replays it as a different land each time. Llanowar Wastes only fixed green and black, the deck's two deepest colours (16 and 15 sources against red's 11); cutting it instead of a Forest keeps all 14 basics for the 15 cards that can only fetch basics."
+    },
+    {
+      "date": "2026-11-30",
+      "in": "Stable Wormhole",
+      "out": "Augur of Autumn",
+      "why": "Whenever you attack, create a New Planet land token: another land entering for Omnath, Ob Nixilis, Sabotender, Tannuk and the other landfall payoffs, and a free land to sacrifice to Hearthhull, Zuran Orb or Sylvan Safekeeper, so your real lands stay. It fires when Hearthhull at 8+ or Omnath's tokens attack. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya, which also gives an extra land drop. Pulled from a pack."
     }
   ]
 }
