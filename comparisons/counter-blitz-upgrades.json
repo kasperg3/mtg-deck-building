@@ -498,7 +498,8 @@
     "budget_eur": 30,
     "description": "Counter Blitz is already bracket 3 on paper, because Farewell is a Game Changer. This package makes it play like one: four more cards that make the whole team evasive or bigger, a card-draw engine, and cheap removal, counterspells and protection.",
     "notes": [
-      "The deck leaned on Herald of Secret Streams and Chocobo Knights to finish. With Abzan Falconer, Champion of Lambholt, Cathars' Crusade and Brokers Ascendancy, one removal spell no longer stops the attack."
+      "The deck leaned on Herald of Secret Streams and Chocobo Knights to finish. With Abzan Falconer, Champion of Lambholt, Cathars' Crusade and Brokers Ascendancy, one removal spell no longer stops the attack.",
+      "Changed on 2026-11-30: premium options from the 2026-11-30 review: Ouroboroid, The Ozolith, Bristly Bill and Teferi's Protection join Cyclonic Rift and Akroma's Will. With every option taken the deck has 3 Game Changers (Farewell, Cyclonic Rift, Teferi's Protection). Sword of Truth and Justice and The Great Henge were left out as the weaker picks."
     ],
     "win_conditions": {
       "now": 6,
@@ -565,7 +566,27 @@
       {
         "in": "Akroma's Will",
         "out": "Rampant Rejuvenator",
-        "why": "Not a Game Changer. With Tidus on the battlefield you choose both modes: flying, vigilance and double strike, plus lifelink, indestructible and protection from each colour until end of turn. It wins the game on your turn or saves the board on theirs."
+        "why": "Not a Game Changer. With Tidus on the battlefield you choose both modes: flying, vigilance and double strike, plus lifelink, indestructible and protection from each colour until end of turn. It wins the game on your turn or saves the board on theirs. Rampant Rejuvenator left the deck on 2026-11-18 (for Biomass Mutation), so this option needs a new cut if you take it."
+      },
+      {
+        "in": "Ouroboroid",
+        "out": "Kutzil, Malamet Exemplar",
+        "why": "At the beginning of combat on your turn, every creature you control gets +1/+1 counters equal to Ouroboroid's power, and it grows itself, so the number goes up every turn; Hardened Scales, Kami of Whispered Hopes and Loading Zone add to every one of those counters. Every creature then has a counter for Tidus's Cheer. Kutzil only stops opponents casting on your turn and draws when a pumped creature connects."
+      },
+      {
+        "in": "The Ozolith",
+        "out": "Ray Fillet, Wave Warrior",
+        "why": "When a creature with counters leaves the battlefield, its counters go onto The Ozolith, and at the beginning of combat you move them all to another creature. Removal, a wipe or your own Farewell no longer costs the counters you built. Ray Fillet's draw on combat damage repeats Tidus's Cheer."
+      },
+      {
+        "in": "Bristly Bill, Spine Sower",
+        "out": "Luminarch Aspirant",
+        "why": "A +1/+1 counter whenever a land enters, and {3}{G}{G}: double the +1/+1 counters on each creature you control. 23 cards here put +1/+1 counters, so late in the game one activation is worth more than any other card in the deck; it doubles only +1/+1 counters, not tokens or other counters. Luminarch Aspirant adds one counter a turn."
+      },
+      {
+        "in": "Teferi's Protection",
+        "out": "Feat of Resistance",
+        "why": "Game Changer. Phases out your whole board until your next turn: the counters you built survive any wipe, and your life total can't change. Feat of Resistance protects one creature from one colour."
       }
     ],
     "declined": "2026-11-16"

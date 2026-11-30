@@ -21,6 +21,9 @@ Recognised from rules text:
             Starfield Vocalist: permanent entering; Panharmonicon: artifact or
             creature entering; Teysa: creature dying)
   damage    "deals double that damage" / "twice that much damage"
+  mill      "they mill twice that many" (Bruvac: opponents only)
+  activated "double the number of +1/+1 counters on each creature you control"
+            (Bristly Bill), listed as a counter doubler
 """
 
 import argparse
@@ -65,6 +68,10 @@ def kinds(card):
         out["triggers"] = m.group(0)[:120]
     if re.search(r"deals? double that damage|twice that much damage", t):
         out["damage"] = "x2"
+    if re.search(r"would mill one or more cards, they mill twice that many", t):
+        out["mill"] = "x2 opponents' mill"
+    if "counters" not in out and re.search(r"double the number of \+1/\+1 counters on each creature you control", t):
+        out["counters"] = "x2 +1/+1 counters on each creature you control (activated, once per activation)"
     return out
 
 
@@ -180,6 +187,12 @@ def report(mult, pool, info):
             pat = r"\b(when|whenever) [^.]*\benters?\b|landfall"
         hits = [n for n in others if re.search(pat, _clean(info(n)).lower())]
         lines.append(f"  triggers it repeats ({len(hits)}): {_short(hits, 14)}")
+    if "mill" in k:
+        pat = (r"(each player|each opponent|target player|target opponent|that player|defending player)"
+               r"[^.]*\bmills?\b|rad counter|\bmills? [^.]*each opponent")
+        hits = [n for n in others if re.search(pat, _clean(info(n)).lower())]
+        lines.append(f"  cards that make opponents mill ({len(hits)}): {_short(hits, 14)}")
+        lines.append("  your own self-mill is not doubled")
     if "damage" in k:
         hits = [n for n in others if _damage_or_loss(info(n))[1]]
         lines.append(f"  damage it doubles: {', '.join(hits) or 'none'}")

@@ -422,7 +422,8 @@
       "Mesmeric Orb mills you too, about one card for each of your permanents that untaps, and Struggle for Project Purity draws you about three more a turn. Play Orb when you can win within a few turns. If Gaea's Blessing is milled, it shuffles your graveyard, itself included, back into your library, so it only protects you while it is still in your library. Psychic Spiral is the second reset: it shuffles your graveyard back at instant speed and mills an opponent that many cards. Raul casts one spell a turn from what you milled that turn; The Master, Transcendent and Tato Farmer take milled creatures and lands from any graveyard.",
       "Mesmeric Orb and The Water Crystal together make each opponent mill five cards for every permanent they untap, which empties a library in two or three turns. The Crystal only adds to opponents' mills, not yours. That is the top end of bracket 3. Tell your table, and leave one of the two out if it is too much.",
       "Syr Konrad with Mindcrank or The Master of Lake-town can chain: damage makes opponents mill, and milled creature cards make Konrad deal damage again. With The Water Crystal each point of damage mills five, and Konrad's {1}{B} (each player mills a card) starts the chain on demand. It often ends the game. Bracket 3 allows a late-game combo like this (Konrad costs five), but tell your table.",
-      "Left out on purpose: Bloodchief Ascension. With Mindcrank it is a two-card infinite combo that can be ready on turn three or four. That is bracket 4 play."
+      "Left out on purpose: Bloodchief Ascension. With Mindcrank it is a two-card infinite combo that can be ready on turn three or four. That is bracket 4 play.",
+      "Changed on 2026-11-30: premium options from the 2026-11-30 review: Bruvac the Grandiloquent, Rhystic Study and Fierce Guardianship join Cyclonic Rift. With every option taken the deck has 3 Game Changers. Fetch lands were left out: Evolving Wilds and Terramorphic Expanse already give Ruin Crab two landfall triggers, so a true fetch only adds an untapped basic."
     ],
     "win_conditions": {
       "now": 11,
@@ -486,6 +487,21 @@
         "in": "Cyclonic Rift",
         "out": "Find // Finality",
         "why": "Game Changer. Overloaded for seven mana it returns every nonland permanent your opponents control to their hands, at instant speed. Your creatures then attack into empty boards. Finality's wipe also shrinks your own creatures."
+      },
+      {
+        "in": "Bruvac the Grandiloquent",
+        "out": "Talisman of Dominance",
+        "why": "Opponents mill twice as many cards. 23 cards here make opponents mill (rad counters, Mesmeric Orb, The Water Crystal, Ruin Crab, Fraying Sanity, Mindcrank, Psychic Spiral and more), so every one of them doubles, and more nonland cards milled means bigger Mothman triggers and more rad life loss. It doesn't touch your own self-mill or the counters route. Talisman of Dominance is a mana rock, and every rock that untaps under Mesmeric Orb mills you a card. Tell your table: with Syr Konrad, Mindcrank and The Water Crystal the chain gets much bigger."
+      },
+      {
+        "in": "Rhystic Study",
+        "out": "Marcus, Mutant Mayor",
+        "why": "Game Changer. A card every time an opponent casts a spell and doesn't pay {1}: steady draw for three mana. Marcus draws only when a creature with a counter connects, and costs five."
+      },
+      {
+        "in": "Fierce Guardianship",
+        "out": "Counterspell",
+        "why": "Game Changer. Free while you control Mothman, so you can tap out for Mesmeric Orb or The Water Crystal and still stop the wipe or removal aimed at them. It only counters noncreature spells, so you lose Counterspell's answer to a creature spell."
       }
     ],
     "applied": "2026-11-16"

@@ -499,7 +499,8 @@
       "Spock casts the top card for free when its mana value is no more than your number of differently named lands. By the mid-game Avenger of Zendikar and Overwhelming Stampede are free off the top, and Captain Pike and Oracle of Mul Daya show you the top card first.",
       "Wrath of God comes out, which leaves Austere Command as the only board wipe. That suits a deck that wins with its own army, but it is one fewer reset if you fall behind.",
       "Changed on 2026-11-15: Genesis Device replaced Springheart Nantuko. After your CardTrader order (Warp Speed, three slow lands, Stable Wormhole and the three Land Engine extras) went into the deck, two cuts changed: Crop Rotation now replaces Sulu and Avenger of Zendikar replaces Captain Kirk.",
-      "Changed on 2026-11-15 after comparing with The Command Zone's upgrade list (episode 773): Planar Genesis replaced Kellan, the Kid, which added one more side theme where a lands card fits better."
+      "Changed on 2026-11-15 after comparing with The Command Zone's upgrade list (episode 773): Planar Genesis replaced Kellan, the Kid, which added one more side theme where a lands card fits better.",
+      "Changed on 2026-11-30: premium options from the 2026-11-30 review: Displacer Kitten, Worldly Tutor, Boseiju, Otawara and Temporal Anomaly join Field of the Dead. Only Worldly Tutor and Field of the Dead are Game Changers; the rest fit bracket 2. Doubling Season and Rhystic Study were left out: most tokens here are 1/1s, and Rhystic Study is generic draw that needs bracket 3."
     ],
     "win_conditions": {
       "now": 8,
@@ -562,6 +563,31 @@
         "in": "Field of the Dead",
         "out": "Mosswort Bridge",
         "why": "Game Changer. Once you control seven differently named lands, every land that enters also makes a 2/2 Zombie. This deck is built on different land names, so it turns land drops into an army with no other card needed. Crop Rotation fetches it."
+      },
+      {
+        "in": "Displacer Kitten",
+        "out": "Momentary Blink",
+        "why": "Whenever you cast a noncreature spell, blink Spock: another reveal and free cast. A free noncreature spell triggers Kitten again, so one spell can chain through several cards. That is Momentary Blink's job (blink Spock) on every noncreature spell instead of twice. Not a Game Changer, so it fits bracket 2, but it is the strongest card here: tell your table. If you take it, rewrite the How to play points that name Momentary Blink."
+      },
+      {
+        "in": "Worldly Tutor",
+        "out": "Joint Exploration",
+        "why": "Game Changer. One mana at instant speed: put the creature you want on top, where Spock's next trigger reveals it and casts it for free if your differently named lands cover its mana value. Joint Exploration only scries 2. Moves the deck to bracket 3."
+      },
+      {
+        "in": "Boseiju, Who Endures",
+        "out": "Terramorphic Expanse",
+        "why": "A new land name that is also removal: discard it to destroy an artifact, enchantment or nonbasic land, {1} cheaper with Spock out. Terramorphic Expanse only fetches basics, which the deck has one too few of."
+      },
+      {
+        "in": "Otawara, Soaring City",
+        "out": "Temple of Enlightenment",
+        "why": "A new land name that is also an instant-speed bounce for any nonland permanent, {1} cheaper with Spock out. Temple of Enlightenment's scry is the weakest land effect in the deck."
+      },
+      {
+        "in": "Temporal Anomaly",
+        "out": "Temple of Plenty",
+        "why": "{3}{G}, sacrifice it: mill four, put a permanent card from them into your hand, and get a New Planet land token. Mole Man and Ancient Greenwarden replay it, so it repeats every turn for a land drop and four mana. Small, but it costs €0.13."
       }
     ],
     "declined": "2026-11-16"
