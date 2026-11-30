@@ -130,6 +130,25 @@ Rules that came out of getting this wrong:
    dropping that mechanic is the point: a direction can change what the deck
    does, and then the dependants should go too (cut them or list them as next
    cuts), not just lose their support.
+8. **A multiplier is only worth what it multiplies in this deck.** Doubling
+   Season was first rated "high" for both World Shaper and Landing Party. In
+   World Shaper it doubles 5/5s, 4/4s, 5/3s and X/Xs (Omnath, Titania, both
+   Baloths, Formless Genesis) and Hearthhull's station counters, so each trigger
+   gains a big body. In Landing Party most tokens are 1/1 Officers, Moloids and
+   Insects, so each trigger gains a 1/1, which is no better than Hardened
+   Scales. Neither deck's drain is doubled: life loss and damage aren't tokens
+   or counters. Before you rate a token, counter, trigger or damage doubler,
+   run `python3 tools/multipliers.py decks/<deck>.md "<card>"` and read:
+   - **what it multiplies, by size**: a doubled 5/5 adds a 5/5, a doubled 1/1
+     adds a 1/1. "+1 per event" effects (Hardened Scales, Peregrin Took) are
+     worth the number of events, not their size;
+   - **what it makes worse**: counters you don't want doubled (Baloth Prime
+     enters with 12 stun counters under Doubling Season);
+   - **what it doesn't touch**: name the deck's main win route and say whether
+     the multiplier reaches it ("doesn't double the drain; gets Hearthhull to
+     8 a turn sooner").
+   Then state the gain as what one typical trigger gains ("two 5/5s and a 5/3
+   become six bodies, 15 → 30 power"), not as "doubles everything".
 
 ### Search by role, never by memory
 
@@ -243,7 +262,9 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
    by role** above). With `mcp__mtg-search__search_cards`, set `color_identity`
    and `format="commander"` and send 2–4 queries worded like rules text; without
    it, use Scryfall search syntax. Check any card you name from memory against
-   Scryfall before it reaches the spec.
+   Scryfall before it reaches the spec. For a token, counter, trigger or
+   damage doubler, run `tools/multipliers.py` against the deck before you rate
+   it (rule 8 under **Every direction is a plan**).
    Don't add Game Changers unless the user wants a higher bracket. Avoid cards
    already in the deck. The build script warns about both problems.
 
@@ -303,7 +324,10 @@ creatures.
    last payoff"). Otherwise pick a different cut.
 3. **Check each new card's interactions.** Confirm each claimed combo actually
    works by its text (e.g. moving a counter is "putting" one, so +1 effects
-   apply). Drop any claim you can't confirm.
+   apply). Drop any claim you can't confirm. For a multiplier, check its
+   `why` against the verifier's **What the incoming multipliers multiply**
+   section: the gain it claims must match the sizes listed there, and it must
+   say what the multiplier doesn't reach.
 4. **Validate the final 100 — mechanically, not by eye.**
    ```
    python3 tools/verify_comparison.py comparisons/<deck>-upgrades.json
@@ -336,6 +360,11 @@ creatures.
    Every flag needs a decision before the list is final: a `"dependency_note"`
    on the swap (accepted cost or change of plan), or a different cut. Mention
    open flags in the review you report to the user.
+   **Incoming multipliers** (`tools/multipliers.py`), last section of the
+   output, for review only: for every token, counter, trigger or damage
+   doubler coming in, the deck's big and small tokens, the counters it
+   doubles, the counters it makes worse, the triggers it repeats, and the
+   damage and life loss to opponents it doesn't multiply.
    Exit code 1 blocks the commit. Add `--offline` when Scryfall is
    unreachable; it works from `.cache/oracle.json`.
    For a per-direction card list, `python3 tools/build_comparison.py

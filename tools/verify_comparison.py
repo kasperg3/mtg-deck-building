@@ -28,6 +28,10 @@ Checks, per direction, with the core package applied first:
     for review in their own section and never change the exit code: a cut may
     be meant to drop a mechanic. "dependency_note": "<why>" on a swap marks a
     flag as explained (an accepted cost or a change of plan)
+  * multipliers coming in (token, counter, trigger and damage doublers; see
+    tools/multipliers.py): what each one multiplies in the deck it goes into,
+    big and small, what it makes worse, and the drains and burn it doesn't
+    touch. For review: a doubler is only worth what it doubles
 
 Rules text comes from one Scryfall /cards/collection call (<=75 names) and is
 cached in .cache/oracle.json, so repeat runs are offline. --offline uses only
@@ -46,6 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_comparison import key, parse_deck  # noqa: E402
 from deck_dependencies import check_cut  # noqa: E402
+from multipliers import report as multiplier_report  # noqa: E402
 
 CACHE = ROOT / ".cache" / "oracle.json"
 UA = {"User-Agent": "mtg-deck-building/1.0", "Accept": "application/json",
@@ -128,6 +133,19 @@ def main():
     fails, warns = [], []
     seen = set()
     dep_open, dep_explained = [], []   # dependency flags: never fail, only for review
+    mult_lines, mult_seen = [], set()
+
+    def multipliers(label, swaps_, pool):
+        """What each incoming multiplier multiplies in `pool` (the deck after the swaps)."""
+        names = [n for n, q in pool.items() if q > 0] + list(commanders)
+        for s in swaps_:
+            if (s["in"], label) in mult_seen:
+                continue
+            mult_seen.add((s["in"], label))
+            lines = multiplier_report(s["in"], names, info)
+            if lines:
+                mult_lines.append(f"{label}: +{s['in']} (for {s['out']})")
+                mult_lines.extend("  " + ln for ln in lines[1:])
 
     def counts(pool):
         out = {}
@@ -232,6 +250,7 @@ def main():
         if gc:
             warns.append(f"{d['name']} adds Game Changers: {', '.join(sorted(set(gc)))}")
         dependencies(d["name"], core + d["swaps"], counts(pool))
+        multipliers(d["name"], core + d["swaps"], counts(pool))
         wins = d.get("metrics", {}).get(WIN_KEY)
         if stock_wins is not None:
             if wins is None:
@@ -274,6 +293,7 @@ def main():
                          f"deck has {missing or 'nothing extra'}, comparison has {surplus or 'nothing extra'}. "
                          "Add the swap to \"deck_changes\" (or mark an unbought swap \"pending\").")
         dependencies("deck change", changes, have)
+        multipliers("deck change", changes, have)
         pend = [s["in"] for d in picked for s in d["swaps"] if s.get("pending")]
         print(f"played deck: {spec['played_deck']} = stock + {len(applied)} swaps + {len(changes)} later change(s)"
               + (f" + {b3['name']} ({len(b3_in_deck)})" if b3_in_deck else "")
@@ -301,6 +321,8 @@ def main():
             swap(pool, s, f"{b3['name']} (premium)")
         dependencies(b3["name"], b3.get("swaps", []), after_core)
         dependencies(f"{b3['name']} (premium)", b3.get("premium", []), pool)
+        multipliers(b3["name"], b3.get("swaps", []), after_core)
+        multipliers(f"{b3['name']} (premium)", b3.get("premium", []), pool)
         for label, pl in (("package", after_core), ("package + premium", pool)):
             n = sum(pl.values()) + len(commanders)
             if n != 100:
@@ -346,6 +368,11 @@ def main():
                   '"dependency_note"; otherwise cut a card nothing depends on.')
         for f in dep_explained:
             print("  =", f)
+    if mult_lines:
+        print()
+        print("=== What the incoming multipliers multiply (a doubler is only worth what it doubles) ===")
+        for ln in mult_lines:
+            print("  " + ln)
     sys.exit(1 if fails else 0)
 
 
