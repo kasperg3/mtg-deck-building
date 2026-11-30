@@ -110,27 +110,35 @@ def names_subtype(card, p):
     return True
 
 
+def _alternative(what):
+    """(basic, subtypes, types) for one alternative, e.g. "a basic land" or "planet"."""
+    words = [w for w in re.split(r"[ ,]+", what.strip().lower()) if w]
+    rest = [w for w in words if w not in SKIP_WORDS]
+    basic = "basic" in rest
+    types = frozenset(w for w in rest if w in CARD_TYPES)
+    subs = frozenset(w.capitalize() for w in rest if w not in CARD_TYPES and w != "basic")
+    return basic, subs, types
+
+
 def searches(card):
-    """[(count, (basic, subtypes, types))] for each library search in the card's text."""
+    """[(count, alternatives)] for each library search in the card's text. A search
+    for "a basic land card or Planet card" has two alternatives and can find either."""
     out = []
-    for m in re.finditer(r"search your library(?: and(?:/or)? [^,.]*?)? for ([^.;]*?)\bcards?\b",
+    for m in re.finditer(r"search your library(?: and(?:/or)? [^,.]*?)? for "
+                         r"([^.;]*?\bcards?\b(?:,? (?:or|and/or) [^.;,]*?\bcards?\b)*)",
                          own_text(card), re.I):
-        what = m.group(1).strip().lower()
-        words = [w for w in re.split(r"[ ,]+", what) if w]
+        parts = re.split(r"\bcards?\b,? ?(?:(?:or|and/or) )?", m.group(1))
+        alts = tuple(_alternative(a) for a in parts if a.strip())
         n = 1
-        for w in words:
+        for w in re.split(r"[ ,]+", parts[0].strip().lower()):
             if w in NUM:
                 n = NUM[w]
                 break
-        rest = [w for w in words if w not in SKIP_WORDS]
-        basic = "basic" in rest
-        types = frozenset(w for w in rest if w in CARD_TYPES)
-        subs = frozenset(w.capitalize() for w in rest if w not in CARD_TYPES and w != "basic")
-        out.append((n, (basic, subs, types)))
+        out.append((n, alts))
     return out
 
 
-def eligible(spec, card):
+def _eligible_one(spec, card):
     basic, subs, types = spec
     if basic and not is_basic(card):
         return False
@@ -141,11 +149,17 @@ def eligible(spec, card):
     return bool(basic or subs or types)   # "a card" (any card) is never scarce
 
 
-def describe(spec):
-    basic, subs, types = spec
-    words = (["basic"] if basic else []) + ["/".join(sorted(subs))] * bool(subs) \
-        + ["/".join(sorted(types))] * bool(types)
-    return " ".join(words) + " cards"
+def eligible(alts, card):
+    return any(_eligible_one(a, card) for a in alts)
+
+
+def describe(alts):
+    def one(spec):
+        basic, subs, types = spec
+        words = (["basic"] if basic else []) + ["/".join(sorted(subs))] * bool(subs) \
+            + ["/".join(sorted(types))] * bool(types)
+        return " ".join(words)
+    return " or ".join(one(a) for a in alts) + " cards"
 
 
 def engine_sides(card):
