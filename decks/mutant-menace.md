@@ -6,7 +6,7 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 0
 - **Bracket:** 3 (no Game Changers; Mesmeric Orb with The Water Crystal is a strong mill engine, tell the table)
-- **Status:** Owned · upgraded: Counter Engine (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18)
+- **Status:** Owned · upgraded: Counter Engine (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Hancock (2026-12-09)
 
 ## Commander (1)
 1 The Wise Mothman
@@ -19,6 +19,7 @@
 1 Evolution Witness
 1 Feral Ghoul
 1 Glowing One
+1 Hancock, Ghoulish Mayor
 1 Infesting Radroach
 1 Kami of Whispered Hopes
 1 Rampaging Yao Guai
@@ -36,7 +37,6 @@
 1 Syr Konrad, the Grim
 1 Alpha Deathclaw
 1 Screeching Scorchbeast
-1 Strong, the Brutish Thespian
 1 Agent Frank Horrigan
 
 ## Instants (11)
@@ -143,3 +143,4 @@
   - +Gaea's Blessing / −Radstorm
   - +Binding the Old Gods / −Vault 87: Forced Evolution (owned, from the loose pile)
 - 2026-11-18 — +Psychic Spiral / −Talisman of Resilience (bought): a reset for your own library that also mills an opponent for your graveyard's size, and one mana rock fewer for Mesmeric Orb to mill you with.
+- 2026-12-09 — +Hancock, Ghoulish Mayor / −Strong, the Brutish Thespian (owned, from the loose pile): Hancock gives each other Zombie and Mutant +X/+X for the counters on it, and 18 of the 26 creatures, Mothman and the Scorchbeast and Vault 12 tokens are Zombies or Mutants. Strong is a 6-drop that only grows when it is dealt damage. Strong is loose.
