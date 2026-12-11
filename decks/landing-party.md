@@ -6,24 +6,23 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 0
 - **Bracket:** 2 (no Game Changers, no combos)
-- **Status:** Owned · upgraded: Land Engine (2026-11-10, completed 2026-11-15) + review swaps (2026-11-18)
+- **Status:** Owned · upgraded: Land Engine (2026-11-10, completed 2026-11-15) + review swaps (2026-11-18, 2026-12-11)
 
 ## Commander (1)
 1 Commander Spock
 
-## Creatures (23)
+## Creatures (24)
 1 Lotus Cobra
 1 Augur of Autumn
-1 Lieutenant Hikaru Sulu
 1 Loot, Exuberant Explorer
 1 Mole Man, Moloid Master
 1 Scute Swarm
 1 Tireless Tracker
 1 Wayward Swordtooth
 1 Amanda Grayson, Logic's Link
+1 Captain Kathryn Janeway
 1 Captain Kirk, Boldly Going
 1 Chief Kyle, Transporter Tech
-1 Chief Montgomery Scott
 1 Janice Rand, Essential Aide
 1 Oracle of Mul Daya
 1 Pavel Chekov, First Posting
@@ -35,6 +34,8 @@
 1 Rampaging Baloths
 1 Sun Titan
 1 Lt. Arex, Ever-Adapting
+1 World Breaker
+1 Planet Killer
 
 ## Instants (14)
 1 Brainstorm
@@ -62,11 +63,10 @@
 1 Wrath of God
 1 Austere Command
 
-## Artifacts (6)
+## Artifacts (5)
 1 Sol Ring
 1 Arcane Signet
 1 U.S.S. Defiant, Mirror Migrant
-1 Starfleet Communicator
 1 Shuttlecraft Galileo
 1 Starship Enterprise
 
@@ -81,6 +81,7 @@
 1 Guardian Project
 
 ## Lands (40)
+1 Breeding Pool
 1 Canopy Vista
 1 Command Tower
 1 Deserted Beach
@@ -94,12 +95,12 @@
 1 Irrigated Farmland
 1 Mosswort Bridge
 1 Mutavault
+1 Ni'Var Science Academy
 1 Overgrown Farmland
 1 Path of Ancestry
 1 Port Town
 1 Prairie Stream
 1 Rain-Slicked Copse
-1 Reliquary Tower
 1 Scattered Groves
 1 Sea of Clouds
 1 Seaside Citadel
@@ -108,8 +109,7 @@
 1 Sunpetal Grove
 1 Temple of Enlightenment
 1 Temple of Mystery
-1 Temple of Plenty
-1 Temple of the False God
+1 Temporal Anomaly
 1 Terramorphic Expanse
 1 Tranquil Landscape
 1 Vineglimmer Snarl
@@ -146,3 +146,10 @@
   - +Stroke of Midnight / −Jefferies Tube
   - +Multani, Yavimaya's Avatar / −U.S.S. Farragut, Bold Explorer (owned, from the loose pile)
   - +Celebrate the Mountain-king / −T'Pring, Never Parted (owned, from the loose pile)
+- 2026-12-11 — Review swaps after the curve review (6 swaps, all owned: Breeding Pool, Captain Kathryn Janeway and Ni'Var Science Academy from the Bulk pile, Planet Killer back from the precon cuts, World Breaker from the World Shaper cuts, Temporal Anomaly from the 2026-11-30 CardTrader order). Expensive cards stay when they are worth casting for free off Spock; the cuts are mid-curve cards that did little and colourless or tapped lands:
+  - +Captain Kathryn Janeway / −Chief Montgomery Scott
+  - +Planet Killer / −Starfleet Communicator
+  - +World Breaker / −Lieutenant Hikaru Sulu
+  - +Breeding Pool / −Reliquary Tower
+  - +Ni'Var Science Academy / −Temple of the False God
+  - +Temporal Anomaly / −Temple of Plenty

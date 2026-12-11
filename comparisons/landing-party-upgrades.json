@@ -156,7 +156,7 @@
       {
         "in": "Swords to Plowshares",
         "out": "Planet Killer",
-        "why": "One mana exiles any creature at instant speed, tied with Path to Exile as the cheapest answer in the deck. Planet Killer costs eight, must attack every combat if able, and does nothing the turn it lands."
+        "why": "One mana exiles any creature at instant speed, tied with Path to Exile as the cheapest answer in the deck. It first replaced Planet Killer, which came back on 2026-12-11 in Starfleet Communicator's slot once the deck had eight answers."
       },
       {
         "in": "Generous Gift",
@@ -166,7 +166,7 @@
       {
         "in": "Krosan Grip",
         "out": "Giant Space Amoeba",
-        "why": "Split second kills an artifact or enchantment with no response, which matters against Equipment and Rhystic-style pieces. Giant Space Amoeba copies itself every time it attacks, but it never triggers Spock or landfall. Chief Montgomery Scott stays instead: his {6} ability puts Colossal Clone Master in as another Spock, or Lt. Arex for three cards and three lands."
+        "why": "Split second kills an artifact or enchantment with no response, which matters against Equipment and Rhystic-style pieces. Giant Space Amoeba copies itself every time it attacks, but it never triggers Spock or landfall."
       },
       {
         "in": "Counterspell",
@@ -266,7 +266,7 @@
       "name": "Land Engine",
       "recommended": true,
       "picked": true,
-      "pitch": "Exploration, Loot, Wayward Swordtooth and Oracle of Mul Daya each add a land drop, and Spock, Janice Rand, Lt. Arex and Stable Wormhole put in more lands without one, so the eleven landfall payoffs fire several times a turn and Starfield Vocalist and Ancient Greenwarden double them. Warp Speed makes every land enter untapped, and Spock adds a free card every time he enters or attacks, re-entering through Far Traveler, Chief Kyle and Momentary Blink. It loses to a creature sweeper on a turn it can't rebuild: three of the four land-drop cards are creatures, so hold Heroic Intervention for that turn and rebuild with Exploration, Felidar Retreat and Multani.",
+      "pitch": "Exploration, Loot, Wayward Swordtooth, Oracle of Mul Daya and Captain Janeway each add a land drop, and Spock, Janice Rand, Lt. Arex and Stable Wormhole put in more lands without one, so the eleven landfall payoffs fire several times a turn and Starfield Vocalist and Ancient Greenwarden double them. Warp Speed makes every land enter untapped, and Spock adds a free card every time he enters or attacks, re-entering through Far Traveler, Chief Kyle and Momentary Blink. It loses to a creature sweeper on a turn it can't rebuild: four of the five land-drop cards are creatures, so hold Heroic Intervention for that turn and rebuild with Exploration, Felidar Retreat and Multani.",
       "plays_like": "Two or three land drops a turn, each one turned into bodies",
       "metrics": {
         "Win conditions": 8,
@@ -284,26 +284,27 @@
         "Game Changers": 0
       },
       "how_to_play": {
-        "summary": "Play two or three lands a turn and let Rampaging Baloths, Scute Swarm, M'Ress and Felidar Retreat turn each one into bodies, then attack behind Felidar Retreat's counters or Shuttlecraft Galileo's flying, with Multani and Lt. Arex as the big tramplers.",
+        "summary": "Play two or three lands a turn and let Rampaging Baloths, Scute Swarm, M'Ress and Felidar Retreat turn each one into bodies, then attack behind Felidar Retreat's counters or Shuttlecraft Galileo's flying, with Multani and Lt. Arex as the big tramplers and Planet Killer, free off Spock at eight land names, as a flier your own Wrath of God doesn't kill.",
         "sections": [
           {
             "title": "Turns 1–3",
             "points": [
-              "Get an extra land drop down early: Exploration on turn one, Loot or Wayward Swordtooth on turn three (turn two after Exploration or Sol Ring), Oracle of Mul Daya on four. Each one is another land a turn and another round of landfall triggers. Wayward Swordtooth can't attack or block until you control ten permanents, so don't count on it as a blocker early.",
+              "Get an extra land drop down early: Exploration on turn one, Loot or Wayward Swordtooth on turn three (turn two after Exploration or Sol Ring), Oracle of Mul Daya or Captain Janeway on four. Each one is another land a turn and another round of landfall triggers. Wayward Swordtooth can't attack or block until you control ten permanents, so don't count on it as a blocker early.",
               "Ramp into new land names: Farseek and Nature's Lore can fetch typed duals such as Canopy Vista or Sodden Verdure, and Rampant Growth and Cultivate should take a basic type you don't have yet. Each new name raises Spock's free-cast ceiling.",
               "Use every land drop; spare lands in hand still get played later, because Lt. Arex, Growth Spiral and a kicked Joint Exploration put them onto the battlefield.",
-              "Warp Speed on turn three makes every later land enter untapped; its search can take Shore Leave Planet instead of a basic. Dreamroot Cascade, Overgrown Farmland and Deserted Beach enter untapped from your third land anyway, so play them after your first two."
+              "Warp Speed on turn three makes every later land enter untapped; its search can take Shore Leave Planet instead of a basic. Dreamroot Cascade, Overgrown Farmland and Deserted Beach enter untapped from your third land anyway, so play them after your first two. Pay 2 life for Breeding Pool only on a turn you use its mana. Ni'Var Science Academy surveils 1 whenever it enters untapped: mill a top card Spock can't use before he attacks."
             ]
           },
           {
             "title": "Turns 4–6",
             "points": [
-              "With two of Exploration, Loot, Wayward Swordtooth and Oracle of Mul Daya out you play three lands a turn. With Oracle out, play the land on top first and check the new top card; crack fetch lands last, because the shuffle throws away a top card you set up for Spock.",
+              "With two of Exploration, Loot, Wayward Swordtooth, Oracle of Mul Daya and Captain Janeway out you play three lands a turn. With Oracle out, play the land on top first and check the new top card; crack fetch lands last, because the shuffle throws away a top card you set up for Spock.",
+              "Captain Janeway makes every creature that enters explore, tokens included: a land goes to your hand for the next extra land drop, and anything else gets a +1/+1 counter while you keep the card on top for Spock or mill it. With Starfield Vocalist out each creature explores twice, so M'Ress's two Officers dig four cards deep.",
               "Mole Man and Ancient Greenwarden let you play lands from your graveyard: crack a fetch land, then spend an extra land drop replaying it for two more landfall triggers. Greenwarden also makes every landfall trigger happen twice.",
               "Colossal Clone Master is best as a second Spock: the copy isn't legendary, its power is your land-name count, and it reveals when it enters and attacks. It isn't your commander, so Janice Rand and Far Traveler don't work on it. Copy Rampaging Baloths instead when you need bodies.",
               "Tap two lands for mana, then cast Temporal Tribulation on them: they come back at your end step as two more landfall triggers, and flashback does it again.",
               "Balance of Terror's chapters II and III come before combat, so blink Lt. Arex (three cards and up to three lands), Sun Titan or a land with them, not Spock.",
-              "Your answers are instants: Swords to Plowshares, Path to Exile, Reality Shift, Stroke of Midnight, Generous Gift, Beast Within, Krosan Grip and Counterspell. Celebrate the Mountain-king exiles a nonland permanent from each opponent, two each with Starfield Vocalist out."
+              "Your answers are instants: Swords to Plowshares, Path to Exile, Reality Shift, Stroke of Midnight, Generous Gift, Beast Within, Krosan Grip and Counterspell. Celebrate the Mountain-king exiles a nonland permanent from each opponent, two each with Starfield Vocalist out. World Breaker exiles an artifact, enchantment or land when it is cast, Spock's free cast included; when it dies, {2}{C} and a land sacrificed bring it back to your hand (Sol Ring, Mutavault and Temporal Anomaly make the {C})."
             ]
           },
           {
@@ -314,7 +315,7 @@
               "With Janice Rand out, let Spock's reveal resolve first: Janice moves the cards above her land to the bottom, so the top card you set up would be gone.",
               "Far Traveler blinks a tapped creature at your end step: after Spock attacks, blink him for a second reveal and another Janice Rand land, or blink Lt. Arex after he attacks for three more cards. Without Far Traveler, play your extra lands after combat so Chief Kyle blinks Spock once he has attacked; with it, point Kyle at other creatures, because a Spock in exile at the end step misses his own blink.",
               "Starfield Vocalist makes every enter and landfall trigger happen twice; warp it for {1}{U} on the turn that matters most, and stack the end-step blinks above its exile trigger so the returning Spock still gets doubled.",
-              "Momentary Blink and Temporal Tribulation are instants, so hold one for the removal spell aimed at Spock. Chief Montgomery Scott's {6} ability works at instant speed too: at the end of an opponent's turn, put Colossal Clone Master in as another Spock, or Lt. Arex for three cards and up to three lands."
+              "Momentary Blink and Temporal Tribulation are instants, so hold one for the removal spell aimed at Spock."
             ]
           },
           {
@@ -324,8 +325,9 @@
               "Felidar Retreat makes a 2/2 Cat per land when you are behind and puts a +1/+1 counter on the whole team when the board is stable. It is an enchantment, so it survives Wrath of God and rebuilds the army.",
               "Shuttlecraft Galileo is the evasion: tap two 4/4 Beasts (at sorcery speed) to station it to 6, and from then on each time it attacks, up to seven attackers gain flying. Captain Kirk gives it +3/+3.",
               "Multani counts every land you control and every land card in your graveyard, so cracked fetch lands and cycled duals grow it; if it dies, pay {1}{G} and return two lands to hand to put it back in your hand, then replay them for more landfall. Lt. Arex tramples for your land-name count.",
+              "Planet Killer is the top end: at eight differently named lands Spock casts it for free. It can't be destroyed, so Wrath of God and Austere Command leave it on the table; it must attack each combat, and each hit puts a +1/+1 counter on it for every land the defending player controls.",
               "Late on, Warp Speed's draw-two costs {X} less where X is your land names, so at seven or more names it is {U}{U} and a sacrifice.",
-              "A creature sweeper on a turn you can't rebuild is how this loses: Loot, Wayward Swordtooth, Oracle of Mul Daya and every payoff creature die together. Hold Heroic Intervention for it, and keep Exploration and Felidar Retreat, which survive it."
+              "A creature sweeper on a turn you can't rebuild is how this loses: Loot, Wayward Swordtooth, Oracle of Mul Daya, Captain Janeway and every payoff creature die together. Hold Heroic Intervention for it, and keep Exploration and Felidar Retreat, which survive it."
             ]
           }
         ]
@@ -402,7 +404,7 @@
           "why": "Two mana at instant speed: scry 2, then draw a card, so you know and partly choose what Spock reveals on his next trigger. Kicked for {G} more, it also puts a land from your hand onto the battlefield. The Guardian of Forever's {4} ability sacrifices Spock and returns him at the end step, one extra Spock trigger for four mana; The Command Zone's and TCGplayer's upgrade lists both cut it."
         }
       ],
-      "win_conditions_note": "The core trades Planet Killer and Giant Space Amoeba for interaction, and Starfield Vocalist replaces Syndicate Liquidators; Felidar Retreat and Rampaging Baloths turn land drops into an army instead. The 2026-11-18 review swaps add Multani as a ninth finisher, so decks/landing-party.md is back at the stock count of 9."
+      "win_conditions_note": "The core trades Planet Killer and Giant Space Amoeba for interaction, and Starfield Vocalist replaces Syndicate Liquidators; Felidar Retreat and Rampaging Baloths turn land drops into an army instead. The 2026-11-18 review swaps add Multani as a ninth finisher and the 2026-12-11 review brings Planet Killer back as a tenth, so decks/landing-party.md is above the stock count of 9."
     },
     {
       "id": "worlds",
@@ -500,7 +502,8 @@
       "Wrath of God comes out, which leaves Austere Command as the only board wipe. That suits a deck that wins with its own army, but it is one fewer reset if you fall behind.",
       "Changed on 2026-11-15: Genesis Device replaced Springheart Nantuko. After your CardTrader order (Warp Speed, three slow lands, Stable Wormhole and the three Land Engine extras) went into the deck, two cuts changed: Crop Rotation now replaces Sulu and Avenger of Zendikar replaces Captain Kirk.",
       "Changed on 2026-11-15 after comparing with The Command Zone's upgrade list (episode 773): Planar Genesis replaced Kellan, the Kid, which added one more side theme where a lands card fits better.",
-      "Changed on 2026-11-30: premium options from the 2026-11-30 review: Displacer Kitten, Worldly Tutor, Boseiju, Otawara and Temporal Anomaly join Field of the Dead. Only Worldly Tutor and Field of the Dead are Game Changers; the rest fit bracket 2. Doubling Season and Rhystic Study were left out: most tokens here are 1/1s, and Rhystic Study is generic draw that needs bracket 3."
+      "Changed on 2026-11-30: premium options from the 2026-11-30 review: Displacer Kitten, Worldly Tutor, Boseiju, Otawara and Temporal Anomaly join Field of the Dead. Only Worldly Tutor and Field of the Dead are Game Changers; the rest fit bracket 2. Doubling Season and Rhystic Study were left out: most tokens here are 1/1s, and Rhystic Study is generic draw that needs bracket 3.",
+      "Changed on 2026-12-11: the 2026-12-11 review put Captain Kathryn Janeway (bracket 2) in for Chief Montgomery Scott and Temporal Anomaly in for Temple of Plenty, and cut Sulu, Starfleet Communicator and Temple of the False God. The package stays as it was when declined; if you revisit it, Crop Rotation, Planar Genesis, Krosan Verge and Captain Janeway's swap need new cuts."
     ],
     "win_conditions": {
       "now": 8,
@@ -628,6 +631,42 @@
       "in": "Celebrate the Mountain-king",
       "out": "T'Pring, Never Parted",
       "why": "Four mana exiles a nonland permanent from each opponent, and Starfield Vocalist makes it two from each; recruit also loots a card. T'Pring was a 5-mana fight that needs a big enough creature."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "Captain Kathryn Janeway",
+      "out": "Chief Montgomery Scott",
+      "why": "A fifth extra land drop, and every creature that enters explores, tokens included: M'Ress, Scute Swarm, Rampaging Baloths and Felidar Retreat turn each land into more explores, which put lands in your hand for the extra drops or let you mill a top card Spock can't use. Starfield Vocalist makes each one explore twice. Chief Montgomery Scott's {6} ability was the slowest card in the deck. In 34% of Spock decks; owned, from the Bulk pile."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "Planet Killer",
+      "out": "Starfleet Communicator",
+      "why": "Back from the precon as the top end Spock casts for free once you control eight differently named lands: a 9/9 flier that can't be destroyed, so your own Wrath of God leaves it standing, and each hit grows it by the defending player's land count. In 39% of Spock decks. Starfleet Communicator draws nothing until two creatures each carry one."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "World Breaker",
+      "out": "Lieutenant Hikaru Sulu",
+      "why": "A ninth answer with a body: casting it, Spock's free cast at seven land names included, exiles an artifact, enchantment or land, and the 5/7 reach blocks fliers. When it dies, {2}{C} and a sacrificed land return it to your hand, and Mole Man or Ancient Greenwarden replay that land for another landfall trigger. Sulu is a 3/3 that explores only when tapped. Owned, from the World Shaper cuts."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "Breeding Pool",
+      "out": "Reliquary Tower",
+      "why": "Green-blue that enters untapped for 2 life, and as a Forest Island it is a target for Nature's Lore and Farseek. In 62% of Spock decks, the most of any card this deck didn't run. Reliquary Tower makes only colourless mana, and with five extra land drops the hand rarely holds more than seven cards. Owned, from the Bulk pile."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "Ni'Var Science Academy",
+      "out": "Temple of the False God",
+      "why": "Blue that enters untapped from your third land on, and always with Warp Speed out. Entering untapped it surveils 1, which clears a top card Spock can't use before he reveals it, twice with Starfield Vocalist or Ancient Greenwarden out. Temple of the False God is colourless and makes no mana until you control five lands. Owned, from the Bulk pile."
+    },
+    {
+      "date": "2026-12-11",
+      "in": "Temporal Anomaly",
+      "out": "Temple of Plenty",
+      "why": "An untapped land that later becomes a card and a better land: {3}{G}, tap and sacrifice it to mill four, take a permanent card from them and create a New Planet token that taps for any colour, which is another landfall trigger. Mole Man and Ancient Greenwarden replay it from the graveyard, and the milled lands grow Multani. Temple of Plenty enters tapped. Ordered on CardTrader in the 2026-11-30 review."
     }
   ]
 }
