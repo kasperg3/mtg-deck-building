@@ -352,7 +352,8 @@ creatures.
    all.
    **Brackets** (`tools/brackets.py`, `tools/combos.py`): the played deck
    must fit the bracket its deck file declares (Game Changers, Permanent Fast
-   Mana, extra-turn cards, two-card combos from Commander Spellbook), and the
+   Mana, extra-turn cards, two-card combos from Commander Spellbook, except
+   the deck file's `Unintended combos`), and the
    bracket 3 package must fit bracket 3 with every option taken; either fails
    the check. A direction that needs a higher bracket than declared is a
    warning, and so is a card whose text reads like mass land denial (read it
@@ -488,9 +489,16 @@ them from; never restate a bracket rule from memory.
   that the file doesn't know still counts, and the verifier warns about it.
   Sol Ring is not a Game Changer: every deck gets one.
 - **Two-card combos** that loop, lock or win are out of brackets 1–3 at any
-  point in the game (the old "not before turn six" exception is gone). Intent
-  matters, but a combo you find in your own list should be replaced, not
-  kept: World Shaper's precon came with The Gitrog Monster and Dakmor Salvage.
+  point in the game (the old "not before turn six" exception is gone). The
+  rule is about intent: never add a card that completes one. A combo that
+  came in the precon may stay if the user wants it (ask; don't cut it on your
+  own). List it in the deck file under the Bracket line as
+  `- **Unintended combos:** A + B (why it stays; how not to use it)`, several
+  separated by `;` (so no `;` inside a note). The verifier then doesn't count
+  it against the bracket, reports it as kept, and warns once it is no longer
+  a combo in the deck; the deck page shows the line. World Shaper keeps The
+  Gitrog Monster + Dakmor Salvage this way (both in the precon; user's call,
+  2026-12-14). Etiquette: don't win with an unintended combo.
   `tools/combos.py decks/<deck>.md` lists what Commander Spellbook knows; it
   doesn't know every combo, so still read new cards against the deck. A
   combo that needs a third card (Syr Konrad and Mindcrank end games only

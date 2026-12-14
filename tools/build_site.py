@@ -985,6 +985,8 @@ def build_deck(d, index):
     note_bits = [f"<b>{E(br_full)}</b> — {E(br_note)}" if br_note else f"<b>{E(br_full)}</b>",
                  "Game Changers: " + E(", ".join(f"{g} ({cards.info(g).get('gc_category') or 'Game Changer'})" for g in gcs))
                  if gcs else "No Game Changers"]
+    if meta.get("Unintended combos"):
+        note_bits.append(f"Unintended combo: {E(meta['Unintended combos'])}")
     hero = f"""<section class="dhero">
   <div class="dhero-bg" aria-hidden="true">{duo(art)}</div>
   <div class="wrap dhero-in">

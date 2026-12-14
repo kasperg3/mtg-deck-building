@@ -23,8 +23,10 @@ Checks, per direction, with the core package applied first:
     file declares (`- **Bracket:** 3 (…)`): Game Changers and their Permanent
     Fast Mana category, extra-turn cards (at most one below bracket 4), and
     two-card combos from Commander Spellbook (none below bracket 4; see
-    tools/combos.py). Directions that need a higher bracket than declared are
-    warned about. Mass land denial is matched from rules text and only warned
+    tools/combos.py). A combo the deck file lists under `- **Unintended combos:**`
+    (it came with the precon and stays) doesn't count; one listed but no longer
+    in the deck is warned about. Directions that need a higher bracket than
+    declared are warned about. Mass land denial is matched from rules text and only warned
     about
   * bracket3 package (swaps against the played deck): cuts in the deck, additions
     not, 100 cards, colour identity, legality, bracket 3 with every premium
@@ -148,7 +150,8 @@ def main():
             list(commanders) + [n for _, n in pairs],
             text=lambda n: info(n).get("oracle_text"),
             scryfall_flag=lambda n: (index.get(key(n)) or {}).get("scryfall_game_changer"),
-            combos=find_combos(commanders, pairs, offline=args.offline))
+            combos=find_combos(commanders, pairs, offline=args.offline),
+            unintended=listed_combos)
 
     allowed = set().union(*(set(info(c).get("color_identity") or []) for c in commanders)) \
         if commanders else set("WUBRG")
@@ -167,6 +170,7 @@ def main():
                      f"({', '.join(lagging)}); tools/brackets.py is used for those")
     declared_path = ROOT / (spec.get("played_deck") or spec["deck"])
     declared = brackets.declared(declared_path)
+    listed_combos = brackets.unintended(declared_path)
 
     mld_seen = set()
 
@@ -357,6 +361,12 @@ def main():
         played_a = assess(have)
         bracket_report(spec["played_deck"] + (f" (declared bracket {declared})" if declared else ""),
                        played_a, declared, fail=True)
+        for u in brackets.stale_unintended(played_a, listed_combos):
+            warns.append(f"{spec['played_deck']}: '{' + '.join(u['cards'])}' is listed under Unintended combos "
+                         "but isn't a combo in the deck any more; remove it from the deck file")
+        for c in played_a["unintended_combos"]:
+            warns.append(f"{spec['played_deck']}: keeps the unintended two-card combo {brackets.combo_name(c)} "
+                         "(listed in the deck file; don't win with it)")
         print(f"played deck brackets: fits {brackets.label(played_a['floor'])}+ · {brackets.summary(played_a)}")
         pend = [s["in"] for d in picked for s in d["swaps"] if s.get("pending")]
         print(f"played deck: {spec['played_deck']} = stock + {len(applied)} swaps + {len(changes)} later change(s)"

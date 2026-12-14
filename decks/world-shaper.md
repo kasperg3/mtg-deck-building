@@ -6,6 +6,7 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 1 (Crop Rotation)
 - **Bracket:** 3 (one Game Changer; Planetary Annihilation is borderline mass land denial)
+- **Unintended combos:** The Gitrog Monster + Dakmor Salvage (both came in the precon. With Gitrog out you can loop Dakmor at cleanup and mill your whole library, so don't: discard another card, or draw instead of dredging)
 - **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30)
 
 ## Commander (1)

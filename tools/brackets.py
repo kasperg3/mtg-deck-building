@@ -24,6 +24,12 @@ What the card rules can't see: bracket 1 vs 2 is about theme and intent, and
 in a deck built to recur it. Mass land denial is matched from rules text as a
 question for review, never as a verdict (Planetary Annihilation leaves six
 lands each). Two-card combos come from Commander Spellbook (tools/combos.py).
+
+Intent: the update bars two-card combos you meant to build. One that came in
+the precon and that you keep is listed in the deck file as
+    - **Unintended combos:** The Gitrog Monster + Dakmor Salvage (why; how not to use it)
+(several separated by ";"). Those don't count against the declared bracket;
+etiquette is not to win with them.
 """
 
 import re
@@ -148,12 +154,13 @@ MASS_LAND_DENIAL = re.compile(
     r"|\bnonbasic lands are \w+")                                    # Blood Moon
 
 
-def assess(names, text=None, scryfall_flag=None, combos=None):
+def assess(names, text=None, scryfall_flag=None, combos=None, unintended=()):
     """What in a deck (a list of card names, commander included) the bracket rules look at.
 
     text(name) -> oracle text (for extra turns and mass land denial; skipped when None),
     scryfall_flag(name) -> Scryfall's game_changer flag, combos: Commander Spellbook
-    combos fully in the deck (tools/combos.py; None = not checked).
+    combos fully in the deck (tools/combos.py; None = not checked), unintended: the
+    deck file's unintended combos (see unintended()), kept out of the bracket count.
     """
     names = list(dict.fromkeys(names))
     flag = scryfall_flag or (lambda n: False)
@@ -164,7 +171,12 @@ def assess(names, text=None, scryfall_flag=None, combos=None):
         "extra_turns": [], "mass_land_denial": [],
         "two_card_combos": None if combos is None else [c for c in combos if c["pieces"] <= 2],
         "other_combos": None if combos is None else [c for c in combos if c["pieces"] > 2],
+        "unintended_combos": [],
     }
+    keep = [frozenset(map(_k, u["cards"])) for u in unintended]
+    if out["two_card_combos"]:
+        out["unintended_combos"] = [c for c in out["two_card_combos"] if frozenset(map(_k, c["cards"])) in keep]
+        out["two_card_combos"] = [c for c in out["two_card_combos"] if c not in out["unintended_combos"]]
     if text:
         for n in names:
             t = (text(n) or "").lower()
@@ -216,6 +228,8 @@ def summary(a):
         bits.append("combos not checked")
     else:
         bits.append(f"two-card combos: {len(a['two_card_combos'])}, larger combos: {len(a['other_combos'])}")
+        if a["unintended_combos"]:
+            bits.append("unintended (deck file): " + "; ".join(combo_name(c) for c in a["unintended_combos"]))
     return " · ".join(bits)
 
 
@@ -223,6 +237,26 @@ def declared(deck_path):
     """The bracket a deck file declares in its `- **Bracket:** 3 (…)` line, or None."""
     m = re.search(r"^- \*\*Bracket:\*\*\s*(\d)", Path(deck_path).read_text(), re.M)
     return int(m.group(1)) if m else None
+
+
+def unintended(deck_path):
+    """The deck file's `- **Unintended combos:** A + B (note); C + D` line as
+    [{"cards": [A, B], "note": note}], or []."""
+    m = re.search(r"^- \*\*Unintended combos:\*\*\s*(.+)$", Path(deck_path).read_text(), re.M)
+    out = []
+    for item in (m.group(1).split(";") if m else []):
+        im = re.match(r"\s*(.+?)\s*(?:\((.*)\))?\s*$", item)
+        if im and "+" in im.group(1):
+            out.append({"cards": [c.strip() for c in im.group(1).split(" + ")], "note": (im.group(2) or "").strip()})
+    return out
+
+
+def stale_unintended(a, listed):
+    """Listed unintended combos that aren't in the deck's combos any more (only when combos were checked)."""
+    if a["two_card_combos"] is None:
+        return []
+    found = {frozenset(map(_k, c["cards"])) for c in a["unintended_combos"]}
+    return [u for u in listed if frozenset(map(_k, u["cards"])) not in found]
 
 
 def scryfall_mismatch(cards):
@@ -265,7 +299,8 @@ def main():
     for path in sys.argv[1:]:
         commanders, cards = parse_deck(path)
         names = commanders + [n for _, n in cards]
-        a = assess(names, combos=find_combos(commanders, cards))
+        listed = unintended(path)
+        a = assess(names, combos=find_combos(commanders, cards), unintended=listed)
         want = declared(path)
         print(f"{path}: declares {label(want) if want else 'no bracket'}; the cards fit {label(a['floor'])} or higher")
         print(f"  {summary(a)}")
@@ -273,6 +308,10 @@ def main():
             print(f"  combo: {combo_name(c)} -> {', '.join(c['produces'][:3])}")
         for p in problems(a, want) if want else []:
             print(f"  ! {p}")
+        for u in listed:
+            gone = u in stale_unintended(a, listed)
+            print(f"  {'~' if gone else '='} unintended combo {' + '.join(u['cards'])}"
+                  + (": no longer in the deck, remove it from the deck file" if gone else f" ({u['note']})" if u["note"] else ""))
         print("  (extra turns and mass land denial need rules text: tools/verify_comparison.py checks them)")
 
 
