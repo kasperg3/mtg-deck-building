@@ -188,7 +188,8 @@
   }
 
   function swapsHTML(swaps) {
-    const flags = s => [(card(s.in) || {}).game_changer && `<span class="pill gc">Game Changer</span>`,
+    const gcLabel = n => { const c = card(n) || {}; return c.game_changer ? `Game Changer${c.gc_category ? " · " + c.gc_category : ""}` : ""; };
+    const flags = s => [gcLabel(s.in) && `<span class="pill gc">${esc(gcLabel(s.in))}</span>`,
       s.owned && `<span class="pill picked">already owned</span>`,
       s.pending && `<span class="pill">not bought yet</span>`,
       s.date && `<span class="pill">${esc(s.date)}</span>`].filter(Boolean).join("");
@@ -207,7 +208,7 @@
       <div class="body">
         <div class="table-scroll"><table>
           <tr><th>Card</th><th class="num">EUR</th><th class="num">USD</th><th>Replaces</th></tr>
-          ${items.map(s => `<tr><td>${esc(s.in)}${(card(s.in) || {}).game_changer ? ` <span class="muted small">(Game Changer)</span>` : ""}</td>
+          ${items.map(s => `<tr><td>${esc(s.in)}${(card(s.in) || {}).game_changer ? ` <span class="muted small">(Game Changer${(card(s.in) || {}).gc_category ? ": " + esc(card(s.in).gc_category) : ""})</span>` : ""}</td>
             <td class="num" title="${esc(s.p.eur_set || "")}">${money(s.p.eur, "€")}</td>
             <td class="num" title="${esc(s.p.usd_set || "")}">${money(s.p.usd, "$")}</td>
             <td class="small muted">${esc(s.out)}</td></tr>`).join("")}
@@ -332,14 +333,14 @@
     const gcAll = B.gc_now.length + B.gc_core.length + B.gc_premium.length - B.gc_out.length;
     const wc = B.win_conditions || {};
     h += `<section class="dir" id="bracket3"><div class="dir-head">
-      <h2 style="margin:0">${esc(B.name)}${B.applied ? `<span class="pill picked">✓ in the deck since ${esc(B.applied)}</span>` : ""}${B.declined ? `<span class="pill">not planned</span>` : ""}<span class="pill gc">up to 3 Game Changers</span></h2>
+      <h2 style="margin:0">${esc(B.name)}${B.applied ? `<span class="pill picked">✓ in the deck since ${esc(B.applied)}</span>` : ""}${B.declined ? `<span class="pill">not planned</span>` : ""}<span class="pill gc">up to 3 Game Changers, no fast mana</span></h2>
       <div class="totals">Package: <b>${both(B.cost_usd, B.cost_eur)}</b>${B.budget_eur != null ? ` · budget €${B.budget_eur}` : ""} · avg MV ${B.avg_now} → ${B.avg_after}</div></div>
       ${B.declined ? `<p><b>Not planned.</b> On ${esc(B.declined)} you chose to keep this deck as it is, so these swaps are kept here for reference only.</p>` : ""}
       <p class="muted">${esc(B.description || "")}</p>
-      <p class="small muted">${esc(B.rule || "")} ${B.applied ? `These swaps are in ${esc(D.played_deck || D.deck)} since ${esc(B.applied)}; "Before" is the deck just before them.` : `These swaps apply to ${esc(D.played_deck || D.deck)}, the deck as you play it now${B.date ? ` (${esc(B.date)})` : ""}.`}</p>
+      <p class="small muted">${esc(B.rule || "")}${B.rule_updated ? ` (Rules as of ${esc(B.rule_updated)}.)` : ""} ${B.applied ? `These swaps are in ${esc(D.played_deck || D.deck)} since ${esc(B.applied)}; "Before" is the deck just before them.` : `These swaps apply to ${esc(D.played_deck || D.deck)}, the deck as you play it now${B.date ? ` (${esc(B.date)})` : ""}.`}</p>
       <div class="panel table-scroll" style="margin:12px 0"><table>
         <tr><th></th><th class="num">${B.applied ? "Before" : "Now"}</th><th class="num">${B.applied ? "With the package (now)" : "With the package"}</th><th class="num">With every premium option</th></tr>
-        <tr><td>Game Changers (bracket 3 allows 3)</td><td class="num">${B.gc_now.length}</td><td class="num">${B.gc_now.length + B.gc_core.length}</td><td class="num">${gcAll}</td></tr>
+        <tr><td>Game Changers (bracket 3 allows 3, none from Permanent Fast Mana${B.gc_fast && B.gc_fast.length ? `; fast mana here: ${esc(B.gc_fast.join(", "))}` : ""})</td><td class="num">${B.gc_now.length}</td><td class="num">${B.gc_now.length + B.gc_core.length}</td><td class="num">${gcAll}</td></tr>
         <tr><td>Which</td><td class="small muted">${esc(B.gc_now.join(", ") || "none")}</td><td class="small muted">${esc([...B.gc_now, ...B.gc_core].join(", ") || "none")}</td><td class="small muted">${esc([...B.gc_now, ...B.gc_core, ...B.gc_premium].filter(n => !B.gc_out.includes(n)).join(", ") || "none")}</td></tr>
         ${wc.now != null ? `<tr><td>Win conditions</td><td class="num">${esc(wc.now)}</td><td class="num">${esc(wc.after)}</td><td class="num"></td></tr>` : ""}
         <tr><td>Cost of cards in</td><td class="num">—</td><td class="num"><b>${both(B.cost_usd, B.cost_eur)}</b></td><td class="num">${both(B.cost_usd + B.premium_cost_usd, B.cost_eur + B.premium_cost_eur)}</td></tr>

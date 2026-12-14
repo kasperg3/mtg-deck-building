@@ -8,7 +8,8 @@ Checks, per direction, with the core package applied first:
   * every cut is in the deck, every addition is not, no duplicates, nothing both ways
   * the post-swap list is exactly 100 cards
   * colour identity and Commander legality of every added card
-  * Game Changers (from the cached index, no network) in each direction
+  * Game Changers in each direction, from tools/brackets.py (the 2026-12-14 list
+    with categories; Scryfall's flag lags) plus anything newer Scryfall flags
   * budget_eur against the cards coming in
   * recomputes the metrics that can be derived from rules text and flags drift:
     Lands, Different land names, Extra land drops, Landfall payoffs
@@ -18,9 +19,18 @@ Checks, per direction, with the core package applied first:
   * played deck: the stock list plus the core, the picked direction (minus swaps
     marked "pending") and "deck_changes" must reproduce "played_deck" exactly, so a
     swap made in the deck file can't be left out of the comparison
+  * brackets (tools/brackets.py): the played deck must fit the bracket its deck
+    file declares (`- **Bracket:** 3 (…)`): Game Changers and their Permanent
+    Fast Mana category, extra-turn cards (at most one below bracket 4), and
+    two-card combos from Commander Spellbook (none below bracket 4; see
+    tools/combos.py). Directions that need a higher bracket than declared are
+    warned about. Mass land denial is matched from rules text and only warned
+    about
   * bracket3 package (swaps against the played deck): cuts in the deck, additions
-    not, 100 cards, colour identity, legality, at most three Game Changers with
-    every premium option, budget, and win conditions not below the current count
+    not, 100 cards, colour identity, legality, bracket 3 with every premium
+    option (at most three Game Changers, none from Permanent Fast Mana, no
+    two-card combo, at most one extra-turn card), budget, and win conditions
+    not below the current count
   * dependencies of every cut (directions, deck_changes, bracket3; see
     tools/deck_dependencies.py): cards that name the cut card's subtypes or
     "basic", search effects left with fewer targets than they want, and land
@@ -34,8 +44,9 @@ Checks, per direction, with the core package applied first:
     touch. For review: a doubler is only worth what it doubles
 
 Rules text comes from one Scryfall /cards/collection call (<=75 names) and is
-cached in .cache/oracle.json, so repeat runs are offline. --offline uses only
-that cache and skips whatever it is missing.
+cached in .cache/oracle.json; combos are cached in .cache/combos.json. Repeat
+runs are offline. --offline uses only those caches and skips whatever they are
+missing.
 """
 
 import argparse
@@ -48,7 +59,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import brackets  # noqa: E402
 from build_comparison import key, parse_deck  # noqa: E402
+from combos import find as find_combos  # noqa: E402
 from deck_dependencies import check_cut  # noqa: E402
 from multipliers import report as multiplier_report  # noqa: E402
 
@@ -119,9 +132,23 @@ def main():
                          + commanders + [n for _, n in cards] + [n for _, n in played or []],
                          offline=args.offline)
     index = json.loads((ROOT / ".cache" / "card-index.json").read_text())["cards"]
+    lagging, unknown = brackets.scryfall_mismatch(index)
+    brackets.overlay(index)
 
     def info(n):
         return oracle.get(key(n)) or {}
+
+    def is_gc(n):
+        return brackets.is_game_changer(n, (index.get(key(n)) or {}).get("scryfall_game_changer"))
+
+    def assess(pool):
+        """Bracket assessment of a pool ([(qty, name)] or {name: qty}) plus the commanders."""
+        pairs = [(q, n) for n, q in pool.items() if q > 0] if isinstance(pool, dict) else list(pool)
+        return brackets.assess(
+            list(commanders) + [n for _, n in pairs],
+            text=lambda n: info(n).get("oracle_text"),
+            scryfall_flag=lambda n: (index.get(key(n)) or {}).get("scryfall_game_changer"),
+            combos=find_combos(commanders, pairs, offline=args.offline))
 
     allowed = set().union(*(set(info(c).get("color_identity") or []) for c in commanders)) \
         if commanders else set("WUBRG")
@@ -132,6 +159,30 @@ def main():
 
     fails, warns = [], []
     seen = set()
+    if unknown:
+        warns.append(f"Scryfall flags Game Changers that tools/brackets.py ({brackets.UPDATED}) doesn't list: "
+                     f"{', '.join(unknown)}. A newer bracket update? Add them to GAME_CHANGERS with their category.")
+    if lagging:
+        warns.append(f"Scryfall's Game Changer flags haven't caught up with the {brackets.UPDATED} update "
+                     f"({', '.join(lagging)}); tools/brackets.py is used for those")
+    declared_path = ROOT / (spec.get("played_deck") or spec["deck"])
+    declared = brackets.declared(declared_path)
+
+    mld_seen = set()
+
+    def bracket_report(label, a, target, fail, known=()):
+        """Fail (or warn) on what `target` doesn't allow, leaving out the `known` problems
+        (a direction's, already reported for stock); warn once per mass land denial card."""
+        for p in brackets.problems(a, target) if target else []:
+            if p not in known:
+                (fails if fail else warns).append(f"{label}: {p}")
+        new_mld = [n for n in a["mass_land_denial"] if n not in mld_seen]
+        mld_seen.update(new_mld)
+        if new_mld:
+            warns.append(f"{label}: mass land denial? {', '.join(new_mld)} "
+                         "(no bracket below 5 allows it; read the card and decide)")
+        if a["two_card_combos"] is None:
+            warns.append(f"{label}: combos not checked (Commander Spellbook unreachable, nothing cached)")
     dep_open, dep_explained = [], []   # dependency flags: never fail, only for review
     mult_lines, mult_seen = [], set()
 
@@ -201,16 +252,23 @@ def main():
         for label, pred in TEXT_METRICS.items():
             out[label] = sum(1 for _, n in spells + [(1, c) for c in commanders]
                              if pred((info(n).get("oracle_text") or "").lower()))
-        out["Game Changers"] = sum(q for q, n in pool if (index.get(key(n)) or {}).get("game_changer"))
-        gc = sorted({n for q, n in pool if (index.get(key(n)) or {}).get("game_changer")})
+        out["Game Changers"] = sum(q for q, n in pool if is_gc(n))
+        gc = sorted({n for q, n in pool if is_gc(n)})
         return out, gc
 
     base, base_gc = metrics_of(list(cards))
+    base_a = assess(list(cards))
     sm = (spec.get("analysis") or {}).get("stock_metrics") or {}
+    print(f"brackets as of {brackets.UPDATED}; {declared_path.relative_to(ROOT)} declares "
+          + (brackets.label(declared) if declared else "no bracket"))
     print(f"stock: {base['Cards']} cards · "
           f"{base['Lands']} lands · {base['Different land names']} names · "
           f"{base['Extra land drops']} extra drops · {base['Landfall payoffs']} landfall payoffs · "
-          f"{len(base_gc)} Game Changers")
+          f"{len(base_gc)} Game Changers · fits bracket {base_a['floor']}+")
+    if not declared:
+        warns.append(f"{declared_path.relative_to(ROOT)} has no '- **Bracket:** N (…)' line; brackets not checked")
+    stock_problems = set(brackets.problems(base_a, declared)) if declared else set()
+    bracket_report("stock", base_a, declared, fail=False)
     for k in ("Lands", "Different land names", *TEXT_METRICS, "Game Changers"):
         if k in sm and sm[k] != base[k]:
             fails.append(f"stock_metrics['{k}'] = {sm[k]}, rules text says {base[k]}")
@@ -248,7 +306,9 @@ def main():
             if k in m and m[k] != v:
                 fails.append(f"{d['name']}: metric '{k}' = {v}, rules text says {m[k]}")
         if gc:
-            warns.append(f"{d['name']} adds Game Changers: {', '.join(sorted(set(gc)))}")
+            warns.append(f"{d['name']} has Game Changers: "
+                         + ", ".join(f"{n} [{brackets.category(n) or 'not categorised'}]" for n in sorted(set(gc))))
+        bracket_report(d["name"], assess(pool), declared, fail=False, known=stock_problems)
         dependencies(d["name"], core + d["swaps"], counts(pool))
         multipliers(d["name"], core + d["swaps"], counts(pool))
         wins = d.get("metrics", {}).get(WIN_KEY)
@@ -294,6 +354,10 @@ def main():
                          "Add the swap to \"deck_changes\" (or mark an unbought swap \"pending\").")
         dependencies("deck change", changes, have)
         multipliers("deck change", changes, have)
+        played_a = assess(have)
+        bracket_report(spec["played_deck"] + (f" (declared bracket {declared})" if declared else ""),
+                       played_a, declared, fail=True)
+        print(f"played deck brackets: fits {brackets.label(played_a['floor'])}+ · {brackets.summary(played_a)}")
         pend = [s["in"] for d in picked for s in d["swaps"] if s.get("pending")]
         print(f"played deck: {spec['played_deck']} = stock + {len(applied)} swaps + {len(changes)} later change(s)"
               + (f" + {b3['name']} ({len(b3_in_deck)})" if b3_in_deck else "")
@@ -302,7 +366,7 @@ def main():
     # --- bracket 3 package -------------------------------------------------
     if b3 and played is not None:
         def gcs(pool):
-            return sorted(n for n, q in pool.items() if q > 0 and (index.get(key(n)) or {}).get("game_changer"))
+            return sorted(n for n, q in pool.items() if q > 0 and is_gc(n))
 
         pool = counts(played)
         # check the package against the deck as it was when it was applied or declined:
@@ -336,8 +400,7 @@ def main():
                 fails.append(f"{s['in']} is outside the deck's colour identity ({''.join(card['color_identity'])})")
             if card["commander"] not in ("legal", "not_legal"):
                 fails.append(f"{s['in']} is '{card['commander']}' in Commander")
-        if len(gcs(pool)) > 3:
-            fails.append(f"{b3['name']}: {len(gcs(pool))} Game Changers with every option ({', '.join(gcs(pool))}); bracket 3 allows 3")
+        bracket_report(f"{b3['name']} with every option", assess(pool), 3, fail=True)
         cost = sum((index.get(key(s["in"])) or {}).get("eur") or 0 for s in b3.get("swaps", []) if not s.get("owned"))
         prem = sum((index.get(key(s["in"])) or {}).get("eur") or 0 for s in b3.get("premium", []) if not s.get("owned"))
         if b3.get("budget_eur") is not None and cost > b3["budget_eur"]:

@@ -27,6 +27,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brackets  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "comparison_template.html"
 INDEX_FILE = ROOT / ".cache" / "card-index.json"
@@ -107,10 +110,14 @@ def build_index():
 
 
 def load_index(refresh, max_age_days):
+    """The cached index, with Game Changer flags and categories from tools/brackets.py
+    (Scryfall's own flag is kept as `scryfall_game_changer`)."""
     stale = not INDEX_FILE.exists() or time.time() - INDEX_FILE.stat().st_mtime > max_age_days * 86400
     if refresh or stale:
         build_index()
-    return json.loads(INDEX_FILE.read_text())
+    index = json.loads(INDEX_FILE.read_text())
+    brackets.overlay(index["cards"])
+    return index
 
 
 def api_entry(card):
@@ -164,6 +171,7 @@ def fetch_cards(names, cards):
             break
         for card in data.get("data", []):
             entry = api_entry(card)
+            brackets.overlay({key(card["name"]): entry})
             cards[key(card["name"])] = entry
             for face in card.get("card_faces") or []:
                 cards.setdefault(key(face.get("name", "")), entry)
@@ -332,10 +340,14 @@ def main():
         else:
             before = base
         after, probs = apply_swaps(before, b3["swaps"])
-        _, probs_all = apply_swaps(before, b3_swaps)
+        every, probs_all = apply_swaps(before, b3_swaps)
         problems += [f"{b3['name']}: {p}" for p in dict.fromkeys(probs + probs_all)]
         gc_now = [n for _, n in before if is_gc(n)]
+        b3_a = brackets.assess(commanders + [n for _, n in every],
+                               scryfall_flag=lambda n: (cards.get(key(n)) or {}).get("scryfall_game_changer"))
         b3 = {**b3,
+              "rule": brackets.rule(3), "rule_updated": brackets.UPDATED,
+              "gc_fast": b3_a["fast_mana"],
               "cost_usd": cost(b3["swaps"], "usd"), "cost_eur": cost(b3["swaps"], "eur"),
               "premium_cost_usd": cost(b3.get("premium", []), "usd"),
               "premium_cost_eur": cost(b3.get("premium", []), "eur"),
@@ -344,9 +356,7 @@ def main():
               "gc_premium": [s["in"] for s in b3.get("premium", []) if is_gc(s["in"])],
               "gc_out": [s["out"] for s in b3_swaps if is_gc(s["out"])],
               "avg_now": curve(before, cards)["average"], "avg_after": curve(after, cards)["average"]}
-        gc_total = len(gc_now) + len(b3["gc_core"]) + len(b3["gc_premium"]) - len(b3["gc_out"])
-        if gc_total > 3:
-            problems.append(f"{b3['name']}: {gc_total} Game Changers with every option, bracket 3 allows 3")
+        problems += [f"{b3['name']} with every option: {p}" for p in brackets.problems(b3_a, 3)]
         if b3.get("budget_eur") is not None and b3["cost_eur"] > b3["budget_eur"]:
             problems.append(f"{b3['name']}: cards in cost €{b3['cost_eur']:.2f}, over the €{b3['budget_eur']} budget")
 

@@ -43,6 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
 from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
 
@@ -679,6 +680,11 @@ def bracket(meta):
     return (m.group(1), (m.group(2) or "").strip()) if m else ("—", "")
 
 
+def bracket_name(br):
+    """"Clash" for "3" (names from the 2026-12-14 update, tools/brackets.py)."""
+    return brackets.BRACKETS[int(br)]["name"] if br.isdigit() and int(br) in brackets.BRACKETS else ""
+
+
 def money(v, digits=2):
     return "—" if v is None else f"€{v:.{digits}f}"
 
@@ -975,8 +981,10 @@ def build_deck(d, index):
     elif spec:
         direction = '<div class="dir"><div class="lbl">Upgrade</div><div class="d3">Options under review</div></div>'
     swaps_btn = '<a class="btn" href="#swaps">See the swaps</a>' if pairs or planned else '<a class="btn" href="#decklist">Decklist</a>'
-    note_bits = [f"<b>Bracket {E(br)}</b> — {E(br_note)}" if br_note else f"<b>Bracket {E(br)}</b>",
-                 f"Game Changers: {E(', '.join(gcs))}" if gcs else "No Game Changers"]
+    br_full = f"Bracket {br}" + (f" · {bracket_name(br)}" if bracket_name(br) else "")
+    note_bits = [f"<b>{E(br_full)}</b> — {E(br_note)}" if br_note else f"<b>{E(br_full)}</b>",
+                 "Game Changers: " + E(", ".join(f"{g} ({cards.info(g).get('gc_category') or 'Game Changer'})" for g in gcs))
+                 if gcs else "No Game Changers"]
     hero = f"""<section class="dhero">
   <div class="dhero-bg" aria-hidden="true">{duo(art)}</div>
   <div class="wrap dhero-in">
@@ -993,7 +1001,7 @@ def build_deck(d, index):
     <dl class="stats">
       <div><dt>Cards</dt><dd>{total}</dd></div>
       <div><dt>New since precon</dt><dd>{added_total}{f"<small>+{len(planned)} planned</small>" if planned else ""}</dd></div>
-      <div><dt>Bracket</dt><dd>{E(br)}</dd></div>
+      <div><dt>Bracket</dt><dd>{E(br)}{f"<small>{E(bracket_name(br))}</small>" if bracket_name(br) else ""}</dd></div>
       <div><dt>Value</dt><dd>≈ €{value:.0f}</dd></div>
     </dl>
     <p class="bnote">{" · ".join(note_bits)}</p>
@@ -1314,7 +1322,7 @@ def build_index(decks, inv, index):
         dir_name = (p["name"] + (" + Bracket 3" if s["b3_applied"] else "")) if p else ("Options under review" if d["spec"] else "Stock")
         summary = ((p.get("how_to_play") or {}).get("summary") or p.get("plays_like") or "") if p else ""
         tiles.append(f"""<a class="deckcard" href="decks/{d["slug"]}.html">
-  <div class="lbl">#{d["no"]:02d}<span class="sep">·</span>{E(guild(m.get("Colour identity")))}<span class="sep">·</span>Bracket {E(s["bracket"])}</div>
+  <div class="lbl">#{d["no"]:02d}<span class="sep">·</span>{E(guild(m.get("Colour identity")))}<span class="sep">·</span>Bracket {E(s["bracket"])}{f" {E(bracket_name(s['bracket']))}" if bracket_name(s["bracket"]) else ""}</div>
   <h3>{E(d["title"])}</h3>
   <div class="cmdr">{pips(m.get("Colour identity"))}<span>{E(", ".join(d["commanders"]))}</span></div>
   <div class="dirline"><span class="lbl">Direction</span><span class="d">{E(dir_name)}</span></div>

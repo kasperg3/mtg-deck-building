@@ -204,7 +204,10 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
   stale, so `--refresh` is only needed up front or to force fresh prices.
 - Never commit `.cache/`.
 - `tools/verify_comparison.py` caches the rules text it fetches in
-  `.cache/oracle.json` (also ignored), so repeated review runs work offline.
+  `.cache/oracle.json` and the Commander Spellbook combos in
+  `.cache/combos.json` (both ignored), so repeated review runs work offline.
+- Scryfall's `game_changer` flag lags behind Wizards' announcements and has no
+  categories, so `tools/brackets.py` overrides it (see **Brackets**).
 
 ## Steps
 
@@ -229,7 +232,10 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
      | Card draw / advantage | 8–10 |
      | Ramp | 8–10 (plus 36–38 lands) |
    - Flag categories below target with `"low": true`.
-   - Count Game Changers and note the bracket.
+   - Note the bracket: `python3 tools/brackets.py decks/<deck>.md` lists the
+     Game Changers with their category and the combos Commander Spellbook
+     finds, and compares the bracket the cards fit with the one the deck file
+     declares. Name the bracket as `3 (Clash)`. See **Brackets** below.
 
 3. **Pick directions.** Propose **three** directions that fit the commander. Each
    direction has **10 swaps in total** (the user's standing request).
@@ -265,8 +271,11 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
    Scryfall before it reaches the spec. For a token, counter, trigger or
    damage doubler, run `tools/multipliers.py` against the deck before you rate
    it (rule 8 under **Every direction is a plan**).
-   Don't add Game Changers unless the user wants a higher bracket. Avoid cards
-   already in the deck. The build script warns about both problems.
+   Don't add Game Changers unless the user wants a higher bracket, and below
+   bracket 4 never add a Permanent Fast Mana Game Changer, a card that
+   completes a two-card combo, or a second extra-turn card (see **Brackets**).
+   Avoid cards already in the deck. The build script warns about Game Changers
+   and cards already in the deck; `verify_comparison.py` checks the bracket.
 
 6. **Write the spec** at `comparisons/<deck>-upgrades.json` using the schema below.
    Card names must match Scryfall exactly. Each `why` is one or two sentences
@@ -341,6 +350,14 @@ creatures.
    drift. It also fails a direction whose `Win conditions` metric is below
    the stock count, and warns when the spec doesn't count win conditions at
    all.
+   **Brackets** (`tools/brackets.py`, `tools/combos.py`): the played deck
+   must fit the bracket its deck file declares (Game Changers, Permanent Fast
+   Mana, extra-turn cards, two-card combos from Commander Spellbook), and the
+   bracket 3 package must fit bracket 3 with every option taken; either fails
+   the check. A direction that needs a higher bracket than declared is a
+   warning, and so is a card whose text reads like mass land denial (read it
+   and decide). When Spellbook can't be reached and nothing is cached, combos
+   are reported as not checked: read the cards for combos yourself.
    **Dependencies of every cut** (directions, `deck_changes`, `bracket3`;
    `tools/deck_dependencies.py`), read from rules text, in their own section
    of the output. They **never fail the check**: cutting a mechanic can be the
@@ -450,17 +467,52 @@ This also applies to one-off swaps that never went through the three-direction
 workflow. The changelog in the deck file and `deck_changes` in the spec say the
 same thing; write both.
 
+## Brackets
+
+The rules as of the **2026-12-14 update** live in `tools/brackets.py`
+(`python3 tools/brackets.py` prints them). It is the one place the tools read
+them from; never restate a bracket rule from memory.
+
+| Bracket | Name | Game Changers | Permanent Fast Mana | Extra turns | Two-card combos | Mass land denial |
+|---|---|---|---|---|---|---|
+| 1 | Exhibition | none | none | at most one card | no | no |
+| 2 | Battlecruiser | none | none | at most one card | no | no |
+| 3 | Clash | up to 3 | none | at most one card | no | no |
+| 4 | High-Power | up to 6 | up to 3 of the 6 | allowed | allowed | no |
+| 5 | Unlimited (includes cEDH) | no limits | | | | |
+
+- **Game Changers come in five categories:** Disruption, Tutors, Resource
+  Advantage, Permanent Fast Mana and Combo Pieces. The list and categories are
+  in `tools/brackets.py`, because Scryfall's flag lags (on 2026-12-14 it still
+  had Consecrated Sphinx and lacked Displacer Kitten). A card Scryfall flags
+  that the file doesn't know still counts, and the verifier warns about it.
+  Sol Ring is not a Game Changer: every deck gets one.
+- **Two-card combos** that loop, lock or win are out of brackets 1–3 at any
+  point in the game (the old "not before turn six" exception is gone). Intent
+  matters, but a combo you find in your own list should be replaced, not
+  kept: World Shaper's precon came with The Gitrog Monster and Dakmor Salvage.
+  `tools/combos.py decks/<deck>.md` lists what Commander Spellbook knows; it
+  doesn't know every combo, so still read new cards against the deck. A
+  combo that needs a third card (Syr Konrad and Mindcrank end games only
+  with The Water Crystal) is allowed in bracket 3.
+- **Extra turns:** "Do you intend to take more than one additional turn?" One
+  extra-turn card is fine; two, or one in a deck built to recur it, is not.
+- **When Wizards announces a change**, update `tools/brackets.py` first
+  (`UPDATED`, `BRACKETS`, `GAME_CHANGERS`, `REMOVED`), then run
+  `verify_comparison.py` on every spec and `tools/brackets.py decks/*.md` to
+  see which decks and packages it affects.
+
 ## Bracket 3 package (bottom of the page)
 
 `bracket3` in the spec is a set of swaps against the deck **as played**
 (`played_deck`), shown as the last section of the page. Use it when the user
 wants a deck moved up to bracket 3.
 
-- **The rule (check it is current before relying on it):** bracket 3
-  (Upgraded) allows up to three Game Changers, no mass land denial, no chained
-  extra turns, and game-ending two-card combos only late in the game. Get the
-  Game Changers list from Scryfall (`is:gamechanger f:commander id<=<colours>`),
-  never from memory; it changes.
+- **The rule:** bracket 3 (Clash) allows up to three Game Changers, none from
+  the Permanent Fast Mana category, no two-card combos, at most one extra-turn
+  card and no mass land denial (see **Brackets**). The page prints the rule
+  from `tools/brackets.py`, so the spec doesn't carry it. Get the Game
+  Changers from `python3 tools/brackets.py`, never from memory; it changes.
 - **What bracket 3 needs is not Game Changers.** It is a faster, more
   consistent version of the same plan: more enablers for the engine, premium
   cheap interaction (the stock lists are short on counterspells and one-mana
@@ -475,10 +527,11 @@ wants a deck moved up to bracket 3.
   Cyclonic Rift) go in `premium`, each with its own cut, so the user can see
   the price and choose. Mark a card the user already owns loose `"owned": true`;
   it costs nothing and stays out of the buy list.
-- **Don't add what bracket 3 forbids.** Leave out two-card infinite combos that
-  come together early (Bloodchief Ascension with Mindcrank) and say so in
-  `notes`. Flag a borderline card already in the deck (Planetary Annihilation)
-  with its replacement.
+- **Don't add what bracket 3 forbids.** Leave out every two-card combo, early
+  or late (Bloodchief Ascension with Mindcrank), and fast-mana Game Changers
+  (Ancient Tomb, Chrome Mox, Gaea's Cradle, Serra's Sanctum, the Moxen), and
+  say so in `notes`. Flag a borderline card already in the deck (Planetary
+  Annihilation) with its replacement.
 - **Cuts follow the same rules as any direction:** check the EDHREC rate, don't
   cut a finisher without replacing it, don't cut a card the user deliberately
   brought back, and don't reuse the cut of a pending swap. Count win conditions
@@ -494,9 +547,10 @@ wants a deck moved up to bracket 3.
   date). The page then shows the package as in the deck and compares it with
   the deck before it; the deck page counts the swaps as added and cut.
 - `verify_comparison.py` checks the package: every cut is in the played deck,
-  100 cards with and without the premium options, colour identity, legality, at
-  most three Game Changers with every option taken, the budget, and win
-  conditions not below the current count.
+  100 cards with and without the premium options, colour identity, legality,
+  bracket 3 with every option taken (Game Changers, fast mana, two-card
+  combos, extra turns), the budget, and win conditions not below the current
+  count.
 
 For a new comparison on an already-upgraded deck, point the spec's `deck` at
 `decks/<deck>.md` (the current list), not the precon snapshot.
@@ -546,8 +600,7 @@ For a new comparison on an already-upgraded deck, point the spec's `deck` at
     {"date": "YYYY-MM-DD", "in": "Card In", "out": "Card Out", "why": "..."}
   ],
   "bracket3": {                               // optional; swaps against played_deck, last section of the page
-    "name": "Bracket 3 package", "date": "YYYY-MM-DD", "budget_eur": 30,
-    "rule": "One sentence stating the bracket rule.",
+    "name": "Bracket 3 package", "date": "YYYY-MM-DD", "budget_eur": 30,   // the page adds the rule from tools/brackets.py
     "description": "What the package does for this deck.",
     "notes": ["Caveats: borderline cards, combos left out, what to buy first"],
     "win_conditions": {"now": 6, "after": 10},
