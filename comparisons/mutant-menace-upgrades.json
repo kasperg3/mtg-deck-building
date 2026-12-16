@@ -219,7 +219,7 @@
               "Ruin Crab: each land that enters under your control mills each opponent 3, including lands from Farseek, Rampant Growth, Cultivate, Evolving Wilds and Tato Farmer.",
               "Mindcrank: whenever an opponent loses life, they mill that many, so combat damage and rad life loss mill again. The Master of Lake-town does the same for every player, you included.",
               "Tato Farmer: its rad counters are optional, so usually decline them. Tap it to put a land card milled this turn from any graveyard onto the battlefield under your control: ramp plus an extra landfall for Ruin Crab and Evolution Sage. It untaps only on your turn, so that's once a round; use it on whichever turn a land gets milled.",
-              "Ramp: Sol Ring, Arcane Signet, Talismans, Farseek, Rampant Growth, Cultivate."
+              "Ramp: Sol Ring, Arcane Signet, Talisman of Curiosity, Farseek, Rampant Growth, Cultivate."
             ]
           },
           {
@@ -252,7 +252,7 @@
             "points": [
               "Screeching Scorchbeast: once each turn, when nonland cards are milled, you may create that many 2/2 Zombies. Skip small mills and take a big one, such as a Ruin Crab trigger with The Water Crystal out.",
               "Simic Ascendancy gets a growth counter for every +1/+1 counter put on your creatures, so one Mothman trigger across five creatures with Hardened Scales out is ten. Proliferate adds to it directly. You win at your upkeep with twenty or more; keep Counterspell or Mutational Advantage up to protect it.",
-              "Decking: Mesmeric Orb with The Water Crystal, Fraying Sanity and Ruin Crab empty libraries fast (see the bracket 3 notes). A player loses when they have to draw from an empty library, and Struggle for Project Purity makes each opponent draw at your upkeep.",
+              "Decking: Mesmeric Orb with The Water Crystal, Fraying Sanity and Ruin Crab empty libraries fast (see the bracket 3 notes), and Bruvac makes opponents mill twice as many cards. With both Bruvac and The Water Crystal out, the milling player picks the order, so a mill of X becomes 2X + 4. A player loses when they have to draw from an empty library, and Struggle for Project Purity makes each opponent draw at your upkeep.",
               "Psychic Spiral: cast it at instant speed, ideally at the end of the turn before an opponent's, targeting the opponent with the fewest cards left. You shuffle your graveyard back and they mill as many cards as it held, plus four with The Water Crystal; late in the game that is often their whole library, and they lose when they draw."
             ]
           },
@@ -423,7 +423,8 @@
       "Syr Konrad with Mindcrank or The Master of Lake-town can chain: damage makes opponents mill, and milled creature cards make Konrad deal damage again. With The Water Crystal each point of damage mills five, and Konrad's {1}{B} (each player mills a card) starts the chain on demand. It often ends the game. Since the 2026-12-14 bracket update, bracket 3 allows no two-card combos at any point in the game. Konrad with Mindcrank or The Master alone keeps going only while creature cards come off the top, so it is a chance, not a loop (Commander Spellbook doesn't list it); the version that ends games needs The Water Crystal as a third card, which bracket 3 allows. Tell your table.",
       "Left out on purpose: Bloodchief Ascension. With Mindcrank it is a two-card infinite combo that can be ready on turn three or four. That is bracket 4 play.",
       "Changed on 2026-11-30: premium options from the 2026-11-30 review: Bruvac the Grandiloquent, Rhystic Study and Fierce Guardianship join Cyclonic Rift. With every option taken the deck has 3 Game Changers. Fetch lands were left out: Evolving Wilds and Terramorphic Expanse already give Ruin Crab two landfall triggers, so a true fetch only adds an untapped basic.",
-      "Changed on 2026-12-14: the bracket update removed bracket 3's late-game exception for two-card combos (and renamed it Clash). The Syr Konrad note now says why the chain still fits: it needs The Water Crystal as a third card to end the game."
+      "Changed on 2026-12-14: the bracket update removed bracket 3's late-game exception for two-card combos (and renamed it Clash). The Syr Konrad note now says why the chain still fits: it needs The Water Crystal as a third card to end the game.",
+      "Changed on 2026-12-16: Bruvac the Grandiloquent is no longer a premium option; it went into the deck as a deck change once it shipped. With every remaining option taken the deck still has 3 Game Changers."
     ],
     "win_conditions": {
       "now": 11,
@@ -489,11 +490,6 @@
         "why": "Game Changer. Overloaded for seven mana it returns every nonland permanent your opponents control to their hands, at instant speed. Your creatures then attack into empty boards. Finality's wipe also shrinks your own creatures."
       },
       {
-        "in": "Bruvac the Grandiloquent",
-        "out": "Talisman of Dominance",
-        "why": "Opponents mill twice as many cards. 23 cards here make opponents mill (rad counters, Mesmeric Orb, The Water Crystal, Ruin Crab, Fraying Sanity, Mindcrank, Psychic Spiral and more), so every one of them doubles, and more nonland cards milled means bigger Mothman triggers and more rad life loss. It doesn't touch your own self-mill or the counters route. Talisman of Dominance is a mana rock, and every rock that untaps under Mesmeric Orb mills you a card. Tell your table: with Syr Konrad, Mindcrank and The Water Crystal the chain gets much bigger."
-      },
-      {
         "in": "Rhystic Study",
         "out": "Marcus, Mutant Mayor",
         "why": "Game Changer. A card every time an opponent casts a spell and doesn't pay {1}: steady draw for three mana. Marcus draws only when a creature with a counter connects, and costs five."
@@ -524,6 +520,12 @@
       "in": "Psychic Spiral",
       "out": "Talisman of Resilience",
       "why": "Five-mana instant: shuffle your whole graveyard back into your library, then target opponent mills that many cards, four more with The Water Crystal. Late in the game your graveyard is often 40 cards or more, so it can mill a player out on its own and triggers Mothman, and it resets your library when Mesmeric Orb, Struggle for Project Purity or The Master of Lake-town have milled you low. Talisman of Resilience was the most replaceable ramp: 39 lands, Sol Ring, Arcane Signet, two Talismans and three land spells are plenty for a four-mana commander, and every mana rock that untaps under Mesmeric Orb mills you a card."
+    },
+    {
+      "date": "2026-12-16",
+      "in": "Bruvac the Grandiloquent",
+      "out": "Talisman of Dominance",
+      "why": "Opponents mill twice as many cards. 23 cards here make opponents mill (rad counters, Mesmeric Orb, The Water Crystal, Ruin Crab, Fraying Sanity, Mindcrank, Psychic Spiral and more), so every one of them doubles, and more nonland cards milled means bigger Mothman triggers and more rad life loss. It doesn't touch your own self-mill or the counters route. Talisman of Dominance was a mana rock, and every rock that untaps under Mesmeric Orb mills you a card. Tell your table: with Syr Konrad, Mindcrank and The Water Crystal the chain gets much bigger. Bought on CardTrader (2026-11-30 review)."
     }
   ]
 }

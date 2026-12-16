@@ -4,15 +4,15 @@
 - **Commander:** Hearthhull, the Worldseed
 - **Colour identity:** Black / Red / Green (Jund)
 - **Format:** Commander · 100 cards
-- **Game Changers:** 1 (Crop Rotation)
-- **Bracket:** 3 (one Game Changer; Planetary Annihilation is borderline mass land denial)
+- **Game Changers:** 2 (Crop Rotation, Seedborn Muse)
+- **Bracket:** 3 (two Game Changers; Planetary Annihilation is borderline mass land denial)
 - **Unintended combos:** The Gitrog Monster + Dakmor Salvage (both came in the precon. With Gitrog out you can loop Dakmor at cleanup and mill your whole library, so don't: discard another card, or draw instead of dredging)
-- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30)
+- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30) + 2026-11-30 review cards (2026-12-16)
 
 ## Commander (1)
 1 Hearthhull, the Worldseed
 
-## Creatures (29)
+## Creatures (30)
 1 Sylvan Safekeeper
 1 Aftermath Analyst
 1 Juri, Master of the Revue
@@ -35,6 +35,7 @@
 1 Korvold, Fae-Cursed King
 1 Mazirek, Kraul Death Priest
 1 Ob Nixilis, the Fallen
+1 Seedborn Muse
 1 Szarel, Genesis Shepherd
 1 The Gitrog Monster
 1 Titania, Protector of Argoth
@@ -63,18 +64,17 @@
 1 Nature's Lore
 1 Worldsoul's Rage
 1 Formless Genesis
-1 Planar Engineering
 1 Skyshroud Claim
 1 Splendid Reclamation
+1 Hew the Entwood
 1 Planetary Annihilation
 1 Blasphemous Act
 
-## Artifacts (5)
+## Artifacts (4)
 1 Zuran Orb
 1 Exploration Broodship
 1 Sol Ring
 1 Genesis Device
-1 Conduit of Worlds
 
 ## Enchantments (3)
 1 Stable Wormhole
@@ -82,6 +82,7 @@
 1 Valakut Exploration
 
 ## Lands (40)
+1 Artificial Anomaly
 1 Bojuka Bog
 1 Cabaretti Courtyard
 1 Canyon Slough
@@ -94,7 +95,6 @@
 1 Evolving Wilds
 1 Fabled Passage
 1 Festering Thicket
-1 Jund Panorama
 1 Karplusan Forest
 1 Lotus Field
 1 Maestros Theater
@@ -148,3 +148,7 @@
   - +Bojuka Bog / −Swamp (owned, from the loose pile)
 - 2026-11-29 — +Echoing Deeps / −Llanowar Wastes (bought): enters as a copy of any land card in a graveyard, so it is a second Lotus Field or Bojuka Bog, and Crop Rotation can fetch it right after its own sacrifice. Llanowar Wastes only fixed green and black, the two deepest colours; all 14 basics stay for the 15 cards that fetch only basics.
 - 2026-11-30 — +Stable Wormhole / −Augur of Autumn (pulled from a pack): every attack makes a New Planet land token, another land entering for the landfall payoffs and a free land to sacrifice to Hearthhull, Zuran Orb or Sylvan Safekeeper without losing a real land. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya.
+- 2026-12-16 — Cards from the 2026-11-30 review, bought on CardTrader and shipped (3 swaps; Scute Swarm for Springbloom Druid follows when it ships in January):
+  - +Seedborn Muse / −Conduit of Worlds
+  - +Hew the Entwood / −Planar Engineering
+  - +Artificial Anomaly / −Jund Panorama

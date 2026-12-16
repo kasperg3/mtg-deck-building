@@ -246,7 +246,7 @@
             "points": [
               "Ramp: Sol Ring, Farseek, Nature's Lore, Harrow (sacrifices a land, then two untapped basics), Skyshroud Claim (two untapped Forests = two landfalls), Tireless Provisioner (a Treasure or Food per land).",
               "Get a landfall payoff down: Sabotender, Tannuk or Valakut Exploration. They deal damage before Hearthhull is stationed.",
-              "Get a free outlet (Zuran Orb, Sylvan Safekeeper) and a replay engine early: Ramunap Excavator, Conduit of Worlds or Szarel let you play lands from the graveyard, and Undergrowth Recon returns one every upkeep. Without them, sacrificed lands wait for Splendid Reclamation, Aftermath Analyst or Worldsoul's Rage."
+              "Get a free outlet (Zuran Orb, Sylvan Safekeeper) and a replay engine early: Ramunap Excavator and Szarel let you play lands from the graveyard, and Undergrowth Recon returns one every upkeep. Without them, sacrificed lands wait for Splendid Reclamation, Aftermath Analyst or Worldsoul's Rage."
             ]
           },
           {
@@ -260,8 +260,8 @@
           {
             "title": "Big turns and finishers",
             "points": [
-              "Genesis Device ({3}{G}{G}, tap and sacrifice it), Nahiri's Lithoforming, Planar Engineering and God-Eternal Bontu sacrifice several lands at once. With Hearthhull at 8+ each one is 2 life from each opponent; Juri and Korvold grow on each (Korvold also draws), Mazirek puts a counter on each of your creatures, Mayhem Devil pings, Titania makes a 5/3 and Baloth Prime a 4/4.",
-              "Worldsoul's Rage, Splendid Reclamation, Aftermath Analyst, Genesis Device and Planar Engineering put many lands onto the battlefield at once: Tannuk, Sabotender, Valakut Exploration, Ob Nixilis (3 life from one player each), Avenger of Zendikar's Plants, Rampaging Baloths and Omnath all trigger.",
+              "Genesis Device ({3}{G}{G}, tap and sacrifice it), Nahiri's Lithoforming, Hew the Entwood and God-Eternal Bontu sacrifice several lands at once. With Hearthhull at 8+ each one is 2 life from each opponent; Juri and Korvold grow on each (Korvold also draws), Mazirek puts a counter on each of your creatures, Mayhem Devil pings, Titania makes a 5/3 and Baloth Prime a 4/4.",
+              "Worldsoul's Rage, Splendid Reclamation, Aftermath Analyst, Genesis Device and Hew the Entwood put many lands onto the battlefield at once: Tannuk, Sabotender, Valakut Exploration, Ob Nixilis (3 life from one player each), Avenger of Zendikar's Plants, Rampaging Baloths and Omnath all trigger.",
               "Moraug: every land that enters in your main phase gives an extra combat, and your creatures untap for it.",
               "Planetary Annihilation with Hearthhull at 8+: you keep six lands and every land you sacrifice drains 2, Mayhem Devil pings for every land any player sacrifices, Hearthhull (toughness 7) survives the 6 damage, and Titania's tokens are created after the damage, so they survive. Juri dies to it unless it already has six +1/+1 counters, and then deals its power to any target."
             ]
@@ -271,10 +271,11 @@
             "points": [
               "Zuran Orb and Sylvan Safekeeper cost nothing and work at instant speed: sacrifice in response to land destruction, or on an opponent's turn when the drain finishes someone. Undergrowth Recon brings a land back on your upkeep.",
               "Lotus Field sacrifices two lands when it enters; play it when Hearthhull is at 8+ or a replay engine is out. Crop Rotation ({G}, instant) can fetch it, Ramunap Ruins, or Bojuka Bog to exile a graveyard in response. Echoing Deeps enters as a copy of any land card in a graveyard and gets its enters ability: copy Lotus Field for two more sacrifices or Bojuka Bog for a second graveyard exile. Crop Rotation sacrifices its land before it searches, so there is always something to copy.",
-              "Ramunap Excavator, Conduit of Worlds and Szarel let you play lands from the graveyard, not extra lands. Extra land plays come from Azusa (two), Hearthhull, Exploration Broodship (at 3+ counters), Oracle of Mul Daya, The Gitrog Monster and Nahiri's Lithoforming.",
-              "Nahiri's Lithoforming makes your lands enter tapped for the rest of the turn. Horizon Explorer makes the lands from Genesis Device, Planar Engineering, Splendid Reclamation and Undergrowth Recon enter untapped.",
-              "Stationing taps your creatures, and they stay tapped until your next untap step, so they can't block. Hold Tamiyo's Safekeeping or Defend the Rider for Hearthhull: they protect it even before it is a creature, which Snakeskin Veil and Sylvan Safekeeper can't.",
+              "Ramunap Excavator and Szarel let you play lands from the graveyard, not extra lands. Extra land plays come from Azusa (two), Hearthhull, Exploration Broodship (at 3+ counters), Oracle of Mul Daya, The Gitrog Monster and Nahiri's Lithoforming.",
+              "Nahiri's Lithoforming makes your lands enter tapped for the rest of the turn. Horizon Explorer makes the lands from Genesis Device, Hew the Entwood, Splendid Reclamation and Undergrowth Recon enter untapped.",
+              "Stationing taps your creatures, and they stay tapped until your next untap step, so they can't block, unless Seedborn Muse is out: it untaps everything you control on each opponent's untap step. Hold Tamiyo's Safekeeping or Defend the Rider for Hearthhull: they protect it even before it is a creature, which Snakeskin Veil and Sylvan Safekeeper can't.",
               "At 8+, attack with Hearthhull first (vigilance keeps it untapped), then use its draw ability after combat.",
+              "With Seedborn Muse out Hearthhull untaps on every opponent's turn too, so use its draw ability ({1}, tap, sacrifice a land) once on each player's turn; at 8+ each use also drains 2 from each opponent.",
               "Mulligan hands with fewer than 3 lands or with no ramp and no sacrifice outlet."
             ]
           }
@@ -442,10 +443,11 @@
     "description": "The deck already drains hard. What bracket 3 asks for is speed and consistency, so this package adds a second free sacrifice outlet, more land drops and mana, a tutor for your best land, cheaper removal and three cards that sacrifice several lands in one go and bring new ones in.",
     "notes": [
       "Planetary Annihilation: bracket 3 does not allow mass land denial. The card leaves every player six lands, so most tables accept it, but ask yours. Toxic Deluge (about €4) is the replacement if they don't.",
-      "How it wins faster: with Hearthhull at 8+ charge counters, Sylvan Safekeeper or Zuran Orb turns every land into 2 life from each opponent for no mana. Genesis Device and Planar Engineering sacrifice several lands in one card and fetch new ones; Nahiri's Lithoforming draws a card for each land and lets you play that many more. Avenger of Zendikar turns the landfall from those turns into an army.",
+      "How it wins faster: with Hearthhull at 8+ charge counters, Sylvan Safekeeper or Zuran Orb turns every land into 2 life from each opponent for no mana. Genesis Device and Hew the Entwood sacrifice several lands in one card and bring new ones in; Nahiri's Lithoforming draws a card for each land and lets you play that many more. Avenger of Zendikar turns the landfall from those turns into an army.",
       "Changed on 2026-11-15: Genesis Device replaced Lotus Cobra in the package, and Scapeshift (about €31) is no longer a premium option because Genesis Device does the same thing.",
       "Changed on 2026-11-30: the premium options are now the cards picked in the 2026-11-30 review: Doubling Season, Seedborn Muse, Field of the Dead, Hew the Entwood, Squandered Resources, Scute Swarm and Stable Wormhole, each with a cut checked by the dependency check. Seedborn Muse now replaces Conduit of Worlds instead of Windgrace's Judgment (spot removal is one below target), and Field of the Dead replaces Jund Panorama instead of a Forest (the deck is short of basics). Hew the Entwood takes Scapeshift's place: the same drain for under a euro.",
-      "Changed on 2026-11-30: Stable Wormhole is no longer a premium option; it went into the deck as a deck change (pulled from a pack)."
+      "Changed on 2026-11-30: Stable Wormhole is no longer a premium option; it went into the deck as a deck change (pulled from a pack).",
+      "Changed on 2026-12-16: Seedborn Muse and Hew the Entwood are no longer premium options; they went into the deck as deck changes once they shipped, with Artificial Anomaly for Jund Panorama. Field of the Dead keeps Jund Panorama as its cut in the package (options are checked against the deck as the package went in), but in the deck as played it would replace Artificial Anomaly; with every remaining option the deck would have 3 Game Changers (Crop Rotation, Seedborn Muse, Field of the Dead). Scute Swarm stays a premium option until it ships in January."
     ],
     "win_conditions": {
       "now": 20,
@@ -470,7 +472,7 @@
       {
         "in": "Azusa, Lost but Seeking",
         "out": "Juri, Master of the Revue",
-        "why": "Two extra land drops on each of your turns. With Ramunap Excavator, Conduit of Worlds or Szarel you replay the lands you sacrificed: each one is another landfall, and each can be sacrificed again for another drain. This copy came from Landing Party on 2026-11-16, which got Ka-Zar of the Savage Land instead.",
+        "why": "Two extra land drops on each of your turns. With Ramunap Excavator or Szarel you replay the lands you sacrificed: each one is another landfall, and each can be sacrificed again for another drain. This copy came from Landing Party on 2026-11-16, which got Ka-Zar of the Savage Land instead.",
         "owned": true
       },
       {
@@ -491,7 +493,7 @@
       {
         "in": "Nahiri's Lithoforming",
         "out": "Tireless Tracker",
-        "why": "Sacrifice X lands, draw X cards and play X extra lands this turn (they enter tapped). With Hearthhull at 8+ counters that is 2X life from each opponent, and Ramunap Excavator or Conduit of Worlds lets you replay the same lands. Tireless Tracker's Clues draw one card for two mana each."
+        "why": "Sacrifice X lands, draw X cards and play X extra lands this turn (they enter tapped). With Hearthhull at 8+ counters that is 2X life from each opponent, and Ramunap Excavator or Szarel lets you replay the same lands. Tireless Tracker's Clues draw one card for two mana each."
       },
       {
         "in": "Planar Engineering",
@@ -511,19 +513,9 @@
         "why": "Doubles every token and counter you make. Here that is mostly big bodies: Omnath's 5/5s, Titania's 5/3s, both Baloths' 4/4s and Formless Genesis's X/X, so one fetch land with Omnath and Titania out makes 30 power instead of 15. It also doubles station counters, so Hearthhull reaches 8 with half the creature power. It doesn't double the drains (Hearthhull's 2 per land, Sabotender, Tannuk, Mayhem Devil, Valakut Exploration), and Baloth Prime enters with 12 stun counters instead of 6. Roiling Regrowth only fetches basics, which the deck has too few of."
       },
       {
-        "in": "Seedborn Muse",
-        "out": "Conduit of Worlds",
-        "why": "Game Changer. It untaps everything you control on each opponent's turn, so Hearthhull's ability ({1}, tap, sacrifice a land: draw two cards) works on every player's turn instead of once a round, and at 8+ counters every use also drains the table. Conduit of Worlds is one of six ways to play lands from the graveyard (Ramunap Excavator, Szarel, Undergrowth Recon, Titania, Splendid Reclamation and Aftermath Analyst stay). If you take this, rewrite the tip that names Conduit."
-      },
-      {
         "in": "Field of the Dead",
         "out": "Jund Panorama",
-        "why": "Game Changer. With seven differently named lands out (the deck plays 29), every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard and both halves of a fetch. Crop Rotation fetches it. Jund Panorama is a slow fetch that only finds basics; land for land, the deck keeps 40 lands and all 14 basics."
-      },
-      {
-        "in": "Hew the Entwood",
-        "out": "Planar Engineering",
-        "why": "Sacrifice any number of lands, then put the lands and artifacts among that many cards from the top of your library onto the battlefield. With Hearthhull at 8+ that is 2 life from each opponent per land, so ten lands is a 20-point drain: a second one-card kill next to Genesis Device, for under a euro (Scapeshift does the same for about €29 and gets every land back). Planar Engineering wants four basics, the most of any card in the deck. If you take this, rewrite the How to play point that names Planar Engineering."
+        "why": "Game Changer. With seven differently named lands out (the deck plays 29), every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard and both halves of a fetch. Crop Rotation fetches it. Jund Panorama, its cut in the package, went out for Artificial Anomaly on 2026-12-16, so in the deck as played it takes Artificial Anomaly's slot; land for land, the deck keeps 40 lands and all 14 basics."
       },
       {
         "in": "Squandered Resources",
@@ -555,7 +547,7 @@
       "date": "2026-11-18",
       "in": "Ramunap Ruins",
       "out": "Mountain",
-      "why": "A red source that can pay {2}{R}{R} and sacrifice itself for 2 damage to each opponent, plus Hearthhull's drain at 8+. Ramunap Excavator, Szarel or Conduit of Worlds replay it every turn.",
+      "why": "A red source that can pay {2}{R}{R} and sacrifice itself for 2 damage to each opponent, plus Hearthhull's drain at 8+. Ramunap Excavator or Szarel replay it every turn.",
       "dependency_note": "Flagged by the dependency check on 2026-11-29 (the swap predates it): 14 basics left for about 22 wanted by the basic-only fetches. Kept for now because red is the thinnest colour and Ruins keeps a red source; when a slot opens, put a basic Mountain back for the weakest nonland card."
     },
     {
@@ -582,6 +574,24 @@
       "in": "Stable Wormhole",
       "out": "Augur of Autumn",
       "why": "Whenever you attack, create a New Planet land token: another land entering for Omnath, Ob Nixilis, Sabotender, Tannuk and the other landfall payoffs, and a free land to sacrifice to Hearthhull, Zuran Orb or Sylvan Safekeeper, so your real lands stay. It fires when Hearthhull at 8+ or Omnath's tokens attack. Augur of Autumn's lands from the top overlap with Oracle of Mul Daya, which also gives an extra land drop. Pulled from a pack."
+    },
+    {
+      "date": "2026-12-16",
+      "in": "Seedborn Muse",
+      "out": "Conduit of Worlds",
+      "why": "Game Changer. It untaps everything you control on each opponent's turn, so Hearthhull's ability ({1}, tap, sacrifice a land: draw two cards) works on every player's turn instead of once a round, and at 8+ counters every use also drains the table. Conduit of Worlds is one of six ways to play lands from the graveyard (Ramunap Excavator, Szarel, Undergrowth Recon, Titania, Splendid Reclamation and Aftermath Analyst stay). Bought on CardTrader (2026-11-30 review)."
+    },
+    {
+      "date": "2026-12-16",
+      "in": "Hew the Entwood",
+      "out": "Planar Engineering",
+      "why": "Sacrifice any number of lands, then put the lands and artifacts among that many cards from the top of your library onto the battlefield. With Hearthhull at 8+ that is 2 life from each opponent per land, so ten lands is a 20-point drain: a second one-card kill next to Genesis Device, for under a euro (Scapeshift does the same for about €29 and gets every land back). Planar Engineering wanted four basics, the most of any card in the deck. Bought on CardTrader (2026-11-30 review)."
+    },
+    {
+      "date": "2026-12-16",
+      "in": "Artificial Anomaly",
+      "out": "Jund Panorama",
+      "why": "A colourless land that sacrifices itself for {3}{B}: each opponent loses 2 life, you gain 2, and a tapped New Planet token that taps for any colour takes its place, so you keep the mana. With Hearthhull at 8+ the sacrifice drains 2 more, and Ramunap Excavator, Szarel or Undergrowth Recon bring it back to do it again. Jund Panorama was a slow fetch that only finds basics, which the deck is short of. Bought on CardTrader (2026-11-30 review)."
     }
   ]
 }

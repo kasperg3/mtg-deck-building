@@ -137,7 +137,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Nuka-Nuke Launcher,PIP,Loose,Mutant Menace precon,,
 1,Power Fist,PIP,Loose,Mutant Menace precon,,
 1,Talisman of Curiosity,PIP,Mutant Menace,Mutant Menace precon,,
-1,Talisman of Dominance,PIP,Mutant Menace,Mutant Menace precon,,
+1,Talisman of Dominance,PIP,Loose,Mutant Menace precon,,
 1,Talisman of Resilience,PIP,Loose,Mutant Menace precon,,
 1,Strength Bobblehead,PIP,Loose,Mutant Menace precon,,
 1,Recon Craft Theta,PIP,Loose,Mutant Menace precon,,
@@ -274,14 +274,14 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Snakeskin Veil,OTJ,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Escape to the Wilds; €0.11; NM; shipped Dec 16"
 1,Zuran Orb,MH2,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Wastes; €1.58; SP; shipped Dec 16"
 1,Ramunap Excavator,M3C,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Arcane Signet; €2.69; NM; shipped Dec 16"
-1,Conduit of Worlds,MSC,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Cultivate; €1.08; NM; shipped Dec 16"
+1,Conduit of Worlds,MSC,Loose,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Cultivate; €1.08; NM; shipped Dec 16"
 1,Sabotender,FIN,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Night's Whisper; €0.13; SP; shipped Dec 16"
 1,"Tannuk, Memorial Ensign",EOE,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Groundskeeper; €0.88; NM; shipped Dec 16"
 1,Retreat to Hagra,BFZ,Loose,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Eumidian Wastewaker; €0.55; SP; shipped Dec 16"
 1,Countryside Crusher,MOR,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Gaze of Granite; €0.21; SP; shipped Dec 16"
 1,"Ob Nixilis, the Fallen",TDC,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces World Breaker; €2.60; NM; shipped Dec 16"
 1,Lotus Field,M20,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Viridescent Bog; €2.34; SP; shipped Dec 16"
-1,Jund Panorama,ALA,World Shaper,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Bojuka Bog; €0.23; SP; shipped Dec 16"
+1,Jund Panorama,ALA,Loose,CardTrader,2026-10-16,"for World Shaper (Scorched Earth Drain), replaces Bojuka Bog; €0.23; SP; shipped Dec 16"
 1,Luminarch Aspirant,ZNR,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Generous Patron; €0.34; NM; shipped Dec 16"
 1,Silent Hallcreeper,DSK,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Summon: Magus Sisters; €0.92; SP; shipped Dec 16"
 1,"Ray Fillet, Wave Warrior",TMC,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Sin, Unending Cataclysm; €0.36; NM; shipped Dec 16"
@@ -853,7 +853,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Valakut Exploration,ZNR,World Shaper,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Pest Infestation; €5.83; showcase, SP; shipped Dec 16"
 1,Assassin's Trophy,TMC,World Shaper,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Binding the Old Gods; €1.60; NM; shipped Dec 16"
 1,Nahiri's Lithoforming,ZNR,World Shaper,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Tireless Tracker; €0.49; SP; shipped Dec 16"
-1,Planar Engineering,SOS,World Shaper,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Uurg, Spawn of Turg; €1.00; NM; shipped Dec 16"
+1,Planar Engineering,SOS,Loose,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Uurg, Spawn of Turg; €1.00; NM; shipped Dec 16"
 1,Avenger of Zendikar,M3C,World Shaper,CardTrader,2026-11-16,"for World Shaper (Bracket 3 package), replaces Multani, Yavimaya's Avatar; €0.45; NM; shipped Dec 16"
 1,Mesmeric Orb,MRD,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Contagion Clasp; €12.66; SP; shipped Dec 16"
 1,"Syr Konrad, the Grim",FCA,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Jason Bright, Glowing Prophet; €0.45; borderless, SP; shipped Dec 16"
@@ -875,11 +875,11 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Stroke of Midnight,FDN,Landing Party,CardTrader,2026-11-18,"for Landing Party (Review swaps), replaces Jefferies Tube; €0.13; NM; shipped Dec 16"
 1,Psychic Spiral,RTR,Mutant Menace,CardTrader,2026-11-18,"for Mutant Menace (Review swaps), replaces Talisman of Resilience; €0.21; NM; shipped Dec 16"
 1,Echoing Deeps,EOS,World Shaper,CardTrader,2026-11-29,"for World Shaper (deck change), replaces Llanowar Wastes; €1.49; borderless, NM; shipped Dec 16"
-1,Artificial Anomaly,TRK,Loose,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Jund Panorama; €0.13; SP; shipped Dec 16"
-1,Seedborn Muse,MKC,Loose,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Conduit of Worlds; €15.20; SP; shipped Dec 16"
-1,Hew the Entwood,LTR,Loose,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Planar Engineering; €0.59; SP; shipped Dec 16"
+1,Artificial Anomaly,TRK,World Shaper,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Jund Panorama; €0.13; SP; shipped Dec 16"
+1,Seedborn Muse,MKC,World Shaper,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Conduit of Worlds; €15.20; SP; shipped Dec 16"
+1,Hew the Entwood,LTR,World Shaper,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Planar Engineering; €0.59; SP; shipped Dec 16"
 1,Scute Swarm,TRC,Loose,CardTrader,2026-11-30,"for World Shaper (2026-11-30 review), replaces Springbloom Druid; €3.44; NM; ships in January"
-1,Bruvac the Grandiloquent,SDS,Loose,CardTrader,2026-11-30,"for Mutant Menace (2026-11-30 review), replaces Talisman of Dominance; €15.37; borderless, NM; shipped Dec 16"
+1,Bruvac the Grandiloquent,SDS,Mutant Menace,CardTrader,2026-11-30,"for Mutant Menace (2026-11-30 review), replaces Talisman of Dominance; €15.37; borderless, NM; shipped Dec 16"
 1,Temporal Anomaly,TRK,Landing Party,CardTrader,2026-11-30,"for Landing Party (2026-11-30 review), replaces Temple of Plenty; €0.13; NM; shipped Dec 16"
 1,"Tatyova, Benthic Druid",SDS,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Pavel Chekov, First Posting; €0.66; borderless, NM; Chekov, Young Wayfinder printing; ships in January"
 1,Helm of the Host,MSC,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Amanda Grayson, Logic's Link; €3.37; NM; ships in January"

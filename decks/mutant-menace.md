@@ -6,15 +6,16 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 0
 - **Bracket:** 3 (no Game Changers; Mesmeric Orb with The Water Crystal is a strong mill engine, tell the table)
-- **Status:** Owned · upgraded: Counter Engine (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18)
+- **Status:** Owned · upgraded: Counter Engine (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Bruvac the Grandiloquent (2026-12-16)
 
 ## Commander (1)
 1 The Wise Mothman
 
-## Creatures (26)
+## Creatures (27)
 1 Ruin Crab
 1 Vexing Radgull
 1 Winding Constrictor
+1 Bruvac the Grandiloquent
 1 Evolution Sage
 1 Evolution Witness
 1 Feral Ghoul
@@ -60,13 +61,12 @@
 1 Cultivate
 1 Find // Finality
 
-## Artifacts (7)
+## Artifacts (6)
 1 Sol Ring
 1 Arcane Signet
 1 Mesmeric Orb
 1 Mindcrank
 1 Talisman of Curiosity
-1 Talisman of Dominance
 1 The Water Crystal
 
 ## Enchantments (10)
@@ -143,3 +143,4 @@
   - +Gaea's Blessing / −Radstorm
   - +Binding the Old Gods / −Vault 87: Forced Evolution (owned, from the loose pile)
 - 2026-11-18 — +Psychic Spiral / −Talisman of Resilience (bought): a reset for your own library that also mills an opponent for your graveyard's size, and one mana rock fewer for Mesmeric Orb to mill you with.
+- 2026-12-16 — +Bruvac the Grandiloquent / −Talisman of Dominance (bought, from the 2026-11-30 review): opponents mill twice as many cards, so every mill source in the deck doubles, and more nonland cards milled means bigger Mothman triggers and more rad life loss. Talisman of Dominance was one more mana rock for Mesmeric Orb to mill you with.
