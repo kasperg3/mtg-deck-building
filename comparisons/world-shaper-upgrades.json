@@ -169,7 +169,7 @@
       "id": "drain",
       "name": "Scorched Earth Drain",
       "recommended": true,
-      "pitch": "Sacrifice lands every turn and replay them from the graveyard. Sabotender, Tannuk, Ob Nixilis and Valakut Exploration deal damage on every land that enters from turn 2; once Hearthhull is stationed to 8, each land you sacrifice also costs every opponent 2 life, so Genesis Device, Nahiri's Lithoforming and Scapeshift end games. Juri, Countryside Crusher, Ob Nixilis and Baloth Prime grow or make bodies with every land played or sacrificed, so they station Hearthhull quickly. It struggles when Hearthhull is removed twice or your graveyard is exiled; then Avenger of Zendikar, Omnath and Rampaging Baloths have to win in combat.",
+      "pitch": "Sacrifice lands every turn and replay them from the graveyard. Sabotender, Tannuk, Ob Nixilis and Valakut Exploration deal damage on every land that enters from turn 2; once Hearthhull is stationed to 8, each land you sacrifice also costs every opponent 2 life, so Genesis Device, Nahiri's Lithoforming and Planetary Annihilation end games. Juri, Countryside Crusher, Ob Nixilis and Baloth Prime grow or make bodies with every land played or sacrificed, so they station Hearthhull quickly. It struggles when Hearthhull is removed twice or your graveyard is exiled; then Avenger of Zendikar, Omnath and Rampaging Baloths have to win in combat.",
       "plays_like": "Burns the table out with land sacrifices",
       "metrics": {
         "Win conditions": 20,
@@ -231,7 +231,7 @@
       ],
       "picked": true,
       "how_to_play": {
-        "summary": "Station Hearthhull to 8 with Zuran Orb or Sylvan Safekeeper on the table: every land you sacrifice then costs each opponent 2 life, and one Genesis Device, Nahiri's Lithoforming or Scapeshift turn finishes the table. Sabotender, Tannuk, Ob Nixilis and Valakut Exploration hit on every land that enters and Mayhem Devil on every sacrifice; Avenger of Zendikar, Rampaging Baloths, Omnath and Moraug win in combat if Hearthhull is answered.",
+        "summary": "Station Hearthhull to 8 with Zuran Orb or Sylvan Safekeeper on the table: every land you sacrifice then costs each opponent 2 life, and one Genesis Device, Nahiri's Lithoforming or Planetary Annihilation turn finishes the table. Sabotender, Tannuk, Ob Nixilis and Valakut Exploration hit on every land that enters and Mayhem Devil on every sacrifice; Avenger of Zendikar, Rampaging Baloths, Omnath and Moraug win in combat if Hearthhull is answered.",
         "sections": [
           {
             "title": "How Hearthhull works",
@@ -263,7 +263,7 @@
               "Genesis Device ({3}{G}{G}, tap and sacrifice it), Nahiri's Lithoforming, Hew the Entwood and God-Eternal Bontu sacrifice several lands at once. With Hearthhull at 8+ each one is 2 life from each opponent; Juri and Korvold grow on each (Korvold also draws), Mazirek puts a counter on each of your creatures, Mayhem Devil pings, Titania makes a 5/3 and Baloth Prime a 4/4.",
               "Worldsoul's Rage, Splendid Reclamation, Aftermath Analyst, Genesis Device and Hew the Entwood put many lands onto the battlefield at once: Tannuk, Sabotender, Valakut Exploration, Ob Nixilis (3 life from one player each), Avenger of Zendikar's Plants, Rampaging Baloths and Omnath all trigger.",
               "Moraug: every land that enters in your main phase gives an extra combat, and your creatures untap for it.",
-              "Scapeshift with Hearthhull at 8+: sacrifice as many lands as you can spare (2 from each opponent per land, and a Mayhem Devil ping for each), then fetch that many back, Field of the Dead among them. With seven different names out every land that enters makes a Zombie, and Omnath, Ob Nixilis, Tannuk and the other landfall payoffs trigger for each one, twice with Ancient Greenwarden."
+              "Planetary Annihilation with Hearthhull at 8+: you keep six lands and every land you sacrifice drains 2, Mayhem Devil pings for every land any player sacrifices, Hearthhull (toughness 7) survives the 6 damage, and Titania's tokens are created after the damage, so they survive. Juri dies to it unless it already has six +1/+1 counters, and then deals its power to any target."
             ]
           },
           {
@@ -271,8 +271,7 @@
             "points": [
               "Zuran Orb and Sylvan Safekeeper cost nothing and work at instant speed: sacrifice in response to land destruction, or on an opponent's turn when the drain finishes someone. Undergrowth Recon brings a land back on your upkeep.",
               "Lotus Field sacrifices two lands when it enters; play it when Hearthhull is at 8+ or a replay engine is out. Crop Rotation ({G}, instant) can fetch it, Ramunap Ruins, or Bojuka Bog to exile a graveyard in response. Echoing Deeps enters as a copy of any land card in a graveyard and gets its enters ability: copy Lotus Field for two more sacrifices or Bojuka Bog for a second graveyard exile. Crop Rotation sacrifices its land before it searches, so there is always something to copy.",
-              "Verdant Catacombs, Wooded Foothills and Bloodstained Mire each find any of the six dual lands or a basic. Each one is a land sacrifice (2 from each opponent at 8+, a Titania token, a Juri or Korvold counter) and two landfall triggers, and the land recursion replays them every turn.",
-              "Ramunap Excavator, Szarel and Ancient Greenwarden let you play lands from the graveyard, not extra lands. Extra land plays come from Azusa (two), Hearthhull, Oracle of Mul Daya, The Gitrog Monster and Nahiri's Lithoforming.",
+              "Ramunap Excavator and Szarel let you play lands from the graveyard, not extra lands. Extra land plays come from Azusa (two), Hearthhull, Exploration Broodship (at 3+ counters), Oracle of Mul Daya, The Gitrog Monster and Nahiri's Lithoforming.",
               "Nahiri's Lithoforming makes your lands enter tapped for the rest of the turn. Horizon Explorer makes the lands from Genesis Device, Hew the Entwood, Splendid Reclamation and Undergrowth Recon enter untapped.",
               "Stationing taps your creatures, and they stay tapped until your next untap step, so they can't block, unless Seedborn Muse is out: it untaps everything you control on each opponent's untap step. Hold Tamiyo's Safekeeping or Defend the Rider for Hearthhull: they protect it even before it is a creature, which Snakeskin Veil and Sylvan Safekeeper can't.",
               "At 8+, attack with Hearthhull first (vigilance keeps it untapped), then use its draw ability after combat.",
@@ -443,12 +442,12 @@
     "budget_eur": 30,
     "description": "The deck already drains hard. What bracket 3 asks for is speed and consistency, so this package adds a second free sacrifice outlet, more land drops and mana, a tutor for your best land, cheaper removal and three cards that sacrifice several lands in one go and bring new ones in.",
     "notes": [
+      "Planetary Annihilation: bracket 3 does not allow mass land denial. The card leaves every player six lands, so most tables accept it, but ask yours. Toxic Deluge (about €4) is the replacement if they don't.",
       "How it wins faster: with Hearthhull at 8+ charge counters, Sylvan Safekeeper or Zuran Orb turns every land into 2 life from each opponent for no mana. Genesis Device and Hew the Entwood sacrifice several lands in one card and bring new ones in; Nahiri's Lithoforming draws a card for each land and lets you play that many more. Avenger of Zendikar turns the landfall from those turns into an army.",
       "Changed on 2026-11-15: Genesis Device replaced Lotus Cobra in the package, and Scapeshift (about €31) is no longer a premium option because Genesis Device does the same thing.",
       "Changed on 2026-11-30: the premium options are now the cards picked in the 2026-11-30 review: Doubling Season, Seedborn Muse, Field of the Dead, Hew the Entwood, Squandered Resources, Scute Swarm and Stable Wormhole, each with a cut checked by the dependency check. Seedborn Muse now replaces Conduit of Worlds instead of Windgrace's Judgment (spot removal is one below target), and Field of the Dead replaces Jund Panorama instead of a Forest (the deck is short of basics). Hew the Entwood takes Scapeshift's place: the same drain for under a euro.",
       "Changed on 2026-11-30: Stable Wormhole is no longer a premium option; it went into the deck as a deck change (pulled from a pack).",
-      "Changed on 2026-12-16: Seedborn Muse and Hew the Entwood are no longer premium options; they went into the deck as deck changes once they shipped, with Artificial Anomaly for Jund Panorama. Field of the Dead keeps Jund Panorama as its cut in the package (options are checked against the deck as the package went in), but in the deck as played it would replace Artificial Anomaly; with every remaining option the deck would have 3 Game Changers (Crop Rotation, Seedborn Muse, Field of the Dead). Scute Swarm stays a premium option until it ships in January.",
-      "Changed on 2026-12-23: Doubling Season and Field of the Dead are no longer premium options; they went into the deck as proxies with five other proxy upgrades. The note on Planetary Annihilation as borderline mass land denial is gone with the card (Scapeshift replaced it). World Shaper now has 3 Game Changers, so Scute Swarm and Squandered Resources are the options left."
+      "Changed on 2026-12-16: Seedborn Muse and Hew the Entwood are no longer premium options; they went into the deck as deck changes once they shipped, with Artificial Anomaly for Jund Panorama. Field of the Dead keeps Jund Panorama as its cut in the package (options are checked against the deck as the package went in), but in the deck as played it would replace Artificial Anomaly; with every remaining option the deck would have 3 Game Changers (Crop Rotation, Seedborn Muse, Field of the Dead). Scute Swarm stays a premium option until it ships in January."
     ],
     "win_conditions": {
       "now": 20,
@@ -509,6 +508,16 @@
     ],
     "premium": [
       {
+        "in": "Doubling Season",
+        "out": "Roiling Regrowth",
+        "why": "Doubles every token and counter you make. Here that is mostly big bodies: Omnath's 5/5s, Titania's 5/3s, both Baloths' 4/4s and Formless Genesis's X/X, so one fetch land with Omnath and Titania out makes 30 power instead of 15. It also doubles station counters, so Hearthhull reaches 8 with half the creature power. It doesn't double the drains (Hearthhull's 2 per land, Sabotender, Tannuk, Mayhem Devil, Valakut Exploration), and Baloth Prime enters with 12 stun counters instead of 6. Roiling Regrowth only fetches basics, which the deck has too few of."
+      },
+      {
+        "in": "Field of the Dead",
+        "out": "Jund Panorama",
+        "why": "Game Changer. With seven differently named lands out (the deck plays 29), every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard and both halves of a fetch. Crop Rotation fetches it. Jund Panorama, its cut in the package, went out for Artificial Anomaly on 2026-12-16, so in the deck as played it takes Artificial Anomaly's slot; land for land, the deck keeps 40 lands and all 14 basics."
+      },
+      {
         "in": "Squandered Resources",
         "out": "Skyshroud Claim",
         "why": "Sacrifice a land: add one mana it could make. A third free sacrifice outlet next to Zuran Orb and Sylvan Safekeeper, and the only one that pays you back, so a big Hew the Entwood or Genesis Device turn costs less. Skyshroud Claim was brought back in October for its two untapped Forests; this undoes that. The most expensive option for the least new effect."
@@ -516,7 +525,7 @@
       {
         "in": "Scute Swarm",
         "out": "Springbloom Druid",
-        "why": "A landfall payoff, the side the deck is short on: with six lands, every land that enters copies every Swarm. It gives Hearthhull cheap power to station with and spreads Mazirek's counters. Springbloom Druid only fetches basics. Your own Blasphemous Act kills the Swarms."
+        "why": "A landfall payoff, the side the deck is short on: with six lands, every land that enters copies every Swarm. It gives Hearthhull cheap power to station with and spreads Mazirek's counters. Springbloom Druid only fetches basics. Your own Blasphemous Act and Planetary Annihilation kill the Swarms."
       }
     ],
     "applied": "2026-11-16"
@@ -583,55 +592,6 @@
       "in": "Artificial Anomaly",
       "out": "Jund Panorama",
       "why": "A colourless land that sacrifices itself for {3}{B}: each opponent loses 2 life, you gain 2, and a tapped New Planet token that taps for any colour takes its place, so you keep the mana. With Hearthhull at 8+ the sacrifice drains 2 more, and Ramunap Excavator, Szarel or Undergrowth Recon bring it back to do it again. Jund Panorama was a slow fetch that only finds basics, which the deck is short of. Bought on CardTrader (2026-11-30 review)."
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Field of the Dead",
-      "out": "Myriad Landscape",
-      "why": "Game Changer, the third and last one bracket 3 allows. With seven differently named lands out (the deck plays 29), every land that enters also makes a 2/2 Zombie, including lands you replay from the graveyard and both halves of a fetch; Crop Rotation and Scapeshift fetch it, Ancient Greenwarden makes it trigger twice and Doubling Season doubles the Zombies. Myriad Landscape was a slow fetch that only finds basics, which the deck is short of. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Verdant Catacombs",
-      "out": "Evolving Wilds",
-      "why": "Finds any of the six dual lands (all are a Swamp or a Forest) or a basic, and doesn't make it enter tapped; Evolving Wilds found only a basic, tapped. Each one is a land sacrifice for 1 life, so at 8+ Hearthhull drains 2 from each opponent, Titania makes a 5/3 and Juri, Korvold and Mazirek grow, and the fetch is two landfall triggers. Ramunap Excavator, Szarel and Ancient Greenwarden replay it from the graveyard every turn. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Wooded Foothills",
-      "out": "Terramorphic Expanse",
-      "why": "Finds any of the six dual lands (all are a Mountain or a Forest) or a basic, and doesn't make it enter tapped; Terramorphic Expanse found only a basic, tapped. Each one is a land sacrifice for 1 life, so at 8+ Hearthhull drains 2 from each opponent, Titania makes a 5/3 and Juri, Korvold and Mazirek grow, and the fetch is two landfall triggers. Ramunap Excavator, Szarel and Ancient Greenwarden replay it from the graveyard every turn. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Bloodstained Mire",
-      "out": "Escape Tunnel",
-      "why": "Finds any of the six dual lands (all are a Swamp or a Mountain) or a basic, and doesn't make it enter tapped; Escape Tunnel found only a basic, tapped. Each one is a land sacrifice for 1 life, so at 8+ Hearthhull drains 2 from each opponent, Titania makes a 5/3 and Juri, Korvold and Mazirek grow, and the fetch is two landfall triggers. Ramunap Excavator, Szarel and Ancient Greenwarden replay it from the graveyard every turn. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Scapeshift",
-      "out": "Planetary Annihilation",
-      "why": "Sacrifice any number of lands, then put that many lands from your library onto the battlefield tapped. With Hearthhull at 8+ each land sacrificed is 2 life from each opponent, so ten lands is a 20-point drain, and every land that comes back triggers Omnath, Ob Nixilis, Tannuk, Sabotender, Avenger and Field of the Dead (fetch it first). It is the land-sacrifice finisher Planetary Annihilation was, without touching anyone else's lands, so the deck has no borderline mass land denial left. Planetary Annihilation's 6 damage to each creature goes with it; Blasphemous Act stays as the board wipe. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Doubling Season",
-      "out": "Roiling Regrowth",
-      "why": "Doubles every token and counter you make. Here that is mostly big bodies: Omnath's 5/5s, Titania's 5/3s, both Baloths' 4/4s and Formless Genesis's X/X and Field of the Dead's Zombies, so one fetch land with Omnath and Titania out makes 30 power instead of 15. It also doubles station counters, so Hearthhull reaches 8 with half the creature power. It doesn't double the drains (Hearthhull's 2 per land, Sabotender, Tannuk, Mayhem Devil, Valakut Exploration), and Baloth Prime enters with 12 stun counters instead of 6. Roiling Regrowth only fetches basics, which the deck has too few of. Proxy.",
-      "proxy": true
-    },
-    {
-      "date": "2026-12-23",
-      "in": "Ancient Greenwarden",
-      "out": "Exploration Broodship",
-      "why": "Every landfall trigger happens twice: Omnath makes two 5/5s per land, Ob Nixilis drains twice, Tannuk, Sabotender, Valakut Exploration and Moraug double, and Field of the Dead makes two Zombies (four with Doubling Season). It also lets you play lands from your graveyard, next to Ramunap Excavator and Szarel. It doesn't double Hearthhull's drain, which triggers on sacrifice, not on a land entering. Exploration Broodship gave an extra land drop only once stationed, competing with Hearthhull for your creatures. Proxy.",
-      "proxy": true
     }
   ]
 }

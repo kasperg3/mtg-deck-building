@@ -4,16 +4,15 @@
 - **Commander:** Hearthhull, the Worldseed
 - **Colour identity:** Black / Red / Green (Jund)
 - **Format:** Commander · 100 cards
-- **Game Changers:** 3 (Crop Rotation, Seedborn Muse, Field of the Dead)
-- **Bracket:** 3 (three Game Changers, the most bracket 3 allows)
+- **Game Changers:** 2 (Crop Rotation, Seedborn Muse)
+- **Bracket:** 3 (two Game Changers; Planetary Annihilation is borderline mass land denial)
 - **Unintended combos:** The Gitrog Monster + Dakmor Salvage (both came in the precon. With Gitrog out you can loop Dakmor at cleanup and mill your whole library, so don't: discard another card, or draw instead of dredging)
-- **Proxies:** Field of the Dead; Verdant Catacombs; Wooded Foothills; Bloodstained Mire; Scapeshift; Doubling Season; Ancient Greenwarden (played as proxies, not in the inventory)
-- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30) + 2026-11-30 review cards (2026-12-16) + proxy upgrades (2026-12-23)
+- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30) + 2026-11-30 review cards (2026-12-16)
 
 ## Commander (1)
 1 Hearthhull, the Worldseed
 
-## Creatures (31)
+## Creatures (30)
 1 Sylvan Safekeeper
 1 Aftermath Analyst
 1 Juri, Master of the Revue
@@ -40,13 +39,12 @@
 1 Szarel, Genesis Shepherd
 1 The Gitrog Monster
 1 Titania, Protector of Argoth
-1 Ancient Greenwarden
 1 Moraug, Fury of Akoum
 1 Rampaging Baloths
 1 Avenger of Zendikar
 1 Omnath, Locus of Rage
 
-## Instants (11)
+## Instants (12)
 1 Crop Rotation
 1 Defend the Rider
 1 Snakeskin Veil
@@ -57,6 +55,7 @@
 1 Beast Within
 1 Harrow
 1 Putrefy
+1 Roiling Regrowth
 1 Windgrace's Judgment
 
 ## Sorceries (10)
@@ -65,26 +64,25 @@
 1 Nature's Lore
 1 Worldsoul's Rage
 1 Formless Genesis
-1 Scapeshift
 1 Skyshroud Claim
 1 Splendid Reclamation
 1 Hew the Entwood
+1 Planetary Annihilation
 1 Blasphemous Act
 
-## Artifacts (3)
+## Artifacts (4)
 1 Zuran Orb
+1 Exploration Broodship
 1 Sol Ring
 1 Genesis Device
 
-## Enchantments (4)
+## Enchantments (3)
 1 Stable Wormhole
 1 Undergrowth Recon
 1 Valakut Exploration
-1 Doubling Season
 
 ## Lands (40)
 1 Artificial Anomaly
-1 Bloodstained Mire
 1 Bojuka Bog
 1 Cabaretti Courtyard
 1 Canyon Slough
@@ -92,23 +90,24 @@
 1 Command Tower
 1 Dakmor Salvage
 1 Echoing Deeps
+1 Escape Tunnel
 1 Eumidian Hatchery
+1 Evolving Wilds
 1 Fabled Passage
 1 Festering Thicket
-1 Field of the Dead
 1 Karplusan Forest
 1 Lotus Field
 1 Maestros Theater
 1 Mountain Valley
+1 Myriad Landscape
 1 Ramunap Ruins
 1 Riveteers Overlook
 1 Rocky Tar Pit
 1 Sheltered Thicket
 1 Smoldering Marsh
 1 Sulfurous Springs
-1 Verdant Catacombs
+1 Terramorphic Expanse
 1 Vernal Fen
-1 Wooded Foothills
 8 Forest
 2 Mountain
 4 Swamp
@@ -153,11 +152,3 @@
   - +Seedborn Muse / −Conduit of Worlds
   - +Hew the Entwood / −Planar Engineering
   - +Artificial Anomaly / −Jund Panorama
-- 2026-12-23 — Proxy upgrades for bracket 3 (7 swaps; played as proxies, not in the inventory). Field of the Dead is the third Game Changer, and Scapeshift replaces Planetary Annihilation, so the deck has no borderline mass land denial left:
-  - +Field of the Dead / −Myriad Landscape
-  - +Verdant Catacombs / −Evolving Wilds
-  - +Wooded Foothills / −Terramorphic Expanse
-  - +Bloodstained Mire / −Escape Tunnel
-  - +Scapeshift / −Planetary Annihilation
-  - +Doubling Season / −Roiling Regrowth
-  - +Ancient Greenwarden / −Exploration Broodship
