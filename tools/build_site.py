@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
-from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
+from build_comparison import fetch_cards, key, load_index, parse_deck, proxy_names  # noqa: E402
 
 E = html.escape
 COLOUR_ORDER = "WUBRG"
@@ -965,7 +965,9 @@ def build_deck(d, index):
 
     added_total = sum(max(0, q - pre_c.get(k, 0)) for k, q in cur_c.items())
     total = len(commanders) + sum(cur_c.values())
-    value = sum((cards.info(names[k]).get("eur") or 0) * q for k, q in cur_c.items()) + \
+    proxies = [n for n in proxy_names(meta.get("Proxies")) if key(n) in cur_c]
+    proxy_keys = {key(n) for n in proxies}
+    value = sum((cards.info(names[k]).get("eur") or 0) * q for k, q in cur_c.items() if k not in proxy_keys) + \
         sum(cards.info(c).get("eur") or 0 for c in commanders)
     gcs = [names[k] for k in cur_c if cards.info(names[k]).get("game_changer")]
     br, br_note = bracket(meta)
@@ -987,6 +989,8 @@ def build_deck(d, index):
                  if gcs else "No Game Changers"]
     if meta.get("Unintended combos"):
         note_bits.append(f"Unintended combo: {E(meta['Unintended combos'])}")
+    if proxies:
+        note_bits.append("Proxies (not owned, left out of the value): " + E(", ".join(proxies)))
     hero = f"""<section class="dhero">
   <div class="dhero-bg" aria-hidden="true">{duo(art)}</div>
   <div class="wrap dhero-in">

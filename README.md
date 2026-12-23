@@ -15,7 +15,7 @@ Tracks the Magic: The Gathering decks and singles I own.
 
 ## Layout
 
-- `decks/` — one file per deck as I play it. Card lines use `<qty> <name>` so each section can be pasted into Moxfield/Archidekt import. The changelog records every swap.
+- `decks/` — one file per deck as I play it. Card lines use `<qty> <name>` so each section can be pasted into Moxfield/Archidekt import. The changelog records every swap. Cards played as proxies are listed on the header's `- **Proxies:**` line, separated by semicolons: the inventory doesn't hold them and the deck's value leaves them out.
 - `decks/precon/` — stock precon snapshots; upgrade comparisons are computed against these.
 - `inventory.csv` — every card I own (decks and loose singles in one list): `Count, Name, Set, Deck, Source, Acquired, Notes`. **Deck** is the deck the card is in, or `Loose`; **Source** is where it came from (e.g. `World Shaper precon`, `Cardmarket`). Keep Deck in sync with `python3 tools/sync_inventory.py` after any deck change.
 - `comparisons/` — upgrade proposals. `<deck>-upgrades.json` is the spec; `<deck>-upgrades.html` is the generated viewer for choosing a direction (local only, not committed; open it in a browser).

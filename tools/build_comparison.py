@@ -203,6 +203,25 @@ def parse_deck(path):
     return commanders, cards
 
 
+def proxy_names(text):
+    """Card names from a deck file's '- **Proxies:** A; B (note)' line, separated by
+    semicolons (card names can contain commas); a trailing parenthesis is a note."""
+    text = re.sub(r"\s*\([^)]*\)\s*$", "", text or "")
+    return [n.strip() for n in text.split(";") if n.strip()]
+
+
+def parse_proxies(path):
+    """Cards a deck plays as proxies: not owned, so the inventory doesn't hold them
+    and the deck's value leaves them out."""
+    for line in Path(path).read_text().splitlines():
+        if line.startswith("## "):
+            break
+        m = re.match(r"- \*\*Proxies:\*\*\s*(.*)", line)
+        if m:
+            return proxy_names(m.group(1))
+    return []
+
+
 def curve(cards, cards_by_name):
     """Mana curve of nonland cards plus average mana value."""
     buckets = dict.fromkeys(CURVE_BUCKETS, 0)
