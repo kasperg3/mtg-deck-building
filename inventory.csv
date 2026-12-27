@@ -859,7 +859,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,"Syr Konrad, the Grim",FCA,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Jason Bright, Glowing Prophet; €0.45; borderless, SP; arrived by Dec 27"
 1,"Tekuthal, Inquiry Dominus",EOC,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Harold and Bob, First Numens; €3.28; NM; arrived by Dec 27"
 1,The Water Crystal,FIN,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Tireless Tracker; €4.51; NM; arrived by Dec 27"
-1,Counterspell,6ED,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Hancock, Ghoulish Mayor; €3.60; PL; arrived by Dec 27"
+1,Counterspell,,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Hancock, Ghoulish Mayor; €3.60; PL; #61, 6ED or FDC; arrived by Dec 27"
 1,Drown in the Loch,ELD,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Casualties of War; €1.04; SP; arrived by Dec 27"
 1,Hollowmurk Siege,TDM,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Harmonize; €0.50; NM; arrived by Dec 27"
 1,Simic Ascendancy,LCC,Mutant Menace,CardTrader,2026-11-16,"for Mutant Menace (Bracket 3 package), replaces Contaminated Drink; €0.89; NM; arrived by Dec 27"
@@ -868,7 +868,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Gaea's Blessing,DDR,Mutant Menace,CardTrader,2026-11-18,"for Mutant Menace (Review swaps), replaces Radstorm; €0.32; SP; arrived by Dec 27"
 1,Undergrowth Recon,MKM,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Twilight Mire; €2.58; SP; arrived by Dec 27"
 1,Defend the Rider,DFT,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Rakdos Charm; €1.30; NM; arrived by Dec 27"
-1,Ramunap Ruins,,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Mountain; €0.29; SP; printing not on the order, scanned as The List HOU-181; arrived by Dec 27"
+1,Ramunap Ruins,,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Mountain; €0.29; SP; printing not on the order; arrived by Dec 27"
 1,Swords to Plowshares,,Counter Blitz,CardTrader,2026-11-18,"for Counter Blitz (Review swaps), replaces Pull from Tomorrow; €1.08; NM; #173, M3C or PIP; ships in January"
 1,Guiding Hydra,FRA,Counter Blitz,CardTrader,2026-11-18,"for Counter Blitz (Review swaps), replaces Path of Discovery; €0.41; borderless, SP; arrived by Dec 27"
 1,Oracle of Mul Daya,EOC,Landing Party,CardTrader,2026-11-18,"for Landing Party (Review swaps), replaces Ka-Zar of the Savage Land; €2.55; NM; arrived by Dec 27"
@@ -887,6 +887,5 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Swiftfoot Boots,TRC,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Harmonize; €2.16; NM; ships in January"
 1,Krosan Verge,,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Terramorphic Expanse; €0.44; NM; Secret Lair Commander Deck: Hatsune Miku #412 (not on Scryfall); ships in January"
 1,Regrowth,GN3,Loose,CardTrader,,not planned for a deck yet; €1.09; SP; arrived by Dec 27
-1,Heated Argument,SOS,Loose,CardTrader,,not on any recorded order; scanned with the Dec 16 shipment on Dec 27
 1,Crop Rotation,DDR,Loose,CardTrader,,"second copy, not planned for a deck yet; €4.89; NM; ships in January"
 1,Ancient Greenwarden,,Loose,CardTrader,2026-12-23,"for World Shaper, to replace Exploration Broodship (swap not made yet); second copy, the first is in Landing Party; set, price and arrival not recorded yet"
