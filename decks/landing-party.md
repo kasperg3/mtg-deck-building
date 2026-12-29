@@ -117,6 +117,17 @@
 2 Island
 2 Plains
 
+## Tokens
+New tokens the swaps need, on top of the ones that came with the precon:
+- Beast, 4/4 green creature — Rampaging Baloths
+- Cat Beast, 2/2 white creature — Felidar Retreat
+- Elephant, 3/3 green creature — Generous Gift
+- Human, 1/1 white creature — Stroke of Midnight
+- Human Soldier, 1/1 white creature — Celebrate the Mountain-king
+- Moloid, 1/1 green Minion creature: "Whenever this token attacks, you may mill a card." — Mole Man, Moloid Master
+- New Planet, Planet land: "{T}: Add one mana of any color." — Stable Wormhole; Temporal Anomaly
+- City's Blessing, marker card, not a token — Wayward Swordtooth
+
 ## Changelog
 - 2026-11-01 — Added stock precon list.
 - 2026-11-10 — Applied **Land Engine** from `landing-party-upgrades.json` (10 swaps):

@@ -46,6 +46,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
 from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
+from tokens import parse_section as parse_tokens  # noqa: E402
 
 E = html.escape
 COLOUR_ORDER = "WUBRG"
@@ -349,6 +350,13 @@ a.tag:hover { color: var(--paper); border-color: var(--paper); }
 .mk { font: 500 10.5px/1.8 var(--mono); letter-spacing: .06em; }
 .mk.new { color: var(--in); } .mk.cut { color: var(--plan); text-transform: uppercase; }
 .dl[data-view="list"] .dcards, .dl[data-view="cards"] .dlist { display: none; }
+.toks { list-style: none; margin: 0; padding: 0; }
+.toks li { display: grid; grid-template-columns: 168px minmax(0, 1fr) minmax(0, 300px); gap: 4px 28px; padding: 11px 0;
+  border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; }
+.toks .tn { color: var(--paper); }
+.toks .td { color: var(--muted); }
+.toks .tm { text-align: right; }
+.toks-none { margin: 14px 0 0; color: var(--muted); font-size: 14.5px; }
 .cgroup { margin-bottom: 36px; }
 .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; padding-top: 8px; }
 .tile { margin: 0; position: relative; }
@@ -440,6 +448,8 @@ table.inv .loc-loose { color: var(--muted); }
   .sec-h .aside { margin-left: 0; }
   .strip figure { width: 26%; }
   .c-diff li { grid-template-columns: minmax(0, 1fr); }
+  .toks li { grid-template-columns: minmax(0, 1fr); }
+  .toks .tm { text-align: left; }
   .c-head .c-meta { margin-left: 0; }
   .foot-cols { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1131,6 +1141,17 @@ def build_deck(d, index):
             for nm, q, a, info in items)
         grids.append(f'<div class="cgroup"><h4><span>{E(sec)}</span><span>{n}</span></h4><div class="cgrid">{tiles}</div></div>')
     decklist_text = "\n".join([*(f"1 {c}" for c in commanders), *(f"{q} {n}" for q, n in current)])
+    # new tokens: the deck file's Tokens section (written by tools/tokens.py)
+    tokens = ""
+    if re.search(r"^## Tokens", d["path"].read_text(), re.M):
+        toks = parse_tokens(d["path"].read_text())
+        rows_t = "".join(
+            f'<li><span class="tn">{E(name)}</span><span class="td">{E(what)}</span>'
+            f'<span class="tm">{", ".join(cards.name(m) for m in makers)}</span></li>' for name, what, makers in toks)
+        tokens = (f'<div class="ogroup" id="tokens"><h3 class="og-h"><span>New tokens · not among the precon\'s</span>'
+                  f'<span>{len(toks)}</span></h3>'
+                  + (f'<ul class="toks">{rows_t}</ul>' if toks else
+                     '<p class="toks-none">Every token this deck makes came with the precon.</p>') + "</div>")
     legend = '<span class="lbl legend"><span class="new">+ new since the precon</span>' + \
         ('<span class="cut">out · planned cut</span>' if planned else "") + "</span>"
     decklist = f"""<section class="sec" id="decklist"><div class="wrap">
@@ -1144,6 +1165,7 @@ def build_deck(d, index):
     <div class="dlist">{"".join(lists)}</div>
     <div class="dcards">{"".join(grids)}</div>
   </div>
+  {tokens}
   <textarea id="decklist-text" hidden>{E(decklist_text)}</textarea>
 </div></section>"""
 

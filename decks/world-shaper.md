@@ -112,6 +112,14 @@
 2 Mountain
 4 Swamp
 
+## Tokens
+New tokens the swaps need, on top of the ones that came with the precon:
+- Food, artifact — Tireless Provisioner
+- New Planet, Planet land: "{T}: Add one mana of any color." — Stable Wormhole; Artificial Anomaly
+- Pilot, 1/1 colourless creature: "This token saddles Mounts and crews Vehicles as though its power were 2 greater." — Defend the Rider
+- Plant, 0/1 green creature — Avenger of Zendikar
+- Treasure, artifact — Tireless Provisioner
+
 ## Changelog
 - 2026-10-16 — Added stock precon list.
 - 2026-10-16 — Applied **Scorched Earth Drain** from `world-shaper-upgrades.json` (12 swaps):

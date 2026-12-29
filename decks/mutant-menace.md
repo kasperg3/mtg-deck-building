@@ -110,6 +110,10 @@
 5 Island
 5 Swamp
 
+## Tokens
+New tokens the swaps need, on top of the ones that came with the precon:
+- Beast, 3/3 green creature — Beast Within
+
 ## Changelog
 - 2026-10-16 — Added stock precon list.
 - 2026-10-16 — Applied **Counter Engine** from `mutant-menace-upgrades.json` (13 swaps, see below):

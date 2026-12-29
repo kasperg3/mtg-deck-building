@@ -116,6 +116,9 @@
 3 Island
 3 Plains
 
+## Tokens
+No new tokens: every token this deck makes came with the precon.
+
 ## Changelog
 - 2026-10-16 — Added stock precon list.
 - 2026-10-16 — Applied **Cheer Every Turn** from `counter-blitz-upgrades.json` (13 swaps):

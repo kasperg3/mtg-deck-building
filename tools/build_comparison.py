@@ -193,7 +193,7 @@ def parse_deck(path):
             section = line[3:].split("(")[0].strip().lower()
             continue
         m = re.match(r"^(\d+)\s+(.+?)\s*$", line)
-        if not m or section in (None, "changelog"):
+        if not m or section in (None, "changelog", "tokens"):
             continue
         qty, name = int(m.group(1)), m.group(2)
         if section == "commander":

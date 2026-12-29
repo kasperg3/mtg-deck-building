@@ -435,6 +435,9 @@ When the user says they bought the cards:
    and writes `decks/<deck>.md` with a changelog entry).
 3. `python3 tools/sync_inventory.py` to fill the Deck column (cut cards become
    `Loose`). It must report no `warning:` lines.
+4. `python3 tools/tokens.py` to rewrite each deck file's `## Tokens` section:
+   the tokens the deck now makes that its precon didn't come with.
+   `apply_direction.py` does this itself; run it after any swap made by hand.
 
 ## Every deck change goes in the comparison
 
@@ -453,6 +456,8 @@ comparison. Whenever you change a deck file, in the same commit:
 2. If a swap in the picked direction was recommended but isn't bought or
    applied yet, mark it `"pending": true` instead of leaving it looking done.
 3. Keep `played_deck` pointing at `decks/<deck>.md`.
+   Run `python3 tools/tokens.py` so the deck file's `## Tokens` section (shown
+   under the decklist on the deck page) matches the new list.
 4. Rebuild the page and run `verify_comparison.py`. It fails unless the stock
    list plus the core, the picked direction (minus pending swaps) and
    `deck_changes` reproduces the played deck card for card. Changes apply in
