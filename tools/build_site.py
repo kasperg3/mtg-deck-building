@@ -89,27 +89,56 @@ TOKENS = r"""
 """
 
 NAV_CSS = r"""
-.top { max-width: var(--max); margin: 0 auto; padding: 22px var(--gut) 18px; display: grid;
+.top { position: relative; z-index: 40; max-width: var(--max); margin: 0 auto; padding: 22px var(--gut) 18px; display: grid;
   grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 24px; }
-.top nav { display: flex; align-items: center; justify-content: space-around; gap: 18px; }
-.top nav a { font: 400 13px/1 var(--display); letter-spacing: .09em; text-transform: uppercase;
-  color: var(--text); text-decoration: none; white-space: nowrap; }
-.top nav a:hover, .top nav a.cur { color: var(--lift); }
-.top nav a.cur { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; }
 .top .mark { font: 300 30px/.92 var(--display); color: var(--paper); text-align: center; text-decoration: none; letter-spacing: -.01em; }
 .top .mark:hover { color: var(--lift); }
-.top .nav-m { display: none; }
+.top .nav-l { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.top .nav-r { display: flex; justify-content: flex-end; }
 .top .btn-w { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; background: var(--paper);
-  color: var(--brand) !important; text-decoration: none !important; font: 500 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+  color: var(--brand) !important; text-decoration: none !important; font: 500 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .top .btn-w:hover { background: #fff; }
-@media (max-width: 900px) {
-  .top { grid-template-columns: auto 1fr; gap: 10px 16px; padding-top: 18px; }
-  .top .nav-l, .top .nav-r { display: none; }
-  .top .mark { text-align: left; font-size: 24px; }
-  .top .nav-m { display: flex; grid-column: 1 / -1; justify-content: flex-start; gap: 20px; overflow-x: auto;
-    padding: 12px 0 4px; border-top: 1px solid var(--line); scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
-  .top .nav-m::-webkit-scrollbar { display: none; }
+.top .btn-w[aria-current] { box-shadow: 0 0 0 1px var(--ink), 0 0 0 2px var(--lift); }
+/* Decks menu: one button however many decks there are; the panel lists them all */
+.dmenu > summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--line-2); color: var(--paper); cursor: pointer; user-select: none; white-space: nowrap;
+  font: 400 13px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; }
+.dmenu > summary::-webkit-details-marker { display: none; }
+.dmenu > summary:hover, .dmenu[open] > summary { border-color: var(--lift); color: var(--lift); }
+.dmenu > summary .n { font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--faint); }
+.dmenu > summary .chev { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.dmenu[open] > summary .chev { transform: translateY(2px) rotate(225deg); }
+.top .here { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lift);
+  font: 400 13px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; }
+.top .here::before { content: "/"; color: var(--faint); margin-right: 14px; }
+.dpanel { position: absolute; left: var(--gut); right: var(--gut); top: calc(100% - 8px); background: var(--ink-2);
+  border: 1px solid var(--line-2); box-shadow: 0 30px 80px rgba(0,0,10,.75); max-height: min(70vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
+.dpanel-h { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line);
+  font: 500 11px/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.dpanel-h a { color: var(--paper); text-decoration: none; white-space: nowrap; }
+.dpanel-h a:hover { color: var(--lift); }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); overflow: hidden; }
+.dgrid a { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px;
+  margin: 0 -1px -1px 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); }
+.dgrid a:hover, .dgrid a:focus-visible { background: var(--ink-3); }
+.dgrid .th { position: relative; width: 68px; aspect-ratio: 4 / 3; background: var(--ink-3) center / cover no-repeat; filter: saturate(.75); }
+.dgrid a:hover .th, .dgrid a[aria-current] .th { filter: none; }
+.dgrid .t { display: flex; align-items: baseline; gap: 8px; min-width: 0; font: 400 17px/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); }
+.dgrid .t span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dgrid .t i { flex: none; font: 500 11px/1 var(--mono); letter-spacing: .04em; color: var(--faint); }
+.dgrid a:hover .t, .dgrid a[aria-current] .t { color: var(--lift); }
+.dgrid .m { display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 12px/1.2 var(--body); color: var(--muted); }
+.dgrid .ci { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 3px; }
+.dgrid .ci b { flex: 1; }
+.dgrid .ci .W { background: var(--W, #f7efcf); } .dgrid .ci .U { background: var(--U, #5cb4ff); } .dgrid .ci .B { background: var(--B, #c3b9d9); }
+.dgrid .ci .R { background: var(--R, #ff6b55); } .dgrid .ci .G { background: var(--G, #3ee08c); }
+.dgrid a[aria-current] { box-shadow: inset 2px 0 0 var(--lift); }
+@media (max-width: 700px) {
+  .top { gap: 12px; padding-top: 18px; }
+  .top .mark { font-size: 24px; }
+  .top .here { display: none; }
+  .dgrid { grid-template-columns: minmax(0, 1fr); }
 }
 """
 
@@ -721,18 +750,34 @@ def duo(src, live=False):
 
 
 def header(decks, base, current):
-    def link(d):
-        cur = ' class="cur" aria-current="page"' if current == d["slug"] else ""
-        return f'<a href="{base}decks/{d["slug"]}.html"{cur}>{E(d["title"])}</a>'
-    links = [link(d) for d in decks]
-    half = (len(links) + 1) // 2
+    """Top bar: a Decks menu (one button, a panel listing every deck), the mark and the bulk list.
+
+    The menu is a <details>, so it opens without scripts; the inline script only
+    closes it on Escape or a click outside. It is inline because the comparison
+    pages get this header without site.js.
+    """
+    def entry(d):
+        cur = ' aria-current="page"' if current == d["slug"] else ""
+        ident = d["meta"].get("Colour identity")
+        stripe = "".join(f'<b class="{c}"></b>' for c in colours(ident))      # colour identity, under the art
+        art = f' style="background-image:url({E(d["art"])})"' if d.get("art") else ""
+        return (f'<a href="{base}decks/{d["slug"]}.html"{cur}>'
+                f'<span class="th"{art}><span class="ci" title="{E(guild(ident))}">{stripe}</span></span><span>'
+                f'<span class="t"><i>#{d["no"]:02d}</i><span>{E(d["title"])}</span></span>'
+                f'<span class="m">{E(", ".join(d["commanders"]))}</span></span></a>')
+    here = next((f'<span class="here">{E(d["title"])}</span>' for d in decks if d["slug"] == current), "")
     bulk_cur = ' aria-current="page"' if current == "inventory" else ""
     return f"""<header class="top">
-<nav class="nav-l" aria-label="Decks">{"".join(links[:half])}</nav>
+<nav class="nav-l" aria-label="Decks"><details class="dmenu"><summary>Decks<span class="n">{len(decks):02d}</span><span class="chev" aria-hidden="true"></span></summary>
+<div class="dpanel"><div class="dpanel-h"><span>{len(decks)} deck{"s" if len(decks) != 1 else ""}</span><a href="{base}index.html#decks">Overview →</a></div>
+<div class="dgrid">{"".join(entry(d) for d in decks)}</div></div></details>{here}</nav>
 <a class="mark" href="{base}index.html">MTG<br>Decks</a>
-<nav class="nav-r" aria-label="Decks and bulk list">{"".join(links[half:])}<a class="btn-w" href="{base}inventory.html"{bulk_cur}>Bulk list</a></nav>
-<nav class="nav-m" aria-label="Site">{"".join(links)}<a href="{base}inventory.html"{' class="cur"' if current == "inventory" else ""}>Bulk list</a></nav>
-</header>"""
+<nav class="nav-r" aria-label="Collection"><a class="btn-w" href="{base}inventory.html"{bulk_cur}>Bulk list</a></nav>
+</header>
+<script>(() => {{ const m = document.querySelector(".top .dmenu"); if (!m) return;
+addEventListener("click", e => {{ if (m.open && !m.contains(e.target)) m.open = false; }});
+addEventListener("keydown", e => {{ if (e.key === "Escape" && m.open) {{ m.open = false; m.querySelector("summary").focus(); }} }});
+}})();</script>"""
 
 
 def footer(decks, base):
@@ -1309,8 +1354,9 @@ def build_index(decks, inv, index):
     cards = Cards(index)
     n = len(decks)
     word = NUMBER_WORDS[n] if n < len(NUMBER_WORDS) else str(n)
+    step = min(15, 60 / max(n - 1, 1))      # 15° a card; from six decks on they share a 60° spread
     fan = "".join(
-        f'<a href="decks/{d["slug"]}.html" style="--r:{(i - (n - 1) / 2) * 15:.1f}deg" aria-label="{E(d["title"])}">'
+        f'<a href="decks/{d["slug"]}.html" style="--r:{(i - (n - 1) / 2) * step:.1f}deg" aria-label="{E(d["title"])}">'
         f'{cards.img(d["commanders"][0] if d["commanders"] else d["title"], lazy=False, zoom=False)}</a>'
         for i, d in enumerate(decks))
     in_decks = sum(d["stats"]["total"] for d in decks)
@@ -1421,6 +1467,9 @@ def main():
     if gaps:
         print(f"warning: {len(gaps)} card(s) not on Scryfall: {', '.join(gaps[:5])}", file=sys.stderr)
 
+    menu_art = Cards(index)
+    for d in decks:      # commander art for the Decks menu, which every page's header carries
+        d["art"] = menu_art.art(d["commanders"][0]) if d["commanders"] else ""
     for d in decks:
         body, cards, d["stats"] = build_deck(d, index)
         (out / "decks" / f"{d['slug']}.html").write_text(
