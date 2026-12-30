@@ -4,10 +4,10 @@
 - **Commander:** Hearthhull, the Worldseed
 - **Colour identity:** Black / Red / Green (Jund)
 - **Format:** Commander · 100 cards
-- **Game Changers:** 2 (Crop Rotation, Seedborn Muse)
-- **Bracket:** 3 (two Game Changers; Planetary Annihilation is borderline mass land denial)
+- **Game Changers:** 3 (Crop Rotation, Field of the Dead, Seedborn Muse)
+- **Bracket:** 3 (three Game Changers, the Bracket 3 maximum; Planetary Annihilation is borderline mass land denial)
 - **Unintended combos:** The Gitrog Monster + Dakmor Salvage (both came in the precon. With Gitrog out you can loop Dakmor at cleanup and mill your whole library, so don't: discard another card, or draw instead of dredging)
-- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30) + 2026-11-30 review cards (2026-12-16)
+- **Status:** Owned · upgraded: Scorched Earth Drain (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Echoing Deeps (2026-11-29) + Stable Wormhole (2026-11-30) + 2026-11-30 review cards (2026-12-16) + Field of the Dead proxy (2026-12-30)
 
 ## Commander (1)
 1 Hearthhull, the Worldseed
@@ -94,7 +94,7 @@
 1 Eumidian Hatchery
 1 Evolving Wilds
 1 Fabled Passage
-1 Festering Thicket
+1 Field of the Dead
 1 Karplusan Forest
 1 Lotus Field
 1 Maestros Theater
@@ -160,3 +160,4 @@ New tokens the swaps need, on top of the ones that came with the precon:
   - +Seedborn Muse / −Conduit of Worlds
   - +Hew the Entwood / −Planar Engineering
   - +Artificial Anomaly / −Jund Panorama
+- 2026-12-30 — +Field of the Dead / −Festering Thicket (home-printed proxy, not an owned card): makes a 2/2 Zombie for every land that enters once seven differently named lands are out, which the 26 other nonbasics and three basic names reach easily; Crop Rotation fetches it and Splendid Reclamation triggers it once per land. Both enter tapped, so no tempo is lost; Festering Thicket made black or green, the two deepest colours, and Vernal Fen still covers that pair as a fetchable Swamp Forest. All 14 basics stay. Third Game Changer, so the deck is at the Bracket 3 limit.
