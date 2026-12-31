@@ -6,7 +6,7 @@
 - **Format:** Oathbreaker · 60 cards
 - **Origin:** Built from the collection (2026-12-31), not a precon
 - **Plan:** Put +1/+1 counters on small evasive creatures, then use Tamiyo's +1 on two of them to draw a card every time they connect. Herald of Secret Streams makes creatures with counters unblockable, and every proliferate grows the team and adds loyalty to Tamiyo. Simic Ascendancy wins on its own at twenty growth counters.
-- **Status:** Planned · Tamiyo and seven singles ordered on CardTrader (2026-12-31); the rest is loose cards and cards it shares with Counter Blitz, Landing Party and Mutant Menace
+- **Status:** Assembled 2026-12-31 · all 60 cards are in its box; 25 of them are borrowed from Counter Blitz (16), Landing Party (7) and Mutant Menace (2), which list them too. The eight CardTrader singles and Krosan Verge count as in the box although they may still be in the post
 
 ## Oathbreaker (1)
 1 Tamiyo, Field Researcher
@@ -84,3 +84,4 @@ Tokens this deck makes:
 
 ## Changelog
 - 2026-12-31 — First list: 60 cards around Tamiyo, Field Researcher. Bought for it: Tamiyo, Kiora of Salt and Sand, Merfolk Skydiver, Pollenbright Druid, Good-Fortune Unicorn, Metastatic Evangel, Guildpact Informant and Flux Channeler. The other 52 come from the loose pile and from cards the three Bant and Sultai Commander decks also list, which stay in those decks' boxes until this one is assembled.
+- 2026-12-31 — Assembled: the 25 shared cards moved here from the Counter Blitz, Landing Party and Mutant Menace boxes (`python3 tools/sync_inventory.py --assemble "Field Research"`).
