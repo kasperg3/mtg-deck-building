@@ -39,12 +39,35 @@ CARD_COLLECTION = "https://api.scryfall.com/cards/collection"
 HEADERS = {"User-Agent": "mtg-deck-building/0.1", "Accept": "application/json"}
 CURVE_BUCKETS = ["0", "1", "2", "3", "4", "5", "6", "7+"]
 SKIP_LAYOUTS = {"token", "double_faced_token", "art_series", "emblem", "vanguard", "scheme", "planar"}
+TOKEN_LAYOUTS = {"token", "double_faced_token", "emblem"}
 GOOD_SET_TYPES = {"core", "expansion", "commander", "masters", "draft_innovation", "starter"}
 
 
 # ---------------------------------------------------------------- card index
 
-INDEX_SCHEMA = 2      # 2: colour identity and format legalities, for the format checks in tools/decks.py
+INDEX_SCHEMA = 4      # 2: colour identity and format legalities (tools/decks.py). 3: every printing (tools/printings.py)
+IMAGE_HOST = "https://cards.scryfall.io"
+
+
+def print_entry(card):
+    """One printing, compact: what tools/printings.py needs to find the copy I own and show its picture."""
+    faces = card.get("card_faces") or []
+    p = card.get("prices") or {}
+    eur = [float(p[f]) for f in ("eur", "eur_foil") if p.get(f)]
+    traits = [t for t, on in (("promo", card.get("promo")), ("full art", card.get("full_art")),
+                              ("textless", card.get("textless")),
+                              ("borderless", card.get("border_color") == "borderless")) if on]
+    traits += [e for e in card.get("frame_effects") or [] if e in ("showcase", "extendedart", "etched", "inverted")]
+    if card.get("frame") in ("1993", "1997") and card.get("released_at", "") > "2010":
+        traits.append("retro frame")
+    return {"set": card.get("set", "").upper(), "n": card.get("collector_number", ""), "id": card.get("id", ""),
+            "back": int("image_uris" not in card and len([f for f in faces if "image_uris" in f]) > 1),
+            "img": int("image_uris" in card or any("image_uris" in f for f in faces)),
+            "eur": min(eur) if eur else None, "set_name": card.get("set_name", ""),
+            "released": card.get("released_at", ""), "traits": traits,
+            "paper": int("paper" in card.get("games", [])),
+            "finishes": card.get("finishes") or [], "promo_types": card.get("promo_types") or [],
+            "uri": card.get("scryfall_uri", "").split("?")[0]}
 
 
 def legalities(card):
@@ -64,7 +87,7 @@ def build_index():
         meta = json.load(r)
     url = meta.get("jsonl_download_uri") or meta["download_uri"]
     print(f"downloading Scryfall bulk data ({meta.get('updated_at', '?')}) …", file=sys.stderr)
-    index, best, real = {}, {}, set()
+    index, best, real, tokens = {}, {}, set(), {}
     with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=300) as r:
         stream = gzip.GzipFile(fileobj=r) if url.endswith(".gz") else r
         for raw in stream:
@@ -72,6 +95,11 @@ def build_index():
             if not line.startswith(b"{"):
                 continue
             card = json.loads(line)
+            if card.get("layout") in TOKEN_LAYOUTS and card.get("lang", "en") == "en":
+                # tokens are not cards a deck lists, but the inventory holds some: keep their printings
+                for nm in {card["name"], *card["name"].split(" // ")}:
+                    tokens.setdefault(key(nm), {"name": card["name"], "type_line": card.get("type_line", ""),
+                                                "prints": []})["prints"].append(print_entry(card))
             if card.get("layout") in SKIP_LAYOUTS or card.get("lang", "en") != "en":
                 continue
             k = key(card["name"])
@@ -93,6 +121,7 @@ def build_index():
                 }
                 if playable:
                     real.add(k)
+            entry.setdefault("prints", []).append(print_entry(card))
             # Picture and Scryfall link from the best-looking printing
             score = image_score(card)
             if k not in best or score > best[k]:
@@ -117,7 +146,8 @@ def build_index():
             for face in entry["name"].split(" // "):
                 index.setdefault(key(face), entry)
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_FILE.write_text(json.dumps({"schema": INDEX_SCHEMA, "bulk_updated": meta.get("updated_at"), "cards": index}))
+    INDEX_FILE.write_text(json.dumps({"schema": INDEX_SCHEMA, "bulk_updated": meta.get("updated_at"), "cards": index,
+                                      "tokens": tokens}))
     print(f"indexed {len(index)} cards -> {INDEX_FILE.relative_to(ROOT)}", file=sys.stderr)
 
 
@@ -160,6 +190,8 @@ def api_entry(card):
         "images": [{"normal": i.get("normal"), "large": i.get("large"),
                     "art_crop": i.get("art_crop")} for i in imgs] or None,
         "scryfall_uri": (card.get("scryfall_uri") or "").split("?")[0],
+        # one printing only: the bulk index, which has them all, doesn't know this card yet
+        "prints": [print_entry(card)], "partial": True,
     }
 
 

@@ -3,7 +3,11 @@
 
 inventory.csv has one row per stack of identical copies in one place:
 
-    Count, Name, Set, Location, Source, Acquired, Notes
+    Count, Name, Set, Number, Location, Source, Acquired, Notes
+
+Set and Number say which printing the copies are (Scryfall's set code and the
+collector number; Number only where the set has the card in more than one
+version). tools/printings.py matches them to a printing.
 
 Location is `Loose` or the name of a deck: the box that stack is in right
 now. A row is in one place, so a copy can't be recorded in two. Decks are
@@ -22,9 +26,9 @@ from pathlib import Path
 from decks import ROOT, all_decks, key
 
 INV = ROOT / "inventory.csv"
-FIELDS = ["Count", "Name", "Set", "Location", "Source", "Acquired", "Notes"]
+FIELDS = ["Count", "Name", "Set", "Number", "Location", "Source", "Acquired", "Notes"]
 LOOSE = "Loose"
-IDENTITY = ("Set", "Source", "Acquired", "Notes")     # with the name: what makes two rows the same stack
+IDENTITY = ("Set", "Number", "Source", "Acquired", "Notes")     # with the name: what makes two rows the same stack
 
 
 def load(path=INV):
@@ -44,7 +48,7 @@ def save(rows, decks, path=INV):
     order = {d.title: i for i, d in enumerate(decks)}
     stacks = {}
     for r in rows:
-        ident = (key(r["Name"]), *(r[f] for f in IDENTITY))
+        ident = (key(r["Name"]), *(r.get(f) or "" for f in IDENTITY))
         stack = stacks.setdefault(ident, {"row": r, "at": Counter()})
         stack["at"][r["Location"]] += r["Count"]
     out = []

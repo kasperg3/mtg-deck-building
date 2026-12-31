@@ -18,7 +18,9 @@ recorded twice. This fails when the records can't all be true:
   * a deck lists more copies of a card than are owned anywhere, unless its
     `Proxies` line names the card;
   * a deck breaks its format's rules (tools/decks.py): size, copies, the
-    command zone, and with card data colour identity and legality.
+    command zone, and with card data colour identity and legality;
+  * a row's Set never had that card, or its Number isn't in that set
+    (tools/printings.py): the site would show a printing I don't own.
 
 A deck whose cards are in another deck's box is not a problem: that is what
 sharing a card looks like. It is reported, with where the cards are.
@@ -31,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
+import printings  # noqa: E402
 from decks import ROOT, all_decks, check_deck, find_deck  # noqa: E402
 
 
@@ -74,6 +77,25 @@ def main():
             print(f"note: not on Scryfall, so not checked: {', '.join(gaps)}", file=sys.stderr)
     for d in decks:
         errors += [f"{d.title}: {p}" for p in check_deck(d, cards)]
+
+    # which printing each row is: Set (and Number) must name a real printing of the card
+    versions = Counter()
+    if cards is not None:
+        index = printings.load_index()
+        for r in rows:
+            print_, status, others = printings.resolve(r, index)
+            versions[status] += 1
+            where = f"{r['Count']}x {r['Name']} ({r['Location']})"
+            if status == printings.NOT_IN_SET:
+                entry = printings.entry_for(r, index)
+                sets = sorted({p["set"] for p in entry["prints"] if p["paper"]})
+                errors.append(f"{where}: Set {r['Set']} has no such card; it is printed in "
+                              f"{', '.join(sets[:12])}{' …' if len(sets) > 12 else ''}")
+            elif status == printings.NO_NUMBER:
+                errors.append(f"{where}: {r['Set']} has no number {r['Number']} for it; it has "
+                              f"{', '.join(printings.describe(p).split(' ', 1)[1] for p in others[:8])}")
+            elif status == printings.UNKNOWN:
+                errors.append(f"{where}: Scryfall has no card or token with that name")
 
     pending = inventory.settle([dict(r) for r in rows], decks)
     strays = {name: src for _, name, src, dst in pending if dst == inventory.LOOSE}
@@ -143,8 +165,11 @@ def main():
           f"{sum(n for loc, n in by_loc.items() if loc != inventory.LOOSE)} in deck boxes")
     if sharing:
         print(f"Shared: {len(sharing)} cards are on more lists than there are copies (--shared lists them)")
+    if versions:
+        print(f"Printings: {versions[printings.EXACT]} rows match one printing · {versions[printings.REGULAR]} take the regular "
+              f"version of their set · {versions[printings.NO_SET]} have no set (python3 tools/printings.py lists them)")
     if cards is None:
-        print("Card data skipped (--offline): colour identity and legality were not checked")
+        print("Card data skipped (--offline): colour identity, legality and printings were not checked")
 
     if errors:
         print(f"\nFAILED: {len(errors)} problem{'s' if len(errors) != 1 else ''}", file=sys.stderr)

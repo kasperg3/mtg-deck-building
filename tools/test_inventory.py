@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
+import printings  # noqa: E402
 from decks import all_decks, check_deck, load_deck  # noqa: E402
 
 LOOSE = inventory.LOOSE
@@ -25,8 +26,14 @@ def deck_text(title, fmt, zone, cards, extra=""):
     return "\n".join(lines)
 
 
-def row(count, name, location, notes="", source="Bulk"):
-    return {"Count": count, "Name": name, "Set": "", "Location": location, "Source": source, "Acquired": "", "Notes": notes}
+def row(count, name, location, notes="", source="Bulk", set_="", number=""):
+    return {"Count": count, "Name": name, "Set": set_, "Number": number, "Location": location, "Source": source,
+            "Acquired": "", "Notes": notes}
+
+
+def printing(set_, n, traits=(), promo_types=(), finishes=("nonfoil", "foil")):
+    return {"set": set_, "n": n, "id": f"{set_}{n}00".lower(), "back": 0, "img": 1, "eur": 1.0, "paper": 1,
+            "traits": list(traits), "promo_types": list(promo_types), "finishes": list(finishes), "uri": f"u/{set_}/{n}"}
 
 
 class Case(unittest.TestCase):
@@ -175,7 +182,62 @@ class Locations(Case):
     def test_old_deck_column_is_read_as_location(self):
         path = self.dir / "old.csv"
         path.write_text("Count,Name,Set,Deck,Source,Acquired,Notes\r\n2,Forest,,,Bulk,,\r\n1,Boss,,Alpha,Bulk,,\r\n")
-        self.assertEqual(inventory.at(inventory.load(path)), {LOOSE: {"forest": 2}, "Alpha": {"boss": 1}})
+        rows = inventory.load(path)
+        self.assertEqual(inventory.at(rows), {LOOSE: {"forest": 2}, "Alpha": {"boss": 1}})
+        self.assertEqual({r["Number"] for r in rows}, {""})            # the column a newer file has
+
+    def test_two_versions_of_a_card_stay_two_rows(self):
+        decks = self.two_decks()
+        rows = self.stock() + [row(1, "Extra", LOOSE, set_="AAA", number="1"), row(1, "Extra", LOOSE, set_="AAA", number="2")]
+        saved = inventory.save(rows, decks, self.dir / "inv.csv")
+        self.assertEqual(sorted(r["Number"] for r in saved if r["Name"] == "Extra"), ["1", "2"])
+
+
+class Printings(unittest.TestCase):
+    INDEX = {"cards": {
+        "one print": {"prints": [printing("AAA", "10")]},
+        "variants": {"prints": [printing("AAA", "300", ["showcase"]), printing("AAA", "20"),
+                                printing("AAA", "450", [], ["surgefoil"], ["foil"]), printing("BBB", "7", ["borderless"])]},
+        "new card": {"partial": True, "prints": [printing("NEW", "1")]},
+    }, "tokens": {"blood": {"prints": [printing("TAAA", "17")]}}}
+
+    def resolve(self, name, set_="", number="", notes=""):
+        p, status, _ = printings.resolve(row(1, name, LOOSE, notes=notes, set_=set_, number=number), self.INDEX)
+        return (f"{p['set']} {p['n']}" if p else None), status
+
+    def test_a_set_with_one_version_is_exact(self):
+        self.assertEqual(self.resolve("One Print", "aaa"), ("AAA 10", printings.EXACT))
+
+    def test_several_versions_take_the_regular_one(self):
+        self.assertEqual(self.resolve("Variants", "AAA"), ("AAA 20", printings.REGULAR))
+
+    def test_a_number_picks_the_version(self):
+        self.assertEqual(self.resolve("Variants", "AAA", "300"), ("AAA 300", printings.EXACT))
+        self.assertEqual(self.resolve("Variants", "AAA", "999"), (None, printings.NO_NUMBER))
+
+    def test_notes_name_the_version(self):
+        self.assertEqual(self.resolve("Variants", "AAA", notes="€2; showcase, NM"), ("AAA 300", printings.EXACT))
+        self.assertEqual(self.resolve("Variants", "AAA", notes="surge foil"), ("AAA 450", printings.EXACT))
+
+    def test_mistakes_and_gaps(self):
+        self.assertEqual(self.resolve("One Print", "ZZZ"), (None, printings.NOT_IN_SET))
+        self.assertEqual(self.resolve("One Print"), (None, printings.NO_SET))
+        self.assertEqual(self.resolve("No Such Card", "AAA"), (None, printings.UNKNOWN))
+        self.assertEqual(self.resolve("New Card", "OLD"), (None, printings.UNVERIFIED))   # newer than the bulk data
+        self.assertEqual(self.resolve("Blood Token", "TAAA"), ("TAAA 17", printings.EXACT))
+
+    def test_a_deck_shows_the_copy_in_its_box(self):
+        rows = [row(1, "Variants", "Alpha", set_="BBB"), row(1, "Variants", "Beta", set_="AAA", number="300"),
+                row(1, "One Print", "Alpha"), row(1, "One Print", LOOSE, set_="AAA")]
+        show = lambda loc: {k: f"{p['set']} {p['n']}" for k, p in printings.chosen(rows, self.INDEX, location=loc).items()}  # noqa: E731
+        self.assertEqual(show("Alpha"), {"variants": "BBB 7"})       # its One Print has no set: no other copy's picture
+        self.assertEqual(show("Beta"), {"variants": "AAA 300", "one print": "AAA 10"})
+
+    def test_pictures(self):
+        p = printing("AAA", "10")
+        self.assertEqual(printings.image(p), "https://cards.scryfall.io/normal/front/a/a/aaa1000.jpg")
+        self.assertEqual(len(printings.images({**p, "back": 1})), 2)
+        self.assertEqual(printings.describe(printing("AAA", "300", ["showcase", "inverted"])), "AAA 300, showcase")
 
 
 class RealData(unittest.TestCase):

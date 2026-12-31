@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
 import inventory  # noqa: E402
+import printings  # noqa: E402
 from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
 from decks import all_decks  # noqa: E402
 from tokens import parse_section as parse_tokens  # noqa: E402
@@ -527,7 +528,7 @@ JS = r"""
     const c = C[k];
     if (!c || !c.l || !c.l.length) return false;
     lb.innerHTML = `<div class="lb-cards">${c.l.map(u => `<img src="${esc(u)}" alt="${esc(c.n)}">`).join("")}</div>
-      <div class="lb-cap"><span class="n">${esc(c.n)}</span>${c.e != null ? `<span>€${c.e.toFixed(2)}</span>` : ""}
+      <div class="lb-cap"><span class="n">${esc(c.n)}</span>${c.v ? `<span title="The printing I own">${esc(c.v)}</span>` : ""}${c.e != null ? `<span>€${c.e.toFixed(2)}</span>` : ""}
       ${c.u ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">Scryfall ↗</a>` : ""}<span>Esc to close</span></div>`;
     lb.classList.add("open"); hidePv(); return true;
   };
@@ -614,20 +615,38 @@ class Cards:
     """Card lookups for one page; records every card the page shows so the
     page can carry its images (hover preview, lightbox) as one JSON map."""
 
-    def __init__(self, index):
-        self.index, self.used = index, {}
+    def __init__(self, index, prints=None):
+        """`prints`: {card key: printing} for the copies I own (printings.chosen); a card that isn't
+        in it, or whose printing has no picture, gets the index's stock picture."""
+        self.index, self.used, self.prints = index, {}, prints or {}
 
     def info(self, name):
         return self.index.get(key(name)) or {}
 
+    def _entry(self, name, print_=None):
+        info = self.info(name)
+        imgs = (printings.images(print_) if print_ else []) or info.get("images") or []
+        owned = bool(print_ and printings.images(print_))
+        out = {"n": info.get("name") or name, "i": imgs[0].get("normal") if imgs else "",
+               "l": [i.get("large") or i.get("normal") for i in imgs],
+               "u": (print_.get("uri") if owned else "") or info.get("scryfall_uri") or "", "e": info.get("eur")}
+        if owned:
+            out["v"] = printings.describe(print_)      # "LCI 304, showcase": the printing shown is the one I own
+        return out
+
     def ref(self, name):
         k = key(name)
         if k not in self.used:
-            info = self.info(name)
-            imgs = info.get("images") or []
-            self.used[k] = {"n": info.get("name") or name, "i": imgs[0].get("normal") if imgs else "",
-                            "l": [i.get("large") or i.get("normal") for i in imgs],
-                            "u": info.get("scryfall_uri") or "", "e": info.get("eur")}
+            self.used[k] = self._entry(name, self.prints.get(k))
+        return k
+
+    def ref_print(self, name, print_):
+        """Like ref, for one particular printing (a row of the bulk list): its own key."""
+        if not print_:
+            return self.ref(name)
+        k = f"{key(name)}|{print_['set']}|{print_['n']}".lower()
+        if k not in self.used:
+            self.used[k] = self._entry(name, print_)
         return k
 
     def img(self, name, lazy=True, zoom=True):
@@ -645,7 +664,8 @@ class Cards:
         return f'<span class="cn" data-k="{E(k)}" tabindex="0" role="button">{E(label or name)}</span>'
 
     def art(self, name):
-        imgs = self.info(name).get("images") or [{}]
+        owned = printings.images(self.prints[key(name)]) if key(name) in self.prints else []
+        imgs = owned or self.info(name).get("images") or [{}]
         return imgs[0].get("art_crop") or imgs[0].get("normal") or ""
 
     def json(self):
@@ -992,7 +1012,7 @@ def history_html(phases, deck, cards):
 def build_deck(d, index):
     """Deck page: how to play, the swaps that make the deck what it is now,
     the decklist, and the history of every swap."""
-    cards = Cards(index)
+    cards = Cards(index, d["prints"])
     deck = d["deck"]
     fmt = deck.format
     commanders, current, side = deck.commanders, deck.main, deck.side
@@ -1295,19 +1315,25 @@ def build_deck(d, index):
 
 # ---------------------------------------------------------------- bulk list
 
-def build_inventory(index, decks):
-    """The bulk list from inventory.csv: every owned card, loose ones first."""
+def build_inventory(index, decks, full):
+    """The bulk list from inventory.csv: every owned card, loose ones first. `full` is the whole
+    index (cards and tokens), for finding each row's printing."""
     cards = Cards(index)
     rows = inventory.load()
     data, totals = [], Counter()
     for r in rows:
         info = cards.info(r["Name"])
+        print_, status, _ = printings.resolve(r, full)
+        if not info and print_:       # a token: it has printings but isn't a card in the index
+            info = {"type_line": (printings.entry_for(r, full) or {}).get("type_line", ""), "eur": print_.get("eur")}
         q = r["Count"]
         loc = r["Location"]
         totals[loc] += q
-        data.append({"q": q, "n": r["Name"], "k": cards.ref(r["Name"]), "d": loc, "s": r["Source"],
-                     "set": r.get("Set", ""), "a": r.get("Acquired", ""), "no": r.get("Notes", ""),
-                     "t": section_for(info.get("type_line", "")), "e": info.get("eur")})
+        version = " ".join(x for x in (r.get("Set", ""), r.get("Number") and f"#{r['Number']}") if x)
+        data.append({"q": q, "n": r["Name"], "k": cards.ref_print(r["Name"], print_), "d": loc, "s": r["Source"],
+                     "set": version, "a": r.get("Acquired", ""), "no": r.get("Notes", ""),
+                     "t": "Tokens" if "Token" in info.get("type_line", "") else section_for(info.get("type_line", "")),
+                     "e": info.get("eur")})
     value = sum((x["e"] or 0) * x["q"] for x in data)
     loose = [x for x in data if x["d"] == "Loose"]
     loose_value = sum((x["e"] or 0) * x["q"] for x in loose)
@@ -1318,7 +1344,7 @@ def build_inventory(index, decks):
         [("all", "Everything", sum(totals.values()))]
     loc_chips = "".join(f'<button class="chip" type="button" data-loc="{E(v)}" aria-pressed="false">{E(lab)}<span class="c">{n}</span></button>'
                         for v, lab, n in locs)
-    types = [s for s in SECTIONS + ["Other"] if any(x["t"] == s for x in data)]
+    types = [s for s in SECTIONS + ["Tokens", "Other"] if any(x["t"] == s for x in data)]
     type_chips = '<button class="chip" type="button" data-type="" aria-pressed="true">All</button>' + \
         "".join(f'<button class="chip" type="button" data-type="{E(t)}" aria-pressed="false">{E(t)}</button>' for t in types)
     src_opts = "".join(f'<option value="{E(s)}">{E(s)}</option>' for s in sorted({x["s"] for x in data}))
@@ -1407,7 +1433,7 @@ def build_inventory(index, decks):
   render();
 })();
 </script>""" % json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
-    top_loose = sorted({x["k"]: x for x in loose if x["e"]}.values(), key=lambda x: (-x["e"], x["n"]))[:6]
+    top_loose = sorted({x["n"]: x for x in loose if x["e"]}.values(), key=lambda x: (-x["e"], x["n"]))[:6]
     stats = {"total": sum(totals.values()), "loose": totals.get("Loose", 0), "loose_value": loose_value,
              "value": value, "top_loose": top_loose}
     return body, cards, script, stats
@@ -1415,8 +1441,8 @@ def build_inventory(index, decks):
 
 # ---------------------------------------------------------------- front page
 
-def build_index(decks, inv, index):
-    cards = Cards(index)
+def build_index(decks, inv, index, prints):
+    cards = Cards(index, prints)
     n = len(decks)
     word = NUMBER_WORDS[n] if n < len(NUMBER_WORDS) else str(n)
     step = min(15, 60 / max(n - 1, 1))      # 15° a card; from six decks on they share a 60° spread
@@ -1553,9 +1579,14 @@ def main():
     if gaps:
         print(f"warning: {len(gaps)} card(s) not on Scryfall: {', '.join(gaps[:5])}", file=sys.stderr)
 
-    menu_art = Cards(index)
+    # The printing to show for each card: on a deck's page the copy in its box, then the one that came
+    # with its precon; on the front page each deck's own leader and the loose copies.
+    front = printings.chosen(stock, loaded, location=inventory.LOOSE)
+    for d in decks:
+        d["prints"] = printings.chosen(stock, loaded, location=d["title"], source=f"{d['title']} precon")
+        front.update({key(c): d["prints"][key(c)] for c in d["commanders"] if key(c) in d["prints"]})
     for d in decks:      # commander art for the Decks menu, which every page's header carries
-        d["art"] = menu_art.art(d["commanders"][0]) if d["commanders"] else ""
+        d["art"] = Cards(index, d["prints"]).art(d["commanders"][0]) if d["commanders"] else ""
     for d in decks:
         body, cards, d["stats"] = build_deck(d, index)
         (out / "decks" / f"{d['slug']}.html").write_text(
@@ -1572,12 +1603,12 @@ def main():
             nav_html = f"<style>{NAV_CSS}</style>" + header(decks, "../", d["slug"])
             target.write_text(target.read_text().replace("<!--SITE_NAV-->", nav_html, 1))
 
-    inv_body, inv_cards, inv_script, inv = build_inventory(index, decks)
+    inv_body, inv_cards, inv_script, inv = build_inventory(index, decks, loaded)
     (out / "inventory.html").write_text(page("Bulk list — MTG Decks", inv_body, "", decks, "inventory",
                                              "Every MTG card I own that isn't in a deck, plus the deck cards",
                                              inv_cards, inv_script))
 
-    body, cards = build_index(decks, inv, index)
+    body, cards = build_index(decks, inv, index, front)
     (out / "index.html").write_text(page("MTG Decks", body, "", decks, "home",
                                          "Commander decks rebuilt from precons: the plan and every swap, explained"
                                          if all(d["stats"]["precon"] and d["stats"]["format"] == "Commander" for d in decks)

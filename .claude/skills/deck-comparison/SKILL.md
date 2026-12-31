@@ -447,8 +447,13 @@ mass-entry text) and `buylists/README.md` (combined total). Apply the swaps to
 
 When the user says they bought the cards:
 1. Append one row per card to `inventory.csv`
-   (`Count,Name,Set,Location,Source,Acquired,Notes`) with Location `Loose`:
-   Source is the shop (e.g.
+   (`Count,Name,Set,Number,Location,Source,Acquired,Notes`) with Location
+   `Loose`. Set is the Scryfall set code of the printing bought and Number its
+   collector number when the set has several versions of the card (showcase,
+   borderless, extended art): ask the user for the printing on the order
+   rather than guess, and leave Set empty when they don't know
+   (`python3 tools/printings.py "<card>"` lists the candidates). The site
+   shows the printing recorded here. Source is the shop (e.g.
    `Cardmarket`), Acquired the date, Notes `for <Deck> (<direction>), replaces
    <card>`. Never remove rows for cut cards; they're still owned.
 2. Apply the swaps to the deck file:
