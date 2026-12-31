@@ -60,8 +60,8 @@ def number_key(n):
 def describe(print_):
     """"LCI 304, showcase" for a printing."""
     extra = [t for t in print_.get("traits", []) if t != "inverted"]
-    extra += [t for t in ("surgefoil", "galaxyfoil", "ripplefoil") if t in print_.get("promo_types", [])]
-    if print_.get("finishes") == ["foil"]:
+    if print_.get("finishes") == ["foil"]:      # a set-wide foil treatment is only this printing's when it has no other finish
+        extra += [t for t in ("surgefoil", "galaxyfoil", "ripplefoil") if t in print_.get("promo_types", [])]
         extra.append("foil only")
     return f"{print_['set']} {print_['n']}" + (f", {', '.join(dict.fromkeys(extra))}" if extra else "")
 
