@@ -1,86 +1,83 @@
 #!/usr/bin/env python3
-"""Fill inventory.csv's Deck column from the deck files.
+"""Bring inventory.csv's Location column in line with the deck lists.
 
 Usage:
-    python3 tools/sync_inventory.py
+    python3 tools/sync_inventory.py                        # after a deck list changed
+    python3 tools/sync_inventory.py --assemble "<Deck>"    # after physically putting that deck together
+    python3 tools/sync_inventory.py --dry-run              # show the moves, write nothing
 
-For every deck in decks/*.md, assigns the copies it needs to inventory rows,
-preferring rows bought for that deck (Notes "for <Deck>"), then rows from
-that deck's precon, then any other free copy. Rows are split when only part
-of a stack is in a deck (e.g. 8 of 10 Forests). Copies not in any deck get
-Deck = "Loose". Warns about cards a deck needs that the inventory lacks.
+Location is where a stack of copies physically is: a deck's box or `Loose`.
+Decks are lists and may share cards, so the lists alone don't say where a
+shared copy is. Without arguments this makes only the moves the lists do
+settle: a copy in a box whose deck no longer lists it goes to Loose, and a
+card a deck lists and lacks takes a Loose copy when there is one (first one
+bought "for <Deck>", then one from that deck's precon). It never takes a copy
+out of another deck that lists the card.
+
+--assemble records that a deck was built on the table: it takes every card it
+lists, from Loose first and then out of the other decks' boxes, which are then
+short of those cards until they are assembled in turn. tools/check_inventory.py
+shows where every deck's cards are (and `--pull "<Deck>"` what to fetch).
+
+Rows are split when a stack is in more than one place (8 of 10 Forests in a
+deck) and merged again when the copies come back together.
 """
 
-import csv
-import re
+import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from build_comparison import key, parse_deck  # noqa: E402
-
-INV = ROOT / "inventory.csv"
-FIELDS = ["Count", "Name", "Set", "Deck", "Source", "Acquired", "Notes"]
-
-
-def deck_name(path):
-    m = re.match(r"#\s*(.+)", path.read_text().splitlines()[0])
-    return m.group(1).strip() if m else path.stem
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import inventory  # noqa: E402
+from decks import all_decks, find_deck  # noqa: E402
 
 
 def main():
-    rows = list(csv.DictReader(INV.open()))
-    # Merge previously split rows back together before re-assigning
-    merged = {}
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--assemble", metavar="DECK", help="the deck that was physically put together (name or file)")
+    ap.add_argument("--dry-run", action="store_true", help="print the moves without writing inventory.csv")
+    args = ap.parse_args()
+
+    decks = all_decks()
+    rows = inventory.load()
+    bad = inventory.unknown_locations(rows, decks)
+    if bad:
+        sys.exit(f"inventory.csv has copies in {', '.join(repr(b) for b in bad)}, which is neither Loose nor a deck "
+                 f"({', '.join(d.title for d in decks)}). Fix the Location column first.")
+    target = None
+    if args.assemble:
+        target = find_deck(args.assemble, decks)
+        if target is None:
+            sys.exit(f"no deck called '{args.assemble}' (have: {', '.join(d.title for d in decks)})")
+
+    moves = inventory.settle(rows, decks, assemble=target)
+    if not args.dry_run:
+        rows = inventory.save(rows, decks)
+
+    routes = Counter()
+    for n, _, src, dst in moves:
+        routes[(src, dst)] += n
+    for (src, dst), n in sorted(routes.items()):
+        names = [name for _, name, s, d in moves if (s, d) == (src, dst)]
+        shown = ", ".join(names[:6]) + (f" and {len(names) - 6} more" if len(names) > 6 else "")
+        print(f"{'would move' if args.dry_run else 'moved'} {n} from {src} to {dst}: {shown}")
+    if not moves:
+        print("nothing to move: the locations already match the lists")
+
+    by_loc = Counter()
     for r in rows:
-        k = (key(r["Name"]), r.get("Set", ""), r["Source"], r.get("Acquired", ""), r.get("Notes", ""))
-        if k in merged:
-            merged[k]["Count"] = str(int(merged[k]["Count"]) + int(r["Count"]))
-        else:
-            merged[k] = {**{f: r.get(f, "") for f in FIELDS}, "Deck": ""}
-    pool = list(merged.values())
-    for r in pool:
-        r["_free"] = int(r["Count"])
-        r["_alloc"] = {}
-
-    missing = []
-    for path in sorted((ROOT / "decks").glob("*.md")):
-        name = deck_name(path)
-        commanders, cards = parse_deck(path)
-        for q, n in [(1, c) for c in commanders] + cards:
-            cands = [r for r in pool if key(r["Name"]) == key(n) and r["_free"] > 0]
-            cands.sort(key=lambda r: (f"for {name}".lower() not in r["Notes"].lower(),
-                                      not r["Source"].lower().startswith(name.lower())))
-            need = q
-            for r in cands:
-                take = min(need, r["_free"])
-                r["_free"] -= take
-                r["_alloc"][name] = r["_alloc"].get(name, 0) + take
-                need -= take
-                if not need:
-                    break
-            if need:
-                missing.append(f"{name}: {need}× {n}")
-
-    out = []
-    for r in pool:
-        base = {f: r[f] for f in FIELDS}
-        for deck, n in r["_alloc"].items():
-            out.append({**base, "Count": n, "Deck": deck})
-        if r["_free"]:
-            out.append({**base, "Count": r["_free"], "Deck": "Loose"})
-    with INV.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(out)
-
-    by_deck = {}
-    for r in out:
-        by_deck[r["Deck"]] = by_deck.get(r["Deck"], 0) + int(r["Count"])
-    print("inventory:", ", ".join(f"{d} {n}" for d, n in sorted(by_deck.items())), f"(total {sum(by_deck.values())})")
-    for m in missing:
-        print(f"warning: not in inventory — {m}", file=sys.stderr)
+        by_loc[r["Location"]] += r["Count"]
+    print("inventory:", ", ".join(f"{loc} {n}" for loc, n in sorted(by_loc.items())), f"(total {sum(by_loc.values())})")
+    state = inventory.survey(rows, decks)
+    for d in decks:
+        s = state[d.title]
+        away = inventory.spread(s)
+        if away:
+            print(f"{d.title}: {s['here']} of {sum(s['need'].values())} in its box; "
+                  + ", ".join(f"{n} in {loc}" for loc, n in away.most_common()))
+        for name, short in s["unowned"]:
+            print(f"warning: not in inventory — {d.title}: {short}× {name}", file=sys.stderr)
 
 
 if __name__ == "__main__":

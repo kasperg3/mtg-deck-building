@@ -29,7 +29,6 @@ every push to main (see .github/workflows/pages.yml).
 """
 
 import argparse
-import csv
 import hashlib
 import html
 import json
@@ -45,7 +44,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
+import inventory  # noqa: E402
 from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
+from decks import all_decks  # noqa: E402
 from tokens import parse_section as parse_tokens  # noqa: E402
 
 E = html.escape
@@ -378,6 +379,10 @@ a.tag:hover { color: var(--paper); border-color: var(--paper); }
 .dgroup li.new .cn { color: var(--paper); }
 .mk { font: 500 10.5px/1.8 var(--mono); letter-spacing: .06em; }
 .mk.new { color: var(--in); } .mk.cut { color: var(--plan); text-transform: uppercase; }
+.mk.away { color: var(--muted); cursor: help; } .mks { display: inline-flex; gap: 6px; }
+.legend .away { color: var(--muted); }
+.cmdr .zone { display: inline-flex; align-items: baseline; gap: 8px; }
+.toks.where li { grid-template-columns: 168px minmax(0, 1fr) auto; }
 .dl[data-view="list"] .dcards, .dl[data-view="cards"] .dlist { display: none; }
 .toks { list-style: none; margin: 0; padding: 0; }
 .toks li { display: grid; grid-template-columns: 168px minmax(0, 1fr) minmax(0, 300px); gap: 4px 28px; padding: 11px 0;
@@ -681,20 +686,6 @@ class Linker:
         return self.rx.sub(sub, t)
 
 
-def deck_meta(path):
-    """Title and '- **Key:** value' bullets from a deck file header."""
-    lines = path.read_text().splitlines()
-    title = lines[0].lstrip("# ").strip()
-    meta = {}
-    for line in lines:
-        if line.startswith("## "):
-            break
-        m = re.match(r"- \*\*(.+?):\*\*\s*(.*)", line)
-        if m:
-            meta[m.group(1)] = m.group(2)
-    return title, meta
-
-
 def colours(identity_text):
     cols = [COLOUR_NAMES[w] for w in re.findall(r"White|Blue|Black|Red|Green", identity_text or "")]
     return sorted(cols, key=COLOUR_ORDER.index)
@@ -722,6 +713,10 @@ def bracket(meta):
 def bracket_name(br):
     """"Clash" for "3" (names from the 2026-12-14 update, tools/brackets.py)."""
     return brackets.BRACKETS[int(br)]["name"] if br.isdigit() and int(br) in brackets.BRACKETS else ""
+
+
+def a_an(word):
+    return f"{'an' if word[:1].lower() in 'aeiou' else 'a'} {word}"
 
 
 def money(v, digits=2):
@@ -947,9 +942,11 @@ def swap_html(no, cur, orig, via, cards, link, net_of=1):
 PLAN_CLS = ' class="plan"'
 
 
-def history_html(phases, meta, cards):
+def history_html(phases, deck, cards):
     """Git-log style record, newest first: one entry per package or date of
-    changes, as + / − lines, down to the stock precon."""
+    changes, as + / − lines, down to the stock precon (or the first list of a
+    deck that wasn't one)."""
+    meta = deck.meta
     entries = []
     for ph in phases:
         if ph["key"] in ("later", "review"):
@@ -980,9 +977,12 @@ def history_html(phases, meta, cards):
   <ul class="c-diff">{lines}</ul>
 </li>""")
     released = re.search(r"released (\d{4}-\d{2}-\d{2})", meta.get("Product", ""))
+    size = f"{deck.format.size if deck.format else deck.size} cards"
+    root = ("precon", f"{product_short(meta.get('Product'))} precon, stock list") if deck.precon else \
+        ("first", "First list, built from the collection")
     items.append(f"""<li class="commit root">
-  <div class="c-head"><span class="hash">precon</span><span class="c-date">{E(released.group(1) if released else "—")}</span>
-    <span class="c-msg">{E(product_short(meta.get("Product")))} precon, stock list</span><span class="c-meta">100 cards</span></div>
+  <div class="c-head"><span class="hash">{root[0]}</span><span class="c-date">{E(released.group(1) if released else "—")}</span>
+    <span class="c-msg">{E(root[1])}</span><span class="c-meta">{size}</span></div>
 </li>""")
     return f'<ol class="log">{"".join(items)}</ol>'
 
@@ -993,15 +993,24 @@ def build_deck(d, index):
     """Deck page: how to play, the swaps that make the deck what it is now,
     the decklist, and the history of every swap."""
     cards = Cards(index)
-    commanders, current = parse_deck(d["path"])
-    precon_path = ROOT / "decks" / "precon" / d["path"].name
-    pre_cmd, pre = parse_deck(precon_path) if precon_path.exists() else (commanders, current)
+    deck = d["deck"]
+    fmt = deck.format
+    commanders, current, side = deck.commanders, deck.main, deck.side
+    leaders = deck.leaders or commanders
+    has_precon = deck.precon is not None
+    pre_cmd, pre = parse_deck(deck.precon) if has_precon else (commanders, current)
+    where = d["where"]                      # the deck's list against the boxes (inventory.survey)
+    listed = sum(where["need"].values())
+    spots = inventory.spread(where)         # {location: listed cards that are there, not in this deck's box}
+    fetch = inventory.fetch_from(where)     # [(name, copies, where the copy is)]
+    away = {key(nm): loc for nm, _, loc in reversed(fetch)}
+    lends = d["lends"]                      # {other deck: cards in this box that it lists and lacks}
     cur_c, pre_c = Counter(), Counter()
     for q, n in current:
         cur_c[key(n)] += q
     for q, n in pre:
         pre_c[key(n)] += q
-    names = {key(n): n for _, n in pre + current}
+    names = {key(n): n for _, n in pre + current + side}
     spec = d["spec"]
     picked = picked_direction(spec)
     phases = upgrade_phases(spec)
@@ -1015,16 +1024,17 @@ def build_deck(d, index):
     plan_cut = Counter(key(s["out"]) for s in planned)
 
     present = set(cur_c) | {key(c) for c in commanders} | {key(s["in"]) for s in planned}
-    linker = Linker(cards, commanders + [n for _, n in current + pre] + [n for s in rows for n in (s["in"], s["out"])],
-                    present)
+    linker = Linker(cards, commanders + [n for _, n in current + pre + side]
+                    + [n for s in rows for n in (s["in"], s["out"])], present)
 
     added_total = sum(max(0, q - pre_c.get(k, 0)) for k, q in cur_c.items())
     total = len(commanders) + sum(cur_c.values())
     value = sum((cards.info(names[k]).get("eur") or 0) * q for k, q in cur_c.items()) + \
         sum(cards.info(c).get("eur") or 0 for c in commanders)
     gcs = [names[k] for k in cur_c if cards.info(names[k]).get("game_changer")]
-    br, br_note = bracket(meta)
-    cmd = commanders[0] if commanders else d["title"]
+    brackets_apply = bool(fmt and fmt.brackets)
+    br, br_note = bracket(meta) if brackets_apply else ("—", "")
+    cmd = leaders[0] if leaders else d["title"]
     art = cards.art(cmd)
 
     # ---- hero
@@ -1036,19 +1046,48 @@ def build_deck(d, index):
     elif spec:
         direction = '<div class="dir"><div class="lbl">Upgrade</div><div class="d3">Options under review</div></div>'
     swaps_btn = '<a class="btn" href="#swaps">See the swaps</a>' if pairs or planned else '<a class="btn" href="#decklist">Decklist</a>'
-    br_full = f"Bracket {br}" + (f" · {bracket_name(br)}" if bracket_name(br) else "")
-    note_bits = [f"<b>{E(br_full)}</b> — {E(br_note)}" if br_note else f"<b>{E(br_full)}</b>",
-                 "Game Changers: " + E(", ".join(f"{g} ({cards.info(g).get('gc_category') or 'Game Changer'})" for g in gcs))
-                 if gcs else "No Game Changers"]
-    if meta.get("Unintended combos"):
-        note_bits.append(f"Unintended combo: {E(meta['Unintended combos'])}")
+    if brackets_apply:
+        br_full = f"Bracket {br}" + (f" · {bracket_name(br)}" if bracket_name(br) else "")
+        note_bits = [f"<b>{E(br_full)}</b> — {E(br_note)}" if br_note else f"<b>{E(br_full)}</b>",
+                     "Game Changers: " + E(", ".join(f"{g} ({cards.info(g).get('gc_category') or 'Game Changer'})" for g in gcs))
+                     if gcs else "No Game Changers"]
+        if meta.get("Unintended combos"):
+            note_bits.append(f"Unintended combo: {E(meta['Unintended combos'])}")
+    else:       # a format without brackets: say what its rules are instead
+        note_bits = [f"<b>{E(deck.format_name)}</b>" + (f" — {E(fmt.summary())}" if fmt else "")]
+    # where the cards physically are: lists share cards, a copy is in one box
+    partners = {loc for loc in spots if loc != inventory.LOOSE} | set(lends)
+    if spots:
+        note_bits.append(f"<b>{where['here']} of {listed}</b> in its box, " + ", ".join(
+            f"{n} in {E(loc)}" if loc != inventory.LOOSE else f"{n} loose" for loc, n in spots.most_common()))
+    if lends:
+        note_bits.append("Its box holds " + ", ".join(
+            f"{n} card{'s' if n != 1 else ''} {E(t)} also lists" for t, n in lends.most_common()))
+    if where["proxies"]:
+        note_bits.append(f"Prox{'y' if len(where['proxies']) == 1 else 'ies'}: {E(', '.join(where['proxies']))}")
+    zone = {}                               # command zone sections in file order: {"Oathbreaker": [...], ...}
+    for sec, nm in deck.command:
+        zone.setdefault(sec, []).append(nm)
+    lead_sec = fmt.leaders if fmt and fmt.leaders else next(iter(zone), "")
+    zone_extra = "".join(f'<span class="zone"><span class="lbl">{E(sec)}</span>{", ".join(cards.name(c) for c in nms)}</span>'
+                         for sec, nms in zone.items() if key(sec) != key(lead_sec))
+    origin = f"{E(product_short(meta.get('Product')))} precon" if has_precon else "Built from the collection"
+    if deck.format_name != "Commander":
+        origin = f'{E(deck.format_name)}<span class="sep">·</span>{origin}'
+    in_box = f'<div><dt>In its box</dt><dd>{where["here"]}<small>of {listed}</small></dd></div>'
+    stat2 = (f'<div><dt>New since precon</dt><dd>{added_total}{f"<small>+{len(planned)} planned</small>" if planned else ""}</dd></div>'
+             if has_precon else in_box)
+    n_shared = sum(n for loc, n in spots.items() if loc != inventory.LOOSE) + sum(lends.values())
+    stat3 = (f'<div><dt>Bracket</dt><dd>{E(br)}{f"<small>{E(bracket_name(br))}</small>" if bracket_name(br) else ""}</dd></div>'
+             if brackets_apply else in_box if has_precon else
+             f'<div><dt>Shared</dt><dd>{n_shared}<small>with {len(partners)} deck{"s" if len(partners) != 1 else ""}</small></dd></div>')
     hero = f"""<section class="dhero">
   <div class="dhero-bg" aria-hidden="true">{duo(art)}</div>
   <div class="wrap dhero-in">
     <div>
-      <div class="lbl"><a href="../index.html">Decks</a><span class="sep">/</span>#{d["no"]:02d}<span class="sep">/</span>{E(guild(meta.get("Colour identity")))}<span class="sep">·</span>{E(product_short(meta.get("Product")))} precon</div>
+      <div class="lbl"><a href="../index.html">Decks</a><span class="sep">/</span>#{d["no"]:02d}<span class="sep">/</span>{E(guild(meta.get("Colour identity")))}<span class="sep">·</span>{origin}</div>
       <h1 class="d1">{E(d["title"])}</h1>
-      <div class="cmdr">{pips(meta.get("Colour identity"))}<span>{" &amp; ".join(cards.name(c) for c in commanders)}</span></div>
+      <div class="cmdr">{pips(meta.get("Colour identity"))}<span>{" &amp; ".join(cards.name(c) for c in leaders)}</span>{zone_extra}</div>
       {direction}
       <div class="actions">{swaps_btn}<button class="btn ghost" type="button" data-copy="decklist-text">{COPY_ICON}<span class="t">Copy decklist</span></button></div>
     </div>
@@ -1057,8 +1096,8 @@ def build_deck(d, index):
   <div class="wrap">
     <dl class="stats">
       <div><dt>Cards</dt><dd>{total}</dd></div>
-      <div><dt>New since precon</dt><dd>{added_total}{f"<small>+{len(planned)} planned</small>" if planned else ""}</dd></div>
-      <div><dt>Bracket</dt><dd>{E(br)}{f"<small>{E(bracket_name(br))}</small>" if bracket_name(br) else ""}</dd></div>
+      {stat2}
+      {stat3}
       <div><dt>Value</dt><dd>≈ €{value:.0f}</dd></div>
     </dl>
     <p class="bnote">{" · ".join(note_bits)}</p>
@@ -1160,18 +1199,25 @@ def build_deck(d, index):
         info = cards.info(names[k])
         groups.setdefault(section_for(info.get("type_line", "")), []).append(
             (names[k], q, max(0, q - pre_c.get(k, 0)), info))
-    ordered = [("Commander", [(c, 1, 0 if key(c) in {key(x) for x in pre_cmd} else 1, cards.info(c)) for c in commanders])]
+    stock_zone = {key(x) for x in pre_cmd}
+    ordered = [(sec, [(c, 1, 0 if key(c) in stock_zone else 1, cards.info(c)) for c in nms]) for sec, nms in zone.items()]
     for sec in SECTIONS + ["Other"]:
         if groups.get(sec):
             items = sorted(groups[sec], key=lambda x: ("Basic" in x[3].get("type_line", ""), x[3].get("cmc", 0), x[0]))
             ordered.append((sec, items))
+    if side:
+        ordered.append(("Sideboard", [(n, q, 0, cards.info(n)) for q, n in side]))
 
     def marker(name, q, added):
+        marks = []
         if plan_cut.get(key(name)):
-            return '<span class="mk cut" title="Planned cut">out</span>'
-        if added:
-            return f'<span class="mk new" title="New since the precon">+{added if q > 1 else ""}</span>'
-        return ""
+            marks.append('<span class="mk cut" title="Planned cut">out</span>')
+        elif added:
+            marks.append(f'<span class="mk new" title="New since the precon">+{added if q > 1 else ""}</span>')
+        if key(name) in away:
+            loc = away[key(name)]
+            marks.append(f'<span class="mk away" title="{E("Loose, not in the box yet" if loc == inventory.LOOSE else f"The copy is in the {loc} box")}">↗</span>')
+        return marks[0] if len(marks) == 1 else f'<span class="mks">{"".join(marks)}</span>' if marks else ""
 
     lists, grids = [], []
     for sec, items in ordered:
@@ -1185,7 +1231,21 @@ def build_deck(d, index):
             f'<figcaption><span>{E(nm)}</span><span class="p">{money(info.get("eur"))}</span></figcaption></figure>'
             for nm, q, a, info in items)
         grids.append(f'<div class="cgroup"><h4><span>{E(sec)}</span><span>{n}</span></h4><div class="cgrid">{tiles}</div></div>')
-    decklist_text = "\n".join([*(f"1 {c}" for c in commanders), *(f"{q} {n}" for q, n in current)])
+    decklist_text = "\n".join([*(f"1 {c}" for c in commanders), *(f"{q} {n}" for q, n in current)]
+                              + (["", "SIDEBOARD:", *(f"{q} {n}" for q, n in side)] if side else []))
+    # where the cards that aren't in this deck's box are
+    elsewhere = ""
+    if away:
+        by_loc = {}
+        for nm, q, loc in fetch:
+            by_loc.setdefault(loc, []).append((nm, q))
+        rows_w = "".join(
+            f'<li><span class="tn">{E(loc)}</span><span class="td">'
+            + ", ".join(f"{f'{q} ' if q > 1 else ''}{cards.name(nm)}" for nm, q in sorted(items))
+            + f'</span><span class="tm">{sum(q for _, q in items)} card{"s" if sum(q for _, q in items) != 1 else ""}</span></li>'
+            for loc, items in sorted(by_loc.items(), key=lambda x: (x[0] == inventory.LOOSE, -len(x[1]), x[0])))
+        elsewhere = (f'<div class="ogroup" id="elsewhere"><h3 class="og-h"><span>Not in this deck\'s box · where the copy is</span>'
+                     f'<span>{sum(spots.values())}</span></h3><ul class="toks where">{rows_w}</ul></div>')
     # new tokens: the deck file's Tokens section (written by tools/tokens.py)
     tokens = ""
     if re.search(r"^## Tokens", d["path"].read_text(), re.M):
@@ -1193,12 +1253,14 @@ def build_deck(d, index):
         rows_t = "".join(
             f'<li><span class="tn">{E(name)}</span><span class="td">{E(what)}</span>'
             f'<span class="tm">{", ".join(cards.name(m) for m in makers)}</span></li>' for name, what, makers in toks)
-        tokens = (f'<div class="ogroup" id="tokens"><h3 class="og-h"><span>New tokens · not among the precon\'s</span>'
+        tok_head = "New tokens · not among the precon's" if has_precon else "Tokens this deck makes"
+        tok_none = "Every token this deck makes came with the precon." if has_precon else "This deck makes no tokens."
+        tokens = (f'<div class="ogroup" id="tokens"><h3 class="og-h"><span>{E(tok_head)}</span>'
                   f'<span>{len(toks)}</span></h3>'
-                  + (f'<ul class="toks">{rows_t}</ul>' if toks else
-                     '<p class="toks-none">Every token this deck makes came with the precon.</p>') + "</div>")
-    legend = '<span class="lbl legend"><span class="new">+ new since the precon</span>' + \
-        ('<span class="cut">out · planned cut</span>' if planned else "") + "</span>"
+                  + (f'<ul class="toks">{rows_t}</ul>' if toks else f'<p class="toks-none">{E(tok_none)}</p>') + "</div>")
+    legend = '<span class="lbl legend">' + ('<span class="new">+ new since the precon</span>' if has_precon else "") + \
+        ('<span class="cut">out · planned cut</span>' if planned else "") + \
+        ('<span class="away">↗ copy is in another box</span>' if away else "") + "</span>"
     decklist = f"""<section class="sec" id="decklist"><div class="wrap">
   <div class="sec-h"><span class="no">{num["decklist"]:02d}</span><h2 class="d2">Decklist</h2>
     <p class="aside">The deck as it is now: {total} cards, ready to paste into Moxfield or Archidekt.</p></div>
@@ -1210,6 +1272,7 @@ def build_deck(d, index):
     <div class="dlist">{"".join(lists)}</div>
     <div class="dcards">{"".join(grids)}</div>
   </div>
+  {elsewhere}
   {tokens}
   <textarea id="decklist-text" hidden>{E(decklist_text)}</textarea>
 </div></section>"""
@@ -1218,13 +1281,15 @@ def build_deck(d, index):
     if rows:
         history = f"""<section class="sec" id="history"><div class="wrap">
   <div class="sec-h"><span class="no">{num["history"]:02d}</span><h2 class="d2">History</h2>
-    <p class="aside">Every swap since the precon, newest first, including ones that were later undone.</p></div>
-  {history_html(phases, meta, cards)}
+    <p class="aside">Every swap since the {"precon" if has_precon else "first list"}, newest first, including ones that were later undone.</p></div>
+  {history_html(phases, deck, cards)}
 </div></section>"""
 
     body = hero + secnav + plan + swaps + decklist + history
     stats = {"total": total, "added": added_total, "value": value, "planned": len(planned), "swaps": len(pairs),
-             "bracket": br, "art": art, "picked": picked, "b3_applied": bool(b3.get("applied"))}
+             "bracket": br, "art": art, "picked": picked, "b3_applied": bool(b3.get("applied")),
+             "precon": has_precon, "brackets": brackets_apply, "format": deck.format_name,
+             "here": where["here"], "listed": listed}
     return body, cards, stats
 
 
@@ -1233,12 +1298,12 @@ def build_deck(d, index):
 def build_inventory(index, decks):
     """The bulk list from inventory.csv: every owned card, loose ones first."""
     cards = Cards(index)
-    rows = list(csv.DictReader((ROOT / "inventory.csv").open()))
+    rows = inventory.load()
     data, totals = [], Counter()
     for r in rows:
         info = cards.info(r["Name"])
-        q = int(r["Count"])
-        loc = r["Deck"] or "Loose"
+        q = r["Count"]
+        loc = r["Location"]
         totals[loc] += q
         data.append({"q": q, "n": r["Name"], "k": cards.ref(r["Name"]), "d": loc, "s": r["Source"],
                      "set": r.get("Set", ""), "a": r.get("Acquired", ""), "no": r.get("Notes", ""),
@@ -1262,11 +1327,11 @@ def build_inventory(index, decks):
   <div>
     <div class="lbl">Collection<span class="sep">/</span>{sum(totals.values())} cards owned<span class="sep">·</span>≈ €{value:.0f}</div>
     <h1 class="d1">Bulk list</h1>
-    <p>Every card that isn't in a deck, searchable, with the cheapest paper price. Switch to a deck or to everything with the chips below; click a card to see it.</p>
+    <p>Every card that isn't in a deck's box, searchable, with the cheapest paper price. Switch to a deck's box or to everything with the chips below; click a card to see it.</p>
   </div>
   <dl class="stats">
     <div><dt>Loose</dt><dd>{totals.get("Loose", 0)}</dd></div>
-    <div><dt>In decks</dt><dd>{sum(n for t, n in totals.items() if t != "Loose")}</dd></div>
+    <div><dt>In deck boxes</dt><dd>{sum(n for t, n in totals.items() if t != "Loose")}</dd></div>
     <div><dt>Loose value</dt><dd>€{loose_value:.0f}</dd></div>
   </dl>
 </section>
@@ -1360,13 +1425,18 @@ def build_index(decks, inv, index):
         f'{cards.img(d["commanders"][0] if d["commanders"] else d["title"], lazy=False, zoom=False)}</a>'
         for i, d in enumerate(decks))
     in_decks = sum(d["stats"]["total"] for d in decks)
+    formats = list(dict.fromkeys(d["stats"]["format"] for d in decks))
+    all_precons = all(d["stats"]["precon"] for d in decks)
+    title = (f'{word} Precon{"s" if n != 1 else ""}<br>Rebuilt Card<br>By Card' if all_precons
+             else f'{word} Deck{"s" if n != 1 else ""}<br>Built Card<br>By Card')
+    n_shared = len({k for d in decks for k in d["shared"]})
     added = sum(d["stats"]["added"] for d in decks)
     guilds = Counter(guild(d["meta"].get("Colour identity")) for d in decks)
     guild_txt = " · ".join(f"{g}{f' ×{c}' if c > 1 else ''}" for g, c in sorted(guilds.items()))
     hero = f"""<div class="wrap"><section class="hero">
   <div>
-    <div class="lbl">Commander<span class="sep">/</span>{n} decks<span class="sep">·</span>{inv["total"]} cards owned</div>
-    <h1 class="d1">{word} Precon{"s" if n != 1 else ""}<br>Rebuilt Card<br>By Card</h1>
+    <div class="lbl">{E(" & ".join(formats))}<span class="sep">/</span>{n} decks<span class="sep">·</span>{inv["total"]} cards owned</div>
+    <h1 class="d1">{title}</h1>
     <div class="actions"><a class="btn" href="#decks">Browse the decks</a><a class="btn ghost" href="inventory.html">Bulk list</a></div>
     <div class="term" aria-label="Collection summary">
       <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/collection — status</span></div>
@@ -1374,8 +1444,9 @@ def build_index(decks, inv, index):
         <div class="cmd"><b>~ %</b>collection status</div>
         <dl>
           <dt>decks</dt><dd><b>{n}</b> · {E(guild_txt)}</dd>
-          <dt>cards</dt><dd><b>{in_decks}</b> in decks · <b>{inv["total"]}</b> owned</dd>
+          <dt>cards</dt><dd><b>{in_decks}</b> on deck lists · <b>{inv["total"]}</b> owned</dd>
           <dt>upgrades</dt><dd><b>{added}</b> new cards since the precons</dd>
+          {f"<dt>shared</dt><dd><b>{n_shared}</b> cards shared between decks</dd>" if n_shared else ""}
           <dt>bulk</dt><dd><b>{inv["loose"]}</b> loose · ≈ €{inv["loose_value"]:.0f}</dd>
           <dt>prices</dt><dd>scryfall · {E(PRICES_AS_OF or "?")}</dd>
         </dl>
@@ -1389,16 +1460,22 @@ def build_index(decks, inv, index):
     for d in decks:
         s, m = d["stats"], d["meta"]
         p = s["picked"]
-        dir_name = (p["name"] + (" + Bracket 3" if s["b3_applied"] else "")) if p else ("Options under review" if d["spec"] else "Stock")
-        summary = ((p.get("how_to_play") or {}).get("summary") or p.get("plays_like") or "") if p else ""
+        dir_name = (p["name"] + (" + Bracket 3" if s["b3_applied"] else "")) if p else (
+            "Options under review" if d["spec"] else "Stock" if s["precon"] else "Built from the collection")
+        rules = (f'Bracket {E(s["bracket"])}' + (f" {E(bracket_name(s['bracket']))}" if bracket_name(s["bracket"]) else "")
+                 ) if s["brackets"] else E(s["format"])
+        facts = (f'{s["swaps"]} swaps<span class="sep">·</span>{s["added"]} new cards' if s["precon"] else
+                 f'{s["total"]} cards<span class="sep">·</span>{s["here"]} in its box')
+        summary = "" if p else m.get("Plan", "")
+        summary = ((p.get("how_to_play") or {}).get("summary") or p.get("plays_like") or "") if p else summary
         tiles.append(f"""<a class="deckcard" href="decks/{d["slug"]}.html">
-  <div class="lbl">#{d["no"]:02d}<span class="sep">·</span>{E(guild(m.get("Colour identity")))}<span class="sep">·</span>Bracket {E(s["bracket"])}{f" {E(bracket_name(s['bracket']))}" if bracket_name(s["bracket"]) else ""}</div>
+  <div class="lbl">#{d["no"]:02d}<span class="sep">·</span>{E(guild(m.get("Colour identity")))}<span class="sep">·</span>{rules}</div>
   <h3>{E(d["title"])}</h3>
   <div class="cmdr">{pips(m.get("Colour identity"))}<span>{E(", ".join(d["commanders"]))}</span></div>
   <div class="dirline"><span class="lbl">Direction</span><span class="d">{E(dir_name)}</span></div>
   {f"<p>{E(summary)}</p>" if summary else ""}
   {duo(s["art"])}
-  <div class="row lbl"><span>{s["swaps"]} swaps<span class="sep">·</span>{s["added"]} new cards<span class="sep">·</span>≈ €{s["value"]:.0f}</span><span class="go">Open deck →</span></div>
+  <div class="row lbl"><span>{facts}<span class="sep">·</span>≈ €{s["value"]:.0f}</span><span class="go">Open deck →</span></div>
 </a>""")
     strip = "".join(
         f'<figure style="--r:{(i - 2.5) * 5:.1f}deg;--y:{abs(i - 2.5) * 9:.0f}px">{cards.img(x["n"])}<figcaption>{E(money(x["e"]))}</figcaption></figure>'
@@ -1406,7 +1483,7 @@ def build_index(decks, inv, index):
     body = hero + f"""
 <section class="sec" id="decks"><div class="wrap">
   <div class="sec-h"><h2 class="d2">Decks</h2><span class="no">[{n:02d}]</span>
-    <p class="aside">Each deck started as a precon. Open one for how to play it, every swap with its reason, and the list as it is now.</p></div>
+    <p class="aside">{"Each deck started as a precon." if all_precons else "Precons rebuilt card by card, and decks built from the collection."} Open one for how to play it, every swap with its reason, and the list as it is now.</p></div>
   <div class="decks">{"".join(tiles)}</div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -1448,19 +1525,28 @@ def main():
     PRICES_AS_OF = (loaded.get("bulk_updated") or "")[:10]
     index = loaded["cards"]
     decks = []
-    for i, path in enumerate(sorted((ROOT / "decks").glob("*.md")), 1):
-        title, meta = deck_meta(path)
+    models = all_decks()
+    stock = inventory.load()
+    state = inventory.survey(stock, models)          # each list against where the copies are
+    sharing = inventory.shared(models, stock)        # cards on more lists than there are copies
+    lending = inventory.lends(state)                 # whose box holds a card another deck lists
+    for i, deck in enumerate(models, 1):
+        path = deck.path
         spec_path = ROOT / "comparisons" / f"{path.stem}-upgrades.json"
-        decks.append({"no": i, "slug": path.stem, "path": path, "title": title, "meta": meta,
+        mine = set(deck.needs()[0])
+        decks.append({"no": i, "slug": path.stem, "path": path, "title": deck.title, "meta": deck.meta, "deck": deck,
                       "spec_path": spec_path if spec_path.exists() else None,
                       "spec": json.loads(spec_path.read_text()) if spec_path.exists() else None,
-                      "commanders": parse_deck(path)[0]})
+                      # the cards the deck is built around: its commander, or its Oathbreaker
+                      "commanders": deck.leaders or deck.commanders,
+                      "where": state[deck.title], "lends": lending.get(deck.title, Counter()),
+                      "shared": {key(nm): [t for t in users if t != deck.title]
+                                 for nm, _, users in sharing if key(nm) in mine}})
 
     needed = []
     for d in decks:
-        cmdr, dcards = parse_deck(d["path"])
-        precon = ROOT / "decks" / "precon" / d["path"].name
-        needed += cmdr + [n for _, n in dcards] + ([n for _, n in parse_deck(precon)[1]] if precon.exists() else [])
+        deck = d["deck"]
+        needed += list(deck.needs()[1].values()) + ([n for _, n in parse_deck(deck.precon)[1]] if deck.precon else [])
         for ph in upgrade_phases(d["spec"]):
             needed += [n for s in ph["swaps"] for n in (s["in"], s["out"])]
     gaps = fetch_cards(needed, index)
@@ -1474,7 +1560,9 @@ def main():
         body, cards, d["stats"] = build_deck(d, index)
         (out / "decks" / f"{d['slug']}.html").write_text(
             page(f"{d['title']} — MTG Decks", body, "../", decks, d["slug"],
-                 f"{d['title']}: the plan, every swap from the precon with the reason, and the decklist", cards))
+                 f"{d['title']}: the plan, every swap from the precon with the reason, and the decklist"
+                 if d["stats"]["precon"] else
+                 f"{d['title']}: {a_an(d['stats']['format'])} deck built from the collection, with the decklist", cards))
         if d["spec"] and not picked_direction(d["spec"]):
             # nothing picked yet: publish the comparison so a direction can be chosen
             target = out / "comparisons" / f"{d['slug']}.html"
@@ -1491,7 +1579,9 @@ def main():
 
     body, cards = build_index(decks, inv, index)
     (out / "index.html").write_text(page("MTG Decks", body, "", decks, "home",
-                                         "Commander decks rebuilt from precons: the plan and every swap, explained", cards))
+                                         "Commander decks rebuilt from precons: the plan and every swap, explained"
+                                         if all(d["stats"]["precon"] and d["stats"]["format"] == "Commander" for d in decks)
+                                         else "My Magic decks: the plan, every swap and where the cards are", cards))
     try:
         shown = out.relative_to(ROOT)
     except ValueError:          # --out outside the repo

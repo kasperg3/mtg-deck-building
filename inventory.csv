@@ -1,4 +1,4 @@
-Count,Name,Set,Deck,Source,Acquired,Notes
+Count,Name,Set,Location,Source,Acquired,Notes
 1,"Hearthhull, the Worldseed",EOC,World Shaper,World Shaper precon,,commander
 1,Groundskeeper,EOC,Loose,World Shaper precon,,
 1,Aftermath Analyst,EOC,World Shaper,World Shaper precon,,
@@ -13,7 +13,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Mayhem Devil,EOC,World Shaper,World Shaper precon,,
 1,Scouring Swarm,EOC,World Shaper,World Shaper precon,,
 1,Springbloom Druid,EOC,World Shaper,World Shaper precon,,
-1,Tireless Tracker,EOC,Loose,World Shaper precon,,
+1,Tireless Tracker,EOC,Field Research,World Shaper precon,,
 1,"Uurg, Spawn of Turg",EOC,Loose,World Shaper precon,,
 1,Baloth Prime,EOC,World Shaper,World Shaper precon,,
 1,Centaur Vinecrasher,EOC,Loose,World Shaper precon,,
@@ -44,7 +44,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Nature's Lore,EOC,World Shaper,World Shaper precon,,
 1,Night's Whisper,EOC,Loose,World Shaper precon,,
 1,Worldsoul's Rage,EOC,World Shaper,World Shaper precon,,
-1,Cultivate,EOC,Loose,World Shaper precon,,
+1,Cultivate,EOC,Field Research,World Shaper precon,,
 1,Formless Genesis,EOC,World Shaper,World Shaper precon,,
 1,Gaze of Granite,EOC,Loose,World Shaper precon,,
 1,Skyshroud Claim,EOC,World Shaper,World Shaper precon,,
@@ -424,7 +424,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Ancestral Anger,INR,Loose,Bulk,2026-11-15,
 2,Ancestral Anger,VOW,Loose,Bulk,2026-11-15,
 1,Andromedan Automatons,TRK,Loose,Bulk,2026-11-30,
-1,"Ant-Man, Colony Commander",MSH,Loose,Bulk,2026-11-11,
+1,"Ant-Man, Colony Commander",MSH,Field Research,Bulk,2026-11-11,
 1,Ant-Man's Army,MSH,Loose,Bulk,2026-11-11,
 1,An Unexpected Party // At the Door,HOB,Loose,Bulk,2026-11-11,
 1,Asgardian Citadel,MSH,Loose,Bulk,2026-11-11,
@@ -434,7 +434,8 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 2,Attercop,HOB,Loose,Bulk,2026-11-11,
 2,Automated Warfare System,TRK,Loose,Bulk,2026-11-30,
 1,Avengers Assemble!,MSH,Loose,Bulk,2026-11-11,
-2,Avengers Hangar,MSH,Loose,Bulk,2026-11-11,
+1,Avengers Hangar,MSH,Field Research,Bulk,2026-11-11,
+1,Avengers Hangar,MSH,Loose,Bulk,2026-11-11,
 1,Avengers Tower,MSH,Loose,Bulk,2026-11-11,surge foil
 1,Bard the Bowman,HOB,Loose,Bulk,2026-11-11,
 1,Battle-Scarred Survivalist,TRK,Loose,Bulk,2026-11-30,
@@ -496,7 +497,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Dark Fortress,MSH,Loose,Bulk,2026-11-11,
 1,Dathon and Picard at El-Adrel,TRK,Loose,Bulk,2026-11-30,
 1,Daybreak Combatants,VOW,Loose,Bulk,2026-11-15,
-1,"Deanna Troi, Psychic Counsel",TRK,Loose,Bulk,2026-11-30,
+1,"Deanna Troi, Psychic Counsel",TRK,Field Research,Bulk,2026-11-30,
 1,Decoy Ploy,MSH,Loose,Bulk,2026-11-11,
 1,De-evolve,TRK,Loose,Bulk,2026-11-30,
 1,Dependable Quinjet,MSH,Loose,Bulk,2026-11-11,
@@ -537,8 +538,9 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Fin Fang Foom,MSH,Loose,Bulk,2026-11-11,
 1,First Contact,TRK,Loose,Bulk,2026-11-30,
 1,Fisk Tower,MSH,Loose,Bulk,2026-11-11,
-3,Forest,RIX,Loose,Bulk,2026-11-11,
-6,Forest,HOB,Loose,Bulk,2026-11-11,
+3,Forest,RIX,Field Research,Bulk,2026-11-11,
+2,Forest,HOB,Field Research,Bulk,2026-11-11,
+4,Forest,HOB,Loose,Bulk,2026-11-11,
 1,Free Borg Revolutionaries,TRK,Loose,Bulk,2026-11-30,
 2,Front Porch Sentries,HOB,Loose,Bulk,2026-11-11,
 1,Frozen in Ice,MSH,Loose,Bulk,2026-11-11,
@@ -593,9 +595,10 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,"Iron Fist, Living Weapon",MSH,Loose,Bulk,2026-11-11,
 2,Iron Hills,HOB,Loose,Bulk,2026-11-11,
 2,Iron Hills Stalwart,HOB,Loose,Bulk,2026-11-11,
-1,Island,TRK,Loose,Bulk,2026-11-30,foil
-2,Island,TRK,Loose,Bulk,2026-11-30,
-7,Island,HOB,Loose,Bulk,2026-11-11,
+1,Island,TRK,Field Research,Bulk,2026-11-30,foil
+2,Island,TRK,Field Research,Bulk,2026-11-30,
+1,Island,HOB,Field Research,Bulk,2026-11-11,
+6,Island,HOB,Loose,Bulk,2026-11-11,
 1,Island,DOM,Loose,Bulk,2026-11-11,
 1,Isolinear Processor,TRK,Loose,Bulk,2026-11-30,
 1,Ka-Zar of the Savage Land,MSH,Loose,Bulk,2026-11-11,
@@ -608,7 +611,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Kree Sentinel,MSH,Loose,Bulk,2026-11-11,
 1,K'un-Lun Warrior,MSH,Loose,Bulk,2026-11-11,
 2,Lakeshore Apothecary,HOB,Loose,Bulk,2026-11-11,
-1,Lake-town,HOB,Loose,Bulk,2026-11-11,
+1,Lake-town,HOB,Field Research,Bulk,2026-11-11,
 4,Lake-town Lookout,HOB,Loose,Bulk,2026-11-11,
 1,Lake-town Toymaker,HOB,Loose,Bulk,2026-11-11,
 1,Lantern Flare,VOW,Loose,Bulk,2026-11-15,
@@ -616,7 +619,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Lightning Strike,MSH,Loose,Bulk,2026-11-11,
 3,Little Bear,HOB,Loose,Bulk,2026-11-11,
 1,Loading Zone,EOE,Counter Blitz,Bulk,2026-11-11,
-1,Loading Zone,EOE,Loose,Bulk,2026-11-19,
+1,Loading Zone,EOE,Field Research,Bulk,2026-11-19,
 1,Long-Bodied Grey Dog,HOB,Loose,Bulk,2026-11-11,
 2,Long Lake Nuisance,HOB,Loose,Bulk,2026-11-11,
 1,"Lore, Positronic Provocateur",TRK,Loose,Bulk,2026-11-30,
@@ -667,13 +670,14 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 2,Persistent Specimen,DBL,Loose,Bulk,2026-11-15,
 1,Pet Avengers,MSH,Loose,Bulk,2026-11-11,
 1,Pet Sehlat,TRK,Loose,Bulk,2026-11-30,
-1,"Phlox, Unorthodox Doctor",TRK,Loose,Bulk,2026-11-30,
+1,"Phlox, Unorthodox Doctor",TRK,Field Research,Bulk,2026-11-30,
 1,Photosynthetic Physician,TRK,Loose,Bulk,2026-11-30,
 2,"Picard, Leading by Example",TRK,Loose,Bulk,2026-11-30,
 1,Piercing Light,VOW,Loose,Bulk,2026-11-15,
 1,Pinecone Strike,HOB,Loose,Bulk,2026-11-11,
-3,Plains,TRK,Loose,Bulk,2026-11-30,
-15,Plains,HOB,Loose,Bulk,2026-11-11,
+3,Plains,TRK,Field Research,Bulk,2026-11-30,
+1,Plains,HOB,Field Research,Bulk,2026-11-11,
+14,Plains,HOB,Loose,Bulk,2026-11-11,
 2,Plains,MSH,Loose,Bulk,2026-11-11,surge foil
 1,Plains,MSC,Loose,Bulk,2026-11-11,
 2,Planetary Bombardment,TRK,Loose,Bulk,2026-11-30,
@@ -684,8 +688,8 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Powerful Broker,MSH,Loose,Bulk,2026-11-11,
 1,Punishing Punch,MSH,Loose,Bulk,2026-11-11,
 1,Pure Energy,TRK,Loose,Bulk,2026-11-30,
-1,Pym Particles,MSH,Loose,Bulk,2026-11-11,
-1,Pym Technologies,MSH,Loose,Bulk,2026-11-11,
+1,Pym Particles,MSH,Field Research,Bulk,2026-11-11,
+1,Pym Technologies,MSH,Field Research,Bulk,2026-11-11,
 1,Qo'noS,TRK,Loose,Bulk,2026-11-30,
 1,Quarrel,HOB,Loose,Bulk,2026-11-11,
 1,"Quicksilver, Brash Blur",MSH,Loose,Bulk,2026-11-11,
@@ -721,7 +725,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Scattered Thoughts,VOW,Loose,Bulk,2026-11-15,
 1,Serpent Specialist,MSH,Loose,Bulk,2026-11-11,
 1,Set Phasers to . . .,TRK,Loose,Bulk,2026-11-30,
-1,Settle the Wreckage,HOB,Loose,Bulk,2026-11-11,
+1,Settle the Wreckage,HOB,Field Research,Bulk,2026-11-11,
 1,"Setzer, Wandering Gambler",FIC,Loose,Bulk,2026-11-11,
 1,"Setzer, Wandering Gambler",FIC,Loose,Bulk,2026-11-19,
 1,S.H.I.E.L.D. Deployment Drone,MSH,Loose,Bulk,2026-11-11,
@@ -822,7 +826,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Wall Token,TMSH,Loose,Bulk,2026-11-11,token
 2,Wargling,HOB,Loose,Bulk,2026-11-11,
 2,Warg Tactics,HOB,Loose,Bulk,2026-11-11,
-1,Web Up,MSH,Loose,Bulk,2026-11-11,
+1,Web Up,MSH,Field Research,Bulk,2026-11-11,
 3,Well-Worn Spatula,HOB,Loose,Bulk,2026-11-11,
 1,We Say Thee Nay!,MSH,Loose,Bulk,2026-11-11,
 1,"White Tiger, Ava Ayala",MSH,Loose,Bulk,2026-11-11,
@@ -834,7 +838,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,"Wonder Man, Hollywood Hero",MSH,Loose,Bulk,2026-11-11,
 2,Wood Elves,HOB,Loose,Bulk,2026-11-11,
 1,Woodland Weavemaster,HOB,Loose,Bulk,2026-11-11,
-1,Xenobotanist,TRK,Loose,Bulk,2026-11-30,
+1,Xenobotanist,TRK,Field Research,Bulk,2026-11-30,
 2,Xindi Surveyors,TRK,Loose,Bulk,2026-11-30,
 1,"Zero, Incorporeal Sensate",TRK,Loose,Bulk,2026-11-30,
 1,Zombie Token,TVOW,Loose,Bulk,2026-11-15,token
@@ -885,7 +889,7 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Helm of the Host,MSC,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Amanda Grayson, Logic's Link; €3.37; NM; ships in January"
 1,Flickering Hound,FRA,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Wrath of God; €4.70; borderless, SP; ships in January"
 1,Swiftfoot Boots,TRC,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Harmonize; €2.16; NM; ships in January"
-1,Krosan Verge,,Loose,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Terramorphic Expanse; €0.44; NM; Secret Lair Commander Deck: Hatsune Miku #412 (not on Scryfall); ships in January"
+1,Krosan Verge,,Field Research,CardTrader,2026-12-11,"for Landing Party (2026-12-11 review), replaces Terramorphic Expanse; €0.44; NM; Secret Lair Commander Deck: Hatsune Miku #412 (not on Scryfall); ships in January"
 1,Regrowth,GN3,Loose,CardTrader,,not planned for a deck yet; €1.09; SP; arrived by Dec 27
 1,Crop Rotation,DDR,Loose,CardTrader,,"second copy, not planned for a deck yet; €4.89; NM; ships in January"
 1,Ancient Greenwarden,,Loose,CardTrader,2026-12-23,"for World Shaper, to replace Exploration Broodship (swap not made yet); second copy, the first is in Landing Party; set, price and arrival not recorded yet"
@@ -897,11 +901,11 @@ Count,Name,Set,Deck,Source,Acquired,Notes
 1,Containment Construct,MSC,Loose,CardTrader,2026-12-30,for Blood in the Water (bought before the precon's release); €0.12; NM; ready about Jan 18
 1,Mothdust Changeling,MMA,Loose,CardTrader,2026-12-30,for Blood in the Water (bought before the precon's release); €0.59; SP; ready about Jan 5
 1,Maskwood Nexus,M3C,Loose,CardTrader,2026-12-30,for Blood in the Water (bought before the precon's release); €1.18; SP; ready about Jan 14
-1,"Tamiyo, Field Researcher",,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck (the Oathbreaker); set, price and arrival not recorded yet"
-1,Kiora of Salt and Sand,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Merfolk Skydiver,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Pollenbright Druid,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Good-Fortune Unicorn,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Metastatic Evangel,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Guildpact Informant,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
-1,Flux Channeler,,Loose,CardTrader,2026-12-31,"for the Tamiyo Oathbreaker deck; set, price and arrival not recorded yet"
+1,"Tamiyo, Field Researcher",,Field Research,CardTrader,2026-12-31,"for Field Research (the Oathbreaker); set, price and arrival not recorded yet"
+1,Kiora of Salt and Sand,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Merfolk Skydiver,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Pollenbright Druid,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Good-Fortune Unicorn,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Metastatic Evangel,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Guildpact Informant,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Flux Channeler,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"

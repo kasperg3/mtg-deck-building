@@ -63,6 +63,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import brackets  # noqa: E402
 from build_comparison import key, parse_deck  # noqa: E402
+from decks import FORMATS, LEGALITIES, load_deck  # noqa: E402
 from combos import find as find_combos  # noqa: E402
 from deck_dependencies import check_cut  # noqa: E402
 from multipliers import report as multiplier_report  # noqa: E402
@@ -82,11 +83,13 @@ TEXT_METRICS = {
 }
 
 
-def load_oracle(names, offline=False):
+def load_oracle(names, offline=False, legality="commander"):
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    # double-faced cards were once cached without their faces' text: fetch them again
+    # double-faced cards were once cached without their faces' text, and every card with only its
+    # Commander legality: fetch those again
     todo = sorted({n for n in names if key(n) not in cache
-                   or ("//" in cache[key(n)]["type_line"] and not cache[key(n)]["oracle_text"])})
+                   or ("//" in cache[key(n)]["type_line"] and not cache[key(n)]["oracle_text"])
+                   or (legality != "commander" and "legalities" not in cache[key(n)])})
     if todo and not offline:
         for i in range(0, len(todo), 75):
             batch = todo[i:i + 75]
@@ -105,6 +108,7 @@ def load_oracle(names, offline=False):
                     or "\n//\n".join(f.get("oracle_text", "") for f in c.get("card_faces") or []),
                     "color_identity": c.get("color_identity") or [],
                     "commander": c["legalities"].get("commander"),
+                    "legalities": {f: c["legalities"].get(f) for f in LEGALITIES},
                 }
             CACHE.parent.mkdir(exist_ok=True)
             CACHE.write_text(json.dumps(cache))
@@ -122,6 +126,8 @@ def main():
     spec = json.loads(spec_path.read_text())
     deck_path = ROOT / spec["deck"]
     commanders, cards = parse_deck(deck_path)
+    fmt = load_deck(deck_path).format or FORMATS["commander"]     # the size and the legality to check against
+    legality = fmt.legality or "commander"
 
     core = (spec.get("core") or {}).get("swaps") or []
     swaps = core + [s for d in spec["directions"] for s in d["swaps"]]
@@ -132,13 +138,17 @@ def main():
     extra = b3_swaps + changes
     oracle = load_oracle([s["in"] for s in swaps + extra] + [s["out"] for s in swaps + extra]
                          + commanders + [n for _, n in cards] + [n for _, n in played or []],
-                         offline=args.offline)
+                         offline=args.offline, legality=legality)
     index = json.loads((ROOT / ".cache" / "card-index.json").read_text())["cards"]
     lagging, unknown = brackets.scryfall_mismatch(index)
     brackets.overlay(index)
 
     def info(n):
         return oracle.get(key(n)) or {}
+
+    def status(card):
+        """The card's legality in the deck's format ("legal", "banned", ...)."""
+        return (card.get("legalities") or {}).get(legality) or (card.get("commander") if legality == "commander" else None)
 
     def is_gc(n):
         return brackets.is_game_changer(n, (index.get(key(n)) or {}).get("scryfall_game_changer"))
@@ -243,8 +253,8 @@ def main():
             ident = set(card["color_identity"]) - allowed
             if ident:
                 fails.append(f"{s['in']} is outside the deck's colour identity ({''.join(card['color_identity'])})")
-            if card["commander"] not in ("legal", "not_legal"):
-                fails.append(f"{s['in']} is '{card['commander']}' in Commander")
+            if status(card) not in ("legal", "not_legal"):
+                fails.append(f"{s['in']} is '{status(card)}' in {fmt.name}")
 
     # --- apply each direction ---------------------------------------------
     def metrics_of(pool):
@@ -304,7 +314,7 @@ def main():
               f"{m['Lands']} lands · {m['Different land names']} names · "
               f"{m['Extra land drops']} drops · {m['Landfall payoffs']} payoffs · "
               f"€{cost_eur:.2f}{flag}")
-        if m["Cards"] != 100:
+        if m["Cards"] != fmt.size:
             fails.append(f"{d['name']}: {m['Cards']} cards")
         for k, v in d.get("metrics", {}).items():
             if k in m and m[k] != v:
@@ -399,7 +409,7 @@ def main():
         multipliers(f"{b3['name']} (premium)", b3.get("premium", []), pool)
         for label, pl in (("package", after_core), ("package + premium", pool)):
             n = sum(pl.values()) + len(commanders)
-            if n != 100:
+            if n != fmt.size:
                 fails.append(f"{b3['name']}: {n} cards after the {label}")
         for s in b3_swaps:
             card = info(s["in"])
@@ -408,8 +418,8 @@ def main():
                 continue
             if set(card["color_identity"]) - allowed:
                 fails.append(f"{s['in']} is outside the deck's colour identity ({''.join(card['color_identity'])})")
-            if card["commander"] not in ("legal", "not_legal"):
-                fails.append(f"{s['in']} is '{card['commander']}' in Commander")
+            if status(card) not in ("legal", "not_legal"):
+                fails.append(f"{s['in']} is '{status(card)}' in {fmt.name}")
         bracket_report(f"{b3['name']} with every option", assess(pool), 3, fail=True)
         cost = sum((index.get(key(s["in"])) or {}).get("eur") or 0 for s in b3.get("swaps", []) if not s.get("owned"))
         prem = sum((index.get(key(s["in"])) or {}).get("eur") or 0 for s in b3.get("premium", []) if not s.get("owned"))

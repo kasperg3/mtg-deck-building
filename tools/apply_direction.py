@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from build_comparison import apply_swaps, key, load_index, parse_deck  # noqa: E402
+from decks import load_deck  # noqa: E402
 import tokens  # noqa: E402
 
 SECTIONS = ["Creatures", "Planeswalkers", "Instants", "Sorceries", "Artifacts", "Enchantments", "Battles", "Lands"]
@@ -74,7 +75,12 @@ def main():
         changelog = "## Changelog\n"
     header = re.sub(r"- \*\*Status:\*\*.*", f"- **Status:** Owned · upgraded: {d['name']} ({args.date})", header)
 
-    out = [header.rstrip(), "", f"## Commander ({len(commanders)})", *[f"1 {c}" for c in commanders], ""]
+    out = [header.rstrip(), ""]
+    zone = {}                      # the command zone keeps its sections (Commander; Oathbreaker and Signature Spell)
+    for sec, name in load_deck(stock_path).command:
+        zone.setdefault(sec, []).append(name)
+    for sec, names in zone.items():
+        out += [f"## {sec} ({len(names)})", *[f"1 {c}" for c in names], ""]
     for sec in SECTIONS + ["Other"]:
         items = groups.get(sec)
         if not items:
@@ -91,7 +97,8 @@ def main():
     out += [*([old_tokens.group(0).rstrip(), ""] if old_tokens else []), changelog.rstrip(), *entry, ""]
     deck_path.write_text("\n".join(out))
     try:
-        deck_path.write_text(tokens.with_section(deck_path.read_text(), tokens.section(tokens.deck_tokens(deck_path))))
+        deck_path.write_text(tokens.with_section(deck_path.read_text(), tokens.section(
+            tokens.deck_tokens(deck_path), tokens.has_precon(deck_path))))
     except (urllib.error.URLError, TimeoutError) as e:
         print(f"warning: Tokens section not refreshed ({e}); run python3 tools/tokens.py", file=sys.stderr)
     total = len(commanders) + sum(q for q, _ in after)

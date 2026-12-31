@@ -45,6 +45,8 @@ COPY = {"name": "Copy", "type_line": "Token", "power": None, "toughness": None, 
         "oracle_text": ""}
 INTRO = "New tokens the swaps need, on top of the ones that came with the precon:"
 NONE = "No new tokens: every token this deck makes came with the precon."
+INTRO_ALL = "Tokens this deck makes:"       # a deck that didn't start as a precon came with none
+NONE_ALL = "This deck makes no tokens."
 
 
 def _collection(identifiers):
@@ -162,11 +164,16 @@ def deck_tokens(deck_path, refresh=False):
     return sorted(new.values(), key=lambda x: (is_marker(x[0]), x[0]["name"], str(x[0]["power"])))
 
 
-def section(tokens):
+def has_precon(deck_path):
+    return (ROOT / "decks" / "precon" / Path(deck_path).name).exists()
+
+
+def section(tokens, precon=True):
+    """The Tokens section. `precon` False: the deck has no stock list, so every token is listed."""
     lines = ["## Tokens"]
     if not tokens:
-        return "\n".join(lines + [NONE])
-    lines.append(INTRO)
+        return "\n".join(lines + [NONE if precon else NONE_ALL])
+    lines.append(INTRO if precon else INTRO_ALL)
     lines += [f"- {t['name']}, {describe(t)} — {'; '.join(makers)}" for t, makers in tokens]
     return "\n".join(lines)
 
@@ -176,7 +183,7 @@ def parse_section(text):
     m = re.search(r"^## Tokens[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     out = []
     for line in (m.group(1) if m else "").splitlines():
-        b = re.match(r"- (.+?), (.+) — (.+)$", line)
+        b = re.match(r"- (.+? Emblem|.+?), (.+) — (.+)$", line)      # an emblem's name has the card's comma in it
         if b:
             out.append((b.group(1), b.group(2), b.group(3).split("; ")))
     return out
@@ -206,7 +213,7 @@ def main():
         except (urllib.error.URLError, TimeoutError) as e:
             sys.exit(f"scryfall unavailable ({e}); nothing written")
         old = path.read_text()
-        new = with_section(old, section(tokens))
+        new = with_section(old, section(tokens, has_precon(path)))
         state = "up to date" if new == old else "out of date" if args.check else "updated"
         stale += new != old
         if new != old and not args.check:

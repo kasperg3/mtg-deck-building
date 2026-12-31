@@ -296,7 +296,13 @@ def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from build_comparison import parse_deck  # noqa: E402
     from combos import find as find_combos  # noqa: E402
+    from decks import load_deck  # noqa: E402
     for path in sys.argv[1:]:
+        deck = load_deck(path)
+        if not (deck.format and deck.format.brackets):
+            print(f"{path}: {deck.format_name} deck, no bracket (Commander Brackets are for Commander); "
+                  f"tools/check_inventory.py checks its format's rules")
+            continue
         commanders, cards = parse_deck(path)
         names = commanders + [n for _, n in cards]
         listed = unintended(path)

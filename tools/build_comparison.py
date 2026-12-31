@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brackets  # noqa: E402
+from decks import LEGALITIES, is_basic_name, key, load_deck  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "comparison_template.html"
@@ -41,11 +42,15 @@ SKIP_LAYOUTS = {"token", "double_faced_token", "art_series", "emblem", "vanguard
 GOOD_SET_TYPES = {"core", "expansion", "commander", "masters", "draft_innovation", "starter"}
 
 
-def key(name):
-    return name.strip().lower()
-
-
 # ---------------------------------------------------------------- card index
+
+INDEX_SCHEMA = 2      # 2: colour identity and format legalities, for the format checks in tools/decks.py
+
+
+def legalities(card):
+    """A Scryfall card's status in the formats tools/decks.py knows, e.g. {"oathbreaker": "banned"}."""
+    return {f: (card.get("legalities") or {}).get(f) for f in LEGALITIES if (card.get("legalities") or {}).get(f)}
+
 
 def image_score(card):
     """Prefer a normal, recent, high-res printing for the picture."""
@@ -59,7 +64,7 @@ def build_index():
         meta = json.load(r)
     url = meta.get("jsonl_download_uri") or meta["download_uri"]
     print(f"downloading Scryfall bulk data ({meta.get('updated_at', '?')}) …", file=sys.stderr)
-    index, best = {}, {}
+    index, best, real = {}, {}, set()
     with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=300) as r:
         stream = gzip.GzipFile(fileobj=r) if url.endswith(".gz") else r
         for raw in stream:
@@ -71,16 +76,23 @@ def build_index():
                 continue
             k = key(card["name"])
             entry = index.get(k)
-            if entry is None:
+            # The card's own facts come from a printing that is a playable card: a name can also be on
+            # a substitute or art card ("Card" type line, legal nowhere), which the bulk file may list first.
+            playable = any(v != "not_legal" for v in (card.get("legalities") or {}).values())
+            if entry is None or (playable and k not in real):
                 faces = card.get("card_faces") or []
                 entry = index[k] = {
+                    **(entry or {"usd": None, "eur": None, "usd_set": None, "eur_set": None}),
                     "name": card["name"],
                     "cmc": card.get("cmc", 0),
                     "type_line": card.get("type_line") or (faces[0].get("type_line", "") if faces else ""),
                     "mana_cost": card.get("mana_cost") or (faces[0].get("mana_cost", "") if faces else ""),
                     "game_changer": card.get("game_changer", False),
-                    "usd": None, "eur": None, "usd_set": None, "eur_set": None,
+                    "color_identity": card.get("color_identity") or [],
+                    "legalities": legalities(card),
                 }
+                if playable:
+                    real.add(k)
             # Picture and Scryfall link from the best-looking printing
             score = image_score(card)
             if k not in best or score > best[k]:
@@ -105,7 +117,7 @@ def build_index():
             for face in entry["name"].split(" // "):
                 index.setdefault(key(face), entry)
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_FILE.write_text(json.dumps({"bulk_updated": meta.get("updated_at"), "cards": index}))
+    INDEX_FILE.write_text(json.dumps({"schema": INDEX_SCHEMA, "bulk_updated": meta.get("updated_at"), "cards": index}))
     print(f"indexed {len(index)} cards -> {INDEX_FILE.relative_to(ROOT)}", file=sys.stderr)
 
 
@@ -113,6 +125,8 @@ def load_index(refresh, max_age_days):
     """The cached index, with Game Changer flags and categories from tools/brackets.py
     (Scryfall's own flag is kept as `scryfall_game_changer`)."""
     stale = not INDEX_FILE.exists() or time.time() - INDEX_FILE.stat().st_mtime > max_age_days * 86400
+    if not (refresh or stale) and json.loads(INDEX_FILE.read_text()).get("schema") != INDEX_SCHEMA:
+        stale = True        # written before the index carried what the tools now read from it
     if refresh or stale:
         build_index()
     index = json.loads(INDEX_FILE.read_text())
@@ -138,6 +152,8 @@ def api_entry(card):
         "type_line": card.get("type_line") or (faces[0].get("type_line", "") if faces else ""),
         "mana_cost": card.get("mana_cost") or (faces[0].get("mana_cost", "") if faces else ""),
         "game_changer": bool(card.get("game_changer", False)),
+        "color_identity": card.get("color_identity") or [],
+        "legalities": legalities(card),
         "usd": usd, "eur": eur,
         "usd_set": card.get("set_name") if usd is not None else None,
         "eur_set": card.get("set_name") if eur is not None else None,
@@ -185,22 +201,14 @@ def fetch_cards(names, cards):
 # ---------------------------------------------------------------- deck
 
 def parse_deck(path):
-    """Return (commander_names, [(qty, name)]) from a decks/*.md file."""
-    commanders, cards = [], []
-    section = None
-    for line in Path(path).read_text().splitlines():
-        if line.startswith("## "):
-            section = line[3:].split("(")[0].strip().lower()
-            continue
-        m = re.match(r"^(\d+)\s+(.+?)\s*$", line)
-        if not m or section in (None, "changelog", "tokens"):
-            continue
-        qty, name = int(m.group(1)), m.group(2)
-        if section == "commander":
-            commanders.append(name)
-        else:
-            cards.append((qty, name))
-    return commanders, cards
+    """Return (command_zone_names, [(qty, name)]) from a decks/*.md file.
+
+    The first list is the command zone whatever the format calls it: the
+    commander, or an Oathbreaker and its Signature Spell. tools/decks.py has
+    the full picture (format, sections, sideboard).
+    """
+    deck = load_deck(path)
+    return deck.commanders, deck.main
 
 
 def curve(cards, cards_by_name):
@@ -217,14 +225,6 @@ def curve(cards, cards_by_name):
         count += qty
     return {"buckets": buckets, "average": round(total / count, 2) if count else 0,
             "nonland": count}
-
-
-BASIC_LANDS = {"plains", "island", "swamp", "mountain", "forest", "wastes"}
-
-
-def is_basic_name(name):
-    k = key(name)
-    return k in BASIC_LANDS or (k.startswith("snow-covered ") and k[13:] in BASIC_LANDS)
 
 
 def apply_swaps(cards, swaps):

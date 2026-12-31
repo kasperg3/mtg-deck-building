@@ -1,23 +1,38 @@
 # MTG Collection
 
-Published at **https://mtg.grontved.xyz**: a front page, one page per deck (how to play it, what changed from the precon and why, the current list and a git-style history of every swap) and the bulk list. GitHub Actions (`.github/workflows/pages.yml`) rebuilds it on every push to `main` and weekly for fresh prices.
+Published at **https://mtg.grontved.xyz**: a front page, one page per deck (how to play it, what changed from the precon and why, the current list, where its cards are and a git-style history of every swap) and the bulk list. GitHub Actions (`.github/workflows/pages.yml`) rebuilds it on every push to `main` and weekly for fresh prices.
 
 Tracks the Magic: The Gathering decks and singles I own.
 
 ## Decks
 
-| Deck | Commander | Colours | Source |
-|------|-----------|---------|--------|
-| [World Shaper](decks/world-shaper.md) | Hearthhull, the Worldseed | BRG | Edge of Eternities precon (2025) |
-| [Mutant Menace](decks/mutant-menace.md) | The Wise Mothman | UBG | Fallout precon (2024) |
-| [Counter Blitz](decks/counter-blitz.md) | Tidus, Yuna's Guardian | WUG | Final Fantasy X precon (2025) |
-| [Landing Party](decks/landing-party.md) | Commander Spock | WUG | Star Trek Commander precon (2026) |
+| Deck | Format | Built around | Colours | Source |
+|------|--------|--------------|---------|--------|
+| [World Shaper](decks/world-shaper.md) | Commander | Hearthhull, the Worldseed | BRG | Edge of Eternities precon (2025) |
+| [Mutant Menace](decks/mutant-menace.md) | Commander | The Wise Mothman | UBG | Fallout precon (2024) |
+| [Counter Blitz](decks/counter-blitz.md) | Commander | Tidus, Yuna's Guardian | WUG | Final Fantasy X precon (2025) |
+| [Landing Party](decks/landing-party.md) | Commander | Commander Spock | WUG | Star Trek Commander precon (2026) |
+| [Field Research](decks/field-research.md) | Oathbreaker | Tamiyo, Field Researcher | WUG | Built from the collection (2026); shares 25 cards with the Commander decks |
+
+## Lists and boxes
+
+A deck file is a **list**: what the deck is meant to hold. A card can be on several lists, so one copy can serve more than one deck. Where each owned copy physically is, is a separate fact, kept in the `Location` column of `inventory.csv`: a deck's box, or `Loose`. One row is one place, so a copy can't be recorded in two.
+
+- `python3 tools/check_inventory.py` is the static check (it also runs on every push, `.github/workflows/check.yml`). It fails when a copy sits in a box whose deck doesn't list it, when a location isn't a deck or `Loose`, when a deck lists a card nobody owns (unless its `Proxies` line names it), or when a deck breaks its format's rules. It prints, per deck, how many of its cards are in its own box and where the rest are.
+- `python3 tools/check_inventory.py --pull "<Deck>"` lists what to fetch from which box before playing a deck; `--shared` lists the shared cards.
+- `python3 tools/sync_inventory.py --assemble "<Deck>"` records that you did: the deck takes every card it lists, from `Loose` first and then from the other decks' boxes, which are then short of those cards until they are assembled in turn.
+- `python3 tools/sync_inventory.py` (no arguments) makes only the moves the lists settle on their own: a card cut from a list goes to `Loose`, and a loose copy goes to a deck that lists it and lacks it. It never takes a shared card out of another deck's box.
+
+## Formats
+
+A deck's `- **Format:**` line picks its rules from `tools/decks.py` (`python3 tools/decks.py --formats` prints them): Commander, Oathbreaker, Brawl, Standard Brawl, Pauper Commander, and the 60-card formats (Standard, Pioneer, Modern, Legacy, Vintage, Pauper) with four-ofs and a `## Sideboard`. The command zone is whatever the format calls it: `## Commander`, or `## Oathbreaker` and `## Signature Spell`. A deck with no file in `decks/precon/` didn't start as a precon: its page shows the list, where its cards are and every token it makes, without the swaps-from-the-precon sections.
 
 ## Layout
 
-- `decks/` — one file per deck as I play it. Card lines use `<qty> <name>` so each section can be pasted into Moxfield/Archidekt import. The Tokens section lists the tokens the deck makes that the precon didn't come with; the changelog records every swap.
-- `decks/precon/` — stock precon snapshots; upgrade comparisons are computed against these.
-- `inventory.csv` — every card I own (decks and loose singles in one list): `Count, Name, Set, Deck, Source, Acquired, Notes`. **Deck** is the deck the card is in, or `Loose`; **Source** is where it came from (e.g. `World Shaper precon`, `Cardmarket`). Keep Deck in sync with `python3 tools/sync_inventory.py` after any deck change.
+- `decks/` — one file per deck as I play it. Card lines use `<qty> <name>` so each section can be pasted into Moxfield/Archidekt import. The Tokens section lists the tokens the deck makes that the precon didn't come with (every token, for a deck that wasn't a precon); the changelog records every swap.
+- `decks/precon/` — stock precon snapshots, for the decks that started as one; upgrade comparisons are computed against these.
+- `inventory.csv` — every card I own (decks and loose singles in one list): `Count, Name, Set, Location, Source, Acquired, Notes`. **Location** is the deck box the copies are physically in, or `Loose`; **Source** is where they came from (e.g. `World Shaper precon`, `Cardmarket`). Run `python3 tools/sync_inventory.py` after any deck change and `python3 tools/check_inventory.py` to verify.
+- `tools/decks.py` — the deck file format and the formats' rules; every other tool reads decks through it. `tools/inventory.py` — the location rules shared by `sync_inventory.py` and `check_inventory.py`. `python3 tools/test_inventory.py` runs their tests.
 - `comparisons/` — upgrade proposals. `<deck>-upgrades.json` is the spec; `<deck>-upgrades.html` is the generated viewer for choosing a direction (local only, not committed; open it in a browser).
 - `tools/build_comparison.py` — builds a comparison page: `python3 tools/build_comparison.py comparisons/<deck>-upgrades.json`. Card images and cheapest paper prices (USD/EUR) come from Scryfall bulk data, cached locally in `.cache/` (not in git) and downloaded automatically when missing or a week old. `python3 tools/build_comparison.py --refresh` downloads it up front.
 - `tools/build_buylist.py` — writes a buy list into `buylists/` for a picked direction: `python3 tools/build_buylist.py comparisons/<deck>-upgrades.json:<direction-id> ...`.

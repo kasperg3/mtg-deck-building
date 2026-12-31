@@ -12,6 +12,27 @@ locally). The page shows card faces for every swap instead of rules text, so
 keep prose short. Once a direction is picked, the website's deck page shows
 only what was chosen; see **Website**.
 
+## Formats, non-precon decks and shared cards
+
+The steps below are written for a Commander precon, the usual case. Three
+things can differ, and `tools/decks.py` is where they are defined:
+
+- **Format.** A deck's `- **Format:**` line picks its rules (`python3
+  tools/decks.py --formats`): size, copies, the command zone and the Scryfall
+  legality to check. For a deck that isn't Commander, search with that format
+  (`format="oathbreaker"`), skip the bracket sections (brackets are
+  Commander-only; `tools/brackets.py` says so for such a deck), and let
+  `tools/verify_comparison.py` check size and legality against the format.
+- **No precon.** A deck without `decks/precon/<deck>.md` was built from the
+  collection. Its spec's `deck` is the deck file itself, and there is no stock
+  list to compare against.
+- **Shared cards.** Decks are lists; a card may be on several. Before
+  proposing a buy, check `inventory.csv` for a copy in *any* location: a copy
+  in another deck's box can be shared instead of bought. Say so in the swap's
+  `why` when a swap relies on a shared copy, and never move a copy between
+  boxes yourself: `python3 tools/sync_inventory.py --assemble "<Deck>"` is run
+  only when the user says they physically built that deck.
+
 ## Every direction is a plan: an engine *and* a way to win
 
 Ten defensible one-for-ones can still be a bad deck. Judge a direction by what
@@ -426,15 +447,22 @@ mass-entry text) and `buylists/README.md` (combined total). Apply the swaps to
 
 When the user says they bought the cards:
 1. Append one row per card to `inventory.csv`
-   (`Count,Name,Set,Deck,Source,Acquired,Notes`): Source is the shop (e.g.
+   (`Count,Name,Set,Location,Source,Acquired,Notes`) with Location `Loose`:
+   Source is the shop (e.g.
    `Cardmarket`), Acquired the date, Notes `for <Deck> (<direction>), replaces
    <card>`. Never remove rows for cut cards; they're still owned.
 2. Apply the swaps to the deck file:
    `python3 tools/apply_direction.py comparisons/<deck>-upgrades.json <direction-id>`
    (reads the spec's `deck`, normally the stock snapshot in `decks/precon/`,
    and writes `decks/<deck>.md` with a changelog entry).
-3. `python3 tools/sync_inventory.py` to fill the Deck column (cut cards become
-   `Loose`). It must report no `warning:` lines.
+3. `python3 tools/sync_inventory.py` to update the Location column (the new
+   cards move into the deck's box, cut cards become `Loose`). It must report
+   no `warning:` lines. Location is where a copy physically is; decks are
+   lists and may share a card, and sync never takes a shared card out of
+   another deck's box (`--assemble "<Deck>"` does, when the user says they
+   built that deck). Then `python3 tools/check_inventory.py` must pass: it
+   checks every copy is in one sensible place and every deck is legal in its
+   format.
 4. `python3 tools/tokens.py` to rewrite each deck file's `## Tokens` section:
    the tokens the deck now makes that its precon didn't come with.
    `apply_direction.py` does this itself; run it after any swap made by hand.
