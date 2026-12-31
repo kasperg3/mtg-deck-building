@@ -74,8 +74,11 @@ def what(print_):
 def plainness(print_):
     """Sort key: the regular version of a card in a set comes first."""
     special = {"surgefoil", "galaxyfoil", "ripplefoil", "bundle", "prerelease", "promopack", "serialized"}
-    return (len([t for t in print_.get("traits", []) if t != "inverted"]) + len(special & set(print_.get("promo_types", []))),
-            print_.get("finishes") == ["foil"], number_key(print_.get("n")))
+    foil_only = print_.get("finishes") == ["foil"]
+    # a foil treatment tagged on a printing that also comes non-foil is the whole set's tag, not a special version
+    tagged = special & set(print_.get("promo_types", [])) if foil_only else set()
+    return (len([t for t in print_.get("traits", []) if t != "inverted"]) + len(tagged), foil_only,
+            number_key(print_.get("n")))
 
 
 def entry_for(row, index):
