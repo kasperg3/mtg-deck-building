@@ -178,7 +178,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 5,Swamp,PIP,,Mutant Menace,Mutant Menace precon,,
 1,"Tidus, Yuna's Guardian",FIC,,Counter Blitz,Counter Blitz precon,,commander
 1,Walking Ballista,FIC,,Counter Blitz,Counter Blitz precon,,
-1,Duskshell Crawler,FIC,,Loose,Counter Blitz precon,,
+1,Duskshell Crawler,FIC,,Field Research,Counter Blitz precon,,
 1,Grateful Apparition,FIC,,Counter Blitz,Counter Blitz precon,,
 1,Gyre Sage,FIC,,Counter Blitz,Counter Blitz precon,,
 1,Incubation Druid,FIC,,Counter Blitz,Counter Blitz precon,,
@@ -186,7 +186,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"O'aka, Traveling Merchant",FIC,,Counter Blitz,Counter Blitz precon,,
 1,Scholar of New Horizons,FIC,,Counter Blitz,Counter Blitz precon,,
 1,"Shelinda, Yevon Acolyte",FIC,,Counter Blitz,Counter Blitz precon,,
-1,Chasm Skulker,FIC,,Loose,Counter Blitz precon,,
+1,Chasm Skulker,FIC,,Field Research,Counter Blitz precon,,
 1,Gatta and Luzzu,FIC,,Loose,Counter Blitz precon,,
 1,Generous Patron,FIC,,Loose,Counter Blitz precon,,
 1,"Lulu, Stern Guardian",FIC,,Loose,Counter Blitz precon,,
@@ -443,7 +443,8 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 2,Beorn's Hospitality,HOB,120,Loose,Bulk,2026-11-11,
 1,"Bifur, Melodic Rider",HOB,147,Loose,Bulk,2026-11-11,
 3,"Bilbo Baggins, Burglar // Take a Glance",HOB,34,Loose,Bulk,2026-11-11,
-2,"Bilbo, Luckwearer // Burglar's Plot",HOB,32,Loose,Bulk,2026-11-11,
+1,"Bilbo, Luckwearer // Burglar's Plot",HOB,32,Field Research,Bulk,2026-11-11,
+1,"Bilbo, Luckwearer // Burglar's Plot",HOB,32,Loose,Bulk,2026-11-11,
 4,Bilbo's Deadly Slice,HOB,62,Loose,Bulk,2026-11-11,
 1,Bilbo's Gambit,HOB,5,Loose,Bulk,2026-11-11,
 1,Blastoneuron,TRK,96,Loose,Bulk,2026-11-30,
@@ -695,7 +696,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Powerful Broker,MSH,179,Loose,Bulk,2026-11-11,
 1,Punishing Punch,MSH,180,Loose,Bulk,2026-11-11,
 1,Pure Energy,TRK,31,Loose,Bulk,2026-11-30,
-1,Pym Particles,MSH,70,Field Research,Bulk,2026-11-11,
+1,Pym Particles,MSH,70,Loose,Bulk,2026-11-11,
 1,Pym Technologies,MSH,271,Loose,Bulk,2026-11-11,
 1,Qo'noS,TRK,291,Loose,Bulk,2026-11-30,
 1,Quarrel,HOB,135,Loose,Bulk,2026-11-11,
@@ -706,7 +707,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Ragged Recluse // Odious Witch,VOW,127,Loose,Bulk,2026-11-15,
 2,Ragged Short Spear,HOB,108,Loose,Bulk,2026-11-11,
 1,Rapid Rescue,MSH,181,Loose,Bulk,2026-11-11,
-1,Ravenhill Flock,HOB,52,Loose,Bulk,2026-11-11,
+1,Ravenhill Flock,HOB,52,Field Research,Bulk,2026-11-11,
 1,Ravening Warg,HOB,80,Loose,Bulk,2026-11-11,
 1,Reckless Impulse,TRK,168,Loose,Bulk,2026-11-30,
 1,Red Alert!,TRK,169,Loose,Bulk,2026-11-30,
@@ -777,7 +778,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Tenacious Drone,TRK,133,Loose,Bulk,2026-11-30,
 1,Terrapact Intimidator,EOE,164,Loose,Bulk,2026-11-19,foil
 1,Terrapact Intimidator,EOE,164,Loose,Bulk,2026-11-11,
-1,Test of Conviction,TRK,39,Loose,Bulk,2026-11-30,
+1,Test of Conviction,TRK,39,Field Research,Bulk,2026-11-30,
 1,Test of Courage,TRK,220,Loose,Bulk,2026-11-30,
 1,The Black Arrow,HOB,171,Loose,Bulk,2026-11-11,
 1,The Master of Lake-town,HOB,77,Mutant Menace,Bulk,2026-11-11,
@@ -906,7 +907,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Mothdust Changeling,MMA,,Loose,CardTrader,2026-12-30,for Blood in the Water (bought before the precon's release); €0.59; SP; ready about Jan 5
 1,Maskwood Nexus,M3C,,Loose,CardTrader,2026-12-30,for Blood in the Water (bought before the precon's release); €1.18; SP; ready about Jan 14
 1,"Tamiyo, Field Researcher",,,Field Research,CardTrader,2026-12-31,"for Field Research (the Oathbreaker); set, price and arrival not recorded yet"
-1,Kiora of Salt and Sand,FRA,,Field Research,CardTrader,2026-12-31,for Field Research; FRA is its only printing; price and arrival not recorded yet
+1,Kiora of Salt and Sand,FRA,,Loose,CardTrader,2026-12-31,for Field Research; FRA is its only printing; price and arrival not recorded yet
 1,Merfolk Skydiver,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Pollenbright Druid,,,Loose,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Good-Fortune Unicorn,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
@@ -930,11 +931,11 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Seachrome Coast,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
 1,Botanical Sanctum,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
 1,Razorverge Thicket,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
-1,Cloudfin Raptor,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; MP; CardTrader Zero; set and arrival not recorded yet
+1,Cloudfin Raptor,,,Loose,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; MP; CardTrader Zero; set and arrival not recorded yet
 1,"Tomik, Orzhov Lawmage",,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
-1,Spectral Sailor,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
+1,Spectral Sailor,,,Loose,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
 1,Faerie Vandal,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
-1,Tainted Observer,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.17; PL; CardTrader Zero; set and arrival not recorded yet
+1,Tainted Observer,,,Loose,CardTrader,2027-01-01,for Field Research (evasion package); €0.17; PL; CardTrader Zero; set and arrival not recorded yet
 1,Triton Shorestalker,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.24; SP; CardTrader Zero; set and arrival not recorded yet
 1,Cold-Eyed Selkie,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.29; NM; CardTrader Zero; set and arrival not recorded yet
 1,Slither Blade,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.34; NM; CardTrader Zero; set and arrival not recorded yet

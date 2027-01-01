@@ -15,12 +15,12 @@
 1 Swords to Plowshares
 
 ## Creatures (28)
-1 Cloudfin Raptor
 1 Slither Blade
-1 Spectral Sailor
 1 Triton Shorestalker
+1 Bilbo, Luckwearer // Burglar's Plot
 1 Conclave Mentor
 1 Deanna Troi, Psychic Counsel
+1 Duskshell Crawler
 1 Faerie Vandal
 1 Jennifer Walters // The Sensational She-Hulk
 1 Luminarch Aspirant
@@ -32,16 +32,16 @@
 1 Tomik, Orzhov Lawmage
 1 Xenobotanist
 1 Abzan Falconer
+1 Chasm Skulker
 1 Cold-Eyed Selkie
 1 Edric, Spymaster of Trest
 1 Good-Fortune Unicorn
 1 Guildpact Informant
 1 Kami of Whispered Hopes
-1 Kiora of Salt and Sand
 1 Kutzil, Malamet Exemplar
 1 Ray Fillet, Wave Warrior
-1 Tainted Observer
 1 Herald of Secret Streams
+1 Ravenhill Flock
 1 Tekuthal, Inquiry Dominus
 
 ## Instants (3)
@@ -50,7 +50,7 @@
 1 Generous Gift
 
 ## Sorceries (1)
-1 Pym Particles
+1 Test of Conviction
 
 ## Enchantments (3)
 1 Simic Ascendancy
@@ -76,8 +76,7 @@
 Tokens this deck makes:
 - Beast, 3/3 green creature — Beast Within
 - Elephant, 3/3 green creature — Generous Gift
-- Leviathan, 8/8 blue creature: "Hexproof" — Kiora of Salt and Sand
-- Poison Counter, marker card, not a token — Tainted Observer
+- Squid, 1/1 blue creature: "Islandwalk" — Chasm Skulker
 - Tamiyo, Field Researcher Emblem, marker card, not a token — Tamiyo, Field Researcher
 
 ## Changelog
@@ -87,3 +86,4 @@ Tokens this deck makes:
 - 2027-01-01 — +Birnin Zana Plaza / −Lake-town (a green-white land for a white-blue one, both entering tapped: green has the most mana symbols in the deck and had nine sources to blue's eleven; now ten each. Lake-town's two counters on a Human are given up. From the Marvel packs scanned 2026-12-11.)
 - 2027-01-01 — +Seachrome Coast / −Avengers Hangar, +Botanical Sanctum / −Pym Technologies, +Razorverge Thicket / −Birnin Zana Plaza (three bought lands that enter untapped with two or fewer other lands, for three that always enter tapped; the colours stay at ten green, ten blue and nine white sources. The 1 life each of the old ones gave is given up; nothing in the deck uses it.)
 - 2027-01-01 — Evasion package, so Tamiyo's +1 has two creatures that get through by turn four (6 evasive creatures before, 14 now; Abzan Falconer and Tomik also give flying to creatures with counters). In: Cloudfin Raptor, Slither Blade, Spectral Sailor, Triton Shorestalker, Faerie Vandal, Tomik, Orzhov Lawmage, Abzan Falconer, Cold-Eyed Selkie, Edric, Spymaster of Trest, Tainted Observer (ten CardTrader singles) and The Wondrous Wasp (from the Marvel packs). Out: Guiding Hydra, Pollenbright Druid, Ant-Man, Colony Commander, Evolution Sage, Flux Channeler, Tireless Tracker, Ezuri, Stalker of Spheres, Feat of Resistance, Cultivate, Web Up, Felidar Retreat (ground creatures and slow cards; Edric takes over Ezuri's card draw, the Wasp some of Web Up's job). Basics 5 Forest / 4 Island / 4 Plains -> 4 / 6 / 3: blue is now 24 of the 52 coloured mana symbols and has twelve sources, green nine, white eight.
+- 2027-01-01 — Five swaps from the loose boxes, after a review that found the deck long on card draw and evasion and short on counter sources and threats. +Chasm Skulker / −Tainted Observer and +Ravenhill Flock / −Kiora of Salt and Sand (both grow on every card Tamiyo and Edric draw; the Flock flies, the Skulker leaves Squids behind). +Duskshell Crawler / −Spectral Sailor (a counter on entering, trample for creatures with counters). +Bilbo, Luckwearer / −Cloudfin Raptor (can't be blocked and loots; the Raptor rarely evolved). +Test of Conviction / −Pym Particles (a counter on each creature, or two cards).
