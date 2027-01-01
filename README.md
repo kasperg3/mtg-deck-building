@@ -12,7 +12,7 @@ Tracks the Magic: The Gathering decks and singles I own.
 | [Mutant Menace](decks/mutant-menace.md) | Commander | The Wise Mothman | UBG | Fallout precon (2024) |
 | [Counter Blitz](decks/counter-blitz.md) | Commander | Tidus, Yuna's Guardian | WUG | Final Fantasy X precon (2025) |
 | [Landing Party](decks/landing-party.md) | Commander | Commander Spock | WUG | Star Trek Commander precon (2026) |
-| [Counter Intelligence](decks/counter-intelligence.md) | Oathbreaker | Tamiyo, Field Researcher | WUG | Built from the collection (2026); shares 20 cards with the Commander decks |
+| [Counter Intelligence](decks/counter-intelligence.md) | Oathbreaker | Tamiyo, Field Researcher | WUG | Built from the collection (2026); shares 19 cards with the Commander decks |
 
 ## Lists and boxes
 
