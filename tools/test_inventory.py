@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the deck model and the location rules. Run: python3 tools/test_inventory.py
+"""Tests for the deck model, the location rules, the printings and the storage layout. Run: python3 tools/test_inventory.py
 
 They build small decks and inventories in a temp folder, so they need no card
 data and don't read the real decks.
@@ -12,7 +12,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
+import add_cards  # noqa: E402
 import printings  # noqa: E402
+import storage  # noqa: E402
 from decks import all_decks, check_deck, load_deck  # noqa: E402
 
 LOOSE = inventory.LOOSE
@@ -240,7 +242,112 @@ class Printings(unittest.TestCase):
         self.assertEqual(printings.describe(printing("AAA", "300", ["showcase", "inverted"])), "AAA 300, showcase")
 
 
+LAYOUT = """# Storage
+some words, and a `code` word that is not a divider
+
+## Box 1 (holds 5)
+- Alpha Set `AAA, PAAA`
+- Singles `from Shop`
+
+## Box 2
+- Everything else `other`
+- Tokens `tokens`
+- Basic lands `basics`
+"""
+
+
+class Storage(unittest.TestCase):
+    def setUp(self):
+        self.boxes, self.problems = storage.parse(LAYOUT)
+        self.index = {"cards": {"low": {"name": "Low", "prints": [printing("AAA", "7")]},
+                                "high": {"name": "High", "prints": [printing("AAA", "12"), printing("AAA", "300", ["showcase"])]},
+                                "promo": {"name": "Promo", "prints": [printing("PAAA", "1p")]},
+                                "stranger": {"name": "Stranger", "prints": [printing("ZZZ", "4")]},
+                                "forest": {"name": "Forest", "prints": [printing("AAA", "280")]}},
+                      "tokens": {"blood": {"name": "Blood", "prints": [printing("TAAA", "3")]}}}
+
+    def place(self, r):
+        d, _ = storage.slot(r, self.boxes, self.index)
+        return d and f"{d.box} / {d.name}"
+
+    def test_the_file_is_boxes_and_dividers(self):
+        self.assertEqual(self.problems, [])
+        self.assertEqual([(b.name, b.capacity, [d.name for d in b.dividers]) for b in self.boxes],
+                         [("Box 1", 5, ["Alpha Set", "Singles"]),
+                          ("Box 2", storage.CAPACITY, ["Everything else", "Tokens", "Basic lands"])])
+        self.assertEqual(self.boxes[0].dividers[1].holds, [("from", "Shop")])
+
+    def test_a_card_goes_by_what_it_is_then_its_source_then_its_set(self):
+        self.assertEqual(self.place(row(1, "Low", LOOSE, set_="AAA")), "Box 1 / Alpha Set")
+        self.assertEqual(self.place(row(1, "Low", LOOSE, set_="AAA", source="Shop")), "Box 1 / Singles")
+        self.assertEqual(self.place(row(1, "Forest", LOOSE, set_="AAA")), "Box 2 / Basic lands")
+        self.assertEqual(self.place(row(1, "Forest", LOOSE, set_="AAA", source="Shop")), "Box 2 / Basic lands")
+        self.assertEqual(self.place(row(1, "Blood Token", LOOSE, set_="TAAA")), "Box 2 / Tokens")
+        self.assertEqual(self.place(row(1, "Stranger", LOOSE, set_="ZZZ")), "Box 2 / Everything else")
+        self.assertEqual(self.place(row(1, "Stranger", LOOSE)), "Box 2 / Everything else")
+
+    def test_cards_stand_by_set_and_collector_number(self):
+        rows = [row(1, "High", LOOSE, set_="AAA", number="300"), row(1, "Promo", LOOSE, set_="PAAA"),
+                row(2, "High", LOOSE, set_="AAA"), row(1, "Low", LOOSE, set_="AAA"), row(1, "Low", "Some Deck", set_="AAA")]
+        placed, unplaced = storage.layout(rows, self.boxes, self.index)
+        alpha = placed[id(self.boxes[0].dividers[0])]
+        self.assertEqual([(r["Name"], p["n"]) for r, p in alpha], [("Low", "7"), ("High", "12"), ("High", "300"), ("Promo", "1p")])
+        self.assertEqual(unplaced, [])
+        self.assertEqual(storage.where(rows[0], self.boxes, self.index), "Box 1 · Alpha Set")
+        self.assertEqual(storage.where(rows[-1], self.boxes, self.index), "Some Deck")     # a deck's box, not storage
+
+    def test_a_loose_card_without_a_divider_is_an_error(self):
+        boxes, _ = storage.parse(LAYOUT.replace("- Everything else `other`\n", ""))
+        errors, _ = storage.check(boxes, [row(3, "Stranger", LOOSE, set_="ZZZ"), row(1, "Low", LOOSE, set_="AAA")], self.index)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("3 loose cards have no divider (3 ZZZ)", errors[0])
+        self.assertEqual(storage.check(self.boxes, [row(3, "Stranger", LOOSE, set_="ZZZ")], self.index), ([], []))
+
+    def test_a_full_box_and_a_set_that_outgrew_other_are_notes(self):
+        rows = [row(6, "Low", LOOSE, set_="AAA"), row(storage.OWN_DIVIDER, "Stranger", LOOSE, set_="ZZZ")]
+        errors, notes = storage.check(self.boxes, rows, self.index, known_sets={"AAA", "PAAA"})
+        self.assertEqual(errors, [])
+        self.assertEqual(len(notes), 2)
+        self.assertIn("Box 1 holds 6 cards and has room for 5", notes[0])
+        self.assertIn("give ZZZ a divider of its own", notes[1])
+
+    def test_mistakes_in_the_file(self):
+        _, problems = storage.parse("## Box 1\n- A `AAA`\n- B `AAA, not a code!`\n- C\n## Box 1\n- D `tokens`\n")
+        text = " | ".join(problems)
+        for part in ("AAA is behind two dividers (A and B)", "'not a code!' is not a set code", "line 4: a divider is",
+                     "two boxes are called 'Box 1'"):
+            self.assertIn(part, text)
+        errors, _ = storage.check(*storage.parse("## Box 1\n- A `QQQ`\n")[:1], [], self.index, known_sets={"AAA"})
+        self.assertIn("'QQQ' (behind A) is not a set code Scryfall knows", errors[0])
+
+    def test_the_filing_list_is_in_the_order_the_cards_stand(self):
+        rows = [row(1, "High", LOOSE, set_="AAA"), row(2, "Low", LOOSE, set_="AAA"), row(1, "Blood Token", LOOSE, set_="TAAA"),
+                row(1, "Low", "Some Deck", set_="AAA")]
+        self.assertEqual(storage.filing(rows, self.boxes, self.index),
+                         ["Box 1 › Alpha Set (3)", "   2  AAA 7      Low", "   1  AAA 12     High",
+                          "Box 2 › Tokens (1)", "   1  TAAA 3     Blood Token",
+                          "The Some Deck box (1)", "   1  AAA        Low"])
+
+    def test_a_pasted_list_becomes_rows_or_mistakes(self):
+        lines = add_cards.parse("# pack\n2 low\nHigh (aaa) 300 *F*\n3x Blood Token [TAAA]\n1 Strangr\n1 Stranger (AAA)\n", "AAA")
+        self.assertEqual([l[1:] for l in lines], [(2, "low", "AAA", "", False), (1, "High", "AAA", "300", True),
+                                                 (3, "Blood Token", "TAAA", "", False), (1, "Strangr", "AAA", "", False),
+                                                 (1, "Stranger", "AAA", "", False)])
+        rows, problems, _ = add_cards.rows_for(lines, self.index, "Bulk", "2027-01-03")
+        self.assertEqual([(r["Count"], r["Name"], r["Set"], r["Number"], r["Notes"]) for r in rows if r["Name"] != "Stranger"],
+                         [(2, "Low", "AAA", "", ""), (1, "High", "AAA", "300", "foil"), (3, "Blood Token", "TAAA", "", "")])
+        self.assertEqual(len(problems), 2)
+        self.assertIn("no card is called 'Strangr' (did you mean Stranger?)", problems[0])
+        self.assertIn("AAA has no Stranger; it is printed in ZZZ", problems[1])
+
+
 class RealData(unittest.TestCase):
+    def test_every_loose_card_has_a_divider(self):
+        boxes, problems = storage.load()
+        self.assertEqual(problems, [])
+        if boxes:
+            self.assertEqual(storage.layout(inventory.load(), boxes)[1], [])
+
     def test_the_repo_passes_its_own_file_rules(self):
         decks = all_decks()
         rows = inventory.load()

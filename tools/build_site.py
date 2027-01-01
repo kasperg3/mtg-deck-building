@@ -16,6 +16,10 @@ Pages:
                                    decklist as a list or as card images
     inventory.html                 the bulk list: every owned card, loose cards
                                    first, with search, filters and prices
+    boxes.html                     the storage boxes (storage.md): each box, its
+                                   dividers and the cards behind them in the
+                                   order they stand
+    labels.html                    box and divider labels to print
     comparisons/<deck>.html        only while a deck's spec has no picked
                                    direction: the comparison page (restyled to
                                    match), so a direction can be chosen
@@ -46,6 +50,7 @@ import brackets  # noqa: E402
 from apply_direction import SECTIONS, section_for  # noqa: E402
 import inventory  # noqa: E402
 import printings  # noqa: E402
+import storage  # noqa: E402
 from build_comparison import fetch_cards, key, load_index, parse_deck  # noqa: E402
 from decks import all_decks  # noqa: E402
 from tokens import parse_section as parse_tokens  # noqa: E402
@@ -59,6 +64,7 @@ REPO = "https://github.com/kasperg3/mtg-deck-building"
 # Content hashes of site.css / site.js, appended to their URLs. GitHub Pages
 # caches assets for hours but HTML for minutes, so without this a phone that
 # visited before a redesign renders the new pages with the old stylesheet.
+HAS_BOXES = False      # set by main(): storage.md lists boxes, so the site has a Boxes page
 ASSET_V = {"css": "", "js": ""}
 # Date of the Scryfall bulk snapshot the pages were built from. Kept out of the
 # build clock so rebuilding an unchanged tree produces byte-identical pages.
@@ -101,6 +107,10 @@ NAV_CSS = r"""
   color: var(--brand) !important; text-decoration: none !important; font: 500 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .top .btn-w:hover { background: #fff; }
 .top .btn-w[aria-current] { box-shadow: 0 0 0 1px var(--ink), 0 0 0 2px var(--lift); }
+.top .nav-r { gap: 10px; }
+.top .btn-o { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line-2); color: var(--paper);
+  text-decoration: none; font: 400 13px/1 var(--display); letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+.top .btn-o:hover, .top .btn-o[aria-current] { border-color: var(--lift); color: var(--lift); }
 /* Decks menu: one button however many decks there are; the panel lists them all */
 .dmenu > summary { list-style: none; display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px;
   border: 1px solid var(--line-2); color: var(--paper); cursor: pointer; user-select: none; white-space: nowrap;
@@ -139,7 +149,7 @@ NAV_CSS = r"""
 @media (max-width: 700px) {
   .top { gap: 12px; padding-top: 18px; }
   .top .mark { font-size: 24px; }
-  .top .here { display: none; }
+  .top .here, .top .btn-o { display: none; }
   .dgrid { grid-template-columns: minmax(0, 1fr); }
 }
 """
@@ -443,6 +453,51 @@ table.inv .loc-loose { color: var(--muted); }
 .src.shop { color: var(--in); } .src.tobuy { color: var(--plan); }
 .inv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 .empty { padding: 48px 0; text-align: center; color: var(--muted); font: 400 13px var(--mono); }
+/* boxes: the storage boxes, their dividers and the cards behind each */
+.ihero p b { color: var(--paper); font-weight: 500; }
+.ihero p a { color: var(--lift); }
+.filters .result { padding: 0; }
+.boxes { display: grid; gap: 28px; padding: 8px 0 clamp(56px, 8vw, 96px); }
+.sbox { border: 1px solid var(--line-2); background: var(--ink-2); }
+.sbox > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: end; padding: 22px 22px 0; border-bottom: 1px solid var(--line); }
+.sbox h2 { margin: 0; font: 300 clamp(34px, 4.4vw, 52px)/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; color: var(--paper); }
+.sbox .n { font: 400 12px/1.5 var(--mono); color: var(--muted); text-align: right; }
+.sbox .n b { color: var(--paper); font-weight: 500; }
+.sbox .n.over, .sbox .n.over b { color: var(--plan); }
+.sbox .fill { grid-column: 1 / -1; height: 4px; background: var(--ink-3); margin: 0 -22px; }
+.sbox .fill i { display: block; height: 100%; background: var(--lift); }
+.sbox > header:not(:has(.fill)) { padding-bottom: 18px; }
+.sdiv { border-bottom: 1px solid var(--line); }
+.sdiv:last-child { border-bottom: 0; }
+.sdiv > summary, .sdeck { list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 56px 14px; gap: 16px; align-items: center;
+  padding: 14px 22px; cursor: pointer; color: var(--text); text-decoration: none; }
+.sdiv > summary::-webkit-details-marker { display: none; }
+.sdiv > summary::after { content: "+"; font: 400 16px/1 var(--mono); color: var(--faint); text-align: center; }
+.sdiv[open] > summary::after { content: "–"; }
+.sdiv > summary:hover, .sdeck:hover { background: var(--ink-3); }
+.sdiv[open] > summary { border-bottom: 1px solid var(--line); }
+.sdiv .ico { width: 24px; height: 24px; object-fit: contain; filter: invert(1); opacity: .8; }
+.sdiv .t, .sdeck .t { min-width: 0; font: 400 19px/1.15 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); }
+.sdiv .t small, .sdeck .t small { display: block; margin-top: 5px; font: 400 11px/1.3 var(--mono); letter-spacing: .05em; text-transform: none; color: var(--faint); }
+.sdiv .r { font: 400 12px/1.4 var(--mono); color: var(--muted); text-align: right; }
+.sdiv .c, .sdeck .c { font: 300 26px/1 var(--display); color: var(--paper); text-align: right; }
+.sdeck { grid-template-columns: minmax(0, 1fr) 56px 14px; border-bottom: 1px solid var(--line); }
+.sdeck:last-child { border-bottom: 0; }
+.sdeck::after { content: "→"; font: 400 14px/1 var(--mono); color: var(--faint); }
+.sdiv .none { margin: 0; padding: 16px 22px; font: 400 12px var(--mono); color: var(--faint); }
+table.sinv td { padding-top: 7px; padding-bottom: 7px; }
+table.sinv td:first-child { padding-left: 22px; width: 64px; }
+table.sinv td:last-child { padding-right: 22px; text-align: right; }
+table.sinv .no { width: 110px; font: 400 12px var(--mono); color: var(--muted); white-space: nowrap; }
+@media (max-width: 700px) {
+  .sdiv > summary { grid-template-columns: 22px minmax(0, 1fr) 44px 12px; gap: 12px; padding: 12px 14px; }
+  .sdiv .r { display: none; }
+  .sbox > header { padding: 18px 14px 0; }
+  .sbox .fill { margin: 0 -14px; }
+  .sdeck { padding: 12px 14px; }
+  table.sinv td:first-child { padding-left: 14px; width: 44px; }
+  table.sinv .no { width: 84px; }
+}
 
 /* ---------- lightbox, preview, footer */
 #lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
@@ -782,12 +837,14 @@ def header(decks, base, current):
                 f'<span class="m">{E(", ".join(d["commanders"]))}</span></span></a>')
     here = next((f'<span class="here">{E(d["title"])}</span>' for d in decks if d["slug"] == current), "")
     bulk_cur = ' aria-current="page"' if current == "inventory" else ""
+    boxes = (f'<a class="btn-o" href="{base}boxes.html"{' aria-current="page"' if current == "boxes" else ""}>Boxes</a>'
+             if HAS_BOXES else "")
     return f"""<header class="top">
 <nav class="nav-l" aria-label="Decks"><details class="dmenu"><summary>Decks<span class="n">{len(decks):02d}</span><span class="chev" aria-hidden="true"></span></summary>
 <div class="dpanel"><div class="dpanel-h"><span>{len(decks)} deck{"s" if len(decks) != 1 else ""}</span><a href="{base}index.html#decks">Overview →</a></div>
 <div class="dgrid">{"".join(entry(d) for d in decks)}</div></div></details>{here}</nav>
 <a class="mark" href="{base}index.html">MTG<br>Decks</a>
-<nav class="nav-r" aria-label="Collection"><a class="btn-w" href="{base}inventory.html"{bulk_cur}>Bulk list</a></nav>
+<nav class="nav-r" aria-label="Collection">{boxes}<a class="btn-w" href="{base}inventory.html"{bulk_cur}>Bulk list</a></nav>
 </header>
 <script>(() => {{ const m = document.querySelector(".top .dmenu"); if (!m) return;
 addEventListener("click", e => {{ if (m.open && !m.contains(e.target)) m.open = false; }});
@@ -800,7 +857,7 @@ def footer(decks, base):
     return f"""<footer class="foot"><div class="wrap">
 <div class="foot-cols">
   <div><div class="lbl">Decks</div>{deck_links}</div>
-  <div><div class="lbl">Collection</div><a href="{base}inventory.html">Bulk list</a><a href="{base}inventory.html?deck=all">Every card owned</a></div>
+  <div><div class="lbl">Collection</div><a href="{base}inventory.html">Bulk list</a><a href="{base}inventory.html?deck=all">Every card owned</a>{f'<a href="{base}boxes.html">Boxes</a>' if HAS_BOXES else ""}</div>
   <div><div class="lbl">Data</div><p>Card images and prices from <a style="display:inline" href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>, cheapest paper printing, as of {E(PRICES_AS_OF) or "?"}.</p>
     <a href="{REPO}" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
 </div>
@@ -1320,6 +1377,7 @@ def build_inventory(index, decks, full):
     index (cards and tokens), for finding each row's printing."""
     cards = Cards(index)
     rows = inventory.load()
+    boxes, _ = storage.load()
     data, totals = [], Counter()
     for r in rows:
         info = cards.info(r["Name"])
@@ -1331,7 +1389,7 @@ def build_inventory(index, decks, full):
         totals[loc] += q
         version = " ".join(x for x in (r.get("Set", ""), r.get("Number") and f"#{r['Number']}") if x)
         data.append({"q": q, "n": r["Name"], "k": cards.ref_print(r["Name"], print_), "d": loc, "s": r["Source"],
-                     "set": version, "a": r.get("Acquired", ""), "no": r.get("Notes", ""),
+                     "set": version, "a": r.get("Acquired", ""), "no": r.get("Notes", ""), "w": storage.where(r, boxes, full),
                      "t": "Tokens" if "Token" in info.get("type_line", "") else section_for(info.get("type_line", "")),
                      "e": info.get("eur")})
     value = sum((x["e"] or 0) * x["q"] for x in data)
@@ -1353,7 +1411,7 @@ def build_inventory(index, decks, full):
   <div>
     <div class="lbl">Collection<span class="sep">/</span>{sum(totals.values())} cards owned<span class="sep">·</span>≈ €{value:.0f}</div>
     <h1 class="d1">Bulk list</h1>
-    <p>Every card that isn't in a deck's box, searchable, with the cheapest paper price. Switch to a deck's box or to everything with the chips below; click a card to see it.</p>
+    <p>Every card that isn't in a deck's box, searchable, with the cheapest paper price. Switch to a deck's box or to everything with the chips below; click a card to see it.{' <b>Where</b> names the <a href="boxes.html">box</a> and the divider a loose card is behind.' if boxes else ""}</p>
   </div>
   <dl class="stats">
     <div><dt>Loose</dt><dd>{totals.get("Loose", 0)}</dd></div>
@@ -1373,7 +1431,7 @@ def build_inventory(index, decks, full):
 </div>
 <div id="inv" data-view="list">
   <div class="table-scroll" id="inv-list"><table class="inv">
-    <thead><tr><th class="num" data-s="q">Qty</th><th data-s="n">Card</th><th class="hide-s" data-s="t">Type</th><th class="where" data-s="d">Where</th>
+    <thead><tr><th class="num" data-s="q">Qty</th><th data-s="n">Card</th><th class="hide-s" data-s="t">Type</th><th class="where" data-s="w">Where</th>
     <th class="hide-s" data-s="s">Source</th><th class="num" data-s="e">Price</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
@@ -1395,7 +1453,7 @@ def build_inventory(index, decks, full):
   function rows() {
     const q = st.q.toLowerCase();
     return DATA.filter(r => (st.loc === "all" || r.d === st.loc) && (!st.type || r.t === st.type) && (!st.src || r.s === st.src)
-        && (!q || `${r.n} ${r.set} ${r.no} ${r.d} ${r.s}`.toLowerCase().includes(q)))
+        && (!q || `${r.n} ${r.set} ${r.no} ${r.d} ${r.w} ${r.s}`.toLowerCase().includes(q)))
       .sort((a, b) => {
         const x = a[st.sort] ?? (st.sort === "e" ? -1 : ""), y = b[st.sort] ?? (st.sort === "e" ? -1 : "");
         return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y))) * st.dir || a.n.localeCompare(b.n);
@@ -1413,7 +1471,7 @@ def build_inventory(index, decks, full):
     } else {
       $("#rows").innerHTML = rs.map(r => `<tr data-k="${esc(r.k)}"${r.no ? ` title="${esc(r.no)}"` : ""}>
         <td class="num q">${r.q}</td><td><span class="nm">${esc(r.n)}</span><span class="set">${esc(r.set)}</span></td>
-        <td class="hide-s muted">${esc(r.t)}</td><td class="where${r.d === "Loose" ? " loc-loose" : ""}">${esc(r.d)}</td>
+        <td class="hide-s muted">${esc(r.t)}</td><td class="where${r.d === "Loose" ? " loc-loose" : ""}">${esc(r.w)}</td>
         <td class="hide-s"><span class="src ${srcCls(r.s)}">${esc(r.s)}</span></td><td class="num">${eur(r.e)}</td></tr>`).join("");
       document.querySelectorAll("table.inv th").forEach(th => th.setAttribute("aria-sort", th.dataset.s === st.sort ? (st.dir > 0 ? "ascending" : "descending") : "none"));
     }
@@ -1437,6 +1495,149 @@ def build_inventory(index, decks, full):
     stats = {"total": sum(totals.values()), "loose": totals.get("Loose", 0), "loose_value": loose_value,
              "value": value, "top_loose": top_loose}
     return body, cards, script, stats
+
+
+# ---------------------------------------------------------------- boxes
+
+def set_icon(divider):
+    """<img> of the set symbol of a divider's first set, hidden when Scryfall has none."""
+    if not divider.sets:
+        return '<span class="ico"></span>'
+    return (f'<img class="ico" src="https://svgs.scryfall.io/sets/{E(divider.sets[0].lower())}.svg" alt="" loading="lazy" '
+            """onerror="this.style.visibility='hidden'">""")
+
+
+def build_boxes(index, decks, full):
+    """The storage boxes: every box of storage.md, its dividers front to back and the cards behind each in
+    the order they stand. Returns (body, cards, script, labels page)."""
+    cards = Cards(index)
+    rows = inventory.load()
+    boxes, _ = storage.load()
+    placed, _ = storage.layout(rows, boxes, full)
+    loose = sum(r["Count"] for r in rows if r["Location"] == inventory.LOOSE)
+    room = 0
+    blocks = []
+    for b, n, ds in storage.summary(boxes, rows, full):
+        room += max(b.capacity - n, 0)
+        parts = []
+        for d, count, sets, span in ds:
+            detail = (f"{span[0]}–{span[1]}" if span else
+                      " · ".join(f"{c} {E(s)}" for s, c in sets.most_common(6)) if len(sets) > 1 else "")
+            trs = "".join(
+                f'<tr data-k="{E(cards.ref_print(r["Name"], p))}" data-n="{E(key(r["Name"]))} {E(storage.number_of(r, p).lower())}"'
+                + (f' title="{E(r["Notes"])}"' if r["Notes"] else "") + ">"
+                f'<td class="num q">{r["Count"]}</td><td class="no">{E(storage.number_of(r, p)) or "—"}</td>'
+                f'<td><span class="nm">{E(r["Name"])}</span></td><td class="hide-s muted">{E(r["Source"])}</td></tr>'
+                for r, p in placed[id(d)])
+            parts.append(
+                f'<details class="sdiv"><summary>{set_icon(d)}<span class="t">{E(d.name)}<small>{E(d.label)}</small></span>'
+                f'<span class="r">{detail}</span><span class="c" data-all="{count}">{count}</span></summary>'
+                + (f'<div class="table-scroll"><table class="inv sinv"><tbody>{trs}</tbody></table></div>' if trs else
+                   '<p class="none">Nothing behind this divider yet.</p>') + "</details>")
+        over = n > b.capacity
+        blocks.append(
+            f'<article class="sbox"><header><h2>{E(b.name)}</h2>'
+            f'<span class="n{" over" if over else ""}"><b>{n}</b> of {b.capacity} cards · '
+            f'{"over by " + str(n - b.capacity) if over else "room for " + str(b.capacity - n)}</span>'
+            f'<div class="fill"><i style="width:{min(100, round(100 * n / max(b.capacity, 1)))}%"></i></div></header>'
+            + "".join(parts) + "</article>")
+    in_decks = Counter()
+    for r in rows:
+        if r["Location"] != inventory.LOOSE:
+            in_decks[r["Location"]] += r["Count"]
+    deck_rows = "".join(
+        f'<a class="sdeck" href="decks/{d["slug"]}.html#list"><span class="t">{E(d["title"])}<small>{E(d["deck"].format_name)}</small></span>'
+        f'<span class="c">{in_decks.get(d["title"], 0)}</span></a>' for d in decks)
+    body = f"""<div class="wrap">
+<section class="ihero">
+  <div>
+    <div class="lbl">Collection<span class="sep">/</span>{len(boxes)} boxes<span class="sep">·</span>{sum(len(b.dividers) for b in boxes)} dividers</div>
+    <h1 class="d1">Boxes</h1>
+    <p>Which box and which divider every loose card is behind, in the order the cards stand. A card goes by what is printed bottom left on it: behind the divider with its <b>set code</b>, by <b>collector number</b>. Tokens, basic lands and bought singles have dividers of their own.</p>
+  </div>
+  <dl class="stats">
+    <div><dt>Loose cards</dt><dd>{loose}</dd></div>
+    <div><dt>Room left</dt><dd>{room}</dd></div>
+    <div><dt>In deck boxes</dt><dd>{sum(in_decks.values())}</dd></div>
+  </dl>
+</section>
+<section class="filters" aria-label="Find a card">
+  <label class="search"><span aria-hidden="true">›</span><input id="sq" type="search" placeholder="find a loose card, or a number like HOB 42…" aria-label="Find a card" autocomplete="off" spellcheck="false"></label>
+  <div class="result"><span class="lbl count" id="scount"></span>
+    <span class="lbl"><a href="labels.html">Print labels ↗</a><span class="sep">·</span><a href="inventory.html?deck=all">Cards in deck boxes: search the bulk list →</a></span></div>
+</section>
+<div class="boxes">{"".join(blocks)}
+<article class="sbox"><header><h2>Deck boxes</h2><span class="n"><b>{sum(in_decks.values())}</b> cards in {len(decks)} decks</span></header>{deck_rows}</article>
+</div>
+</div>"""
+    script = """
+<script>
+(() => {
+  const q = document.querySelector("#sq"), count = document.querySelector("#scount");
+  const divs = [...document.querySelectorAll(".sdiv")], was = new Map();
+  function run() {
+    const words = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
+    let hits = 0;
+    for (const d of divs) {
+      let n = 0;
+      for (const tr of d.querySelectorAll("tr")) {
+        const ok = words.every(w => tr.dataset.n.includes(w));
+        tr.hidden = !ok;
+        if (ok) n += Number(tr.cells[0].textContent);
+      }
+      const c = d.querySelector(".c");
+      c.textContent = words.length ? n : c.dataset.all;
+      if (words.length) { if (!was.has(d)) was.set(d, d.open); d.open = n > 0; d.hidden = n === 0; hits += n; }
+      else { d.hidden = false; if (was.has(d)) d.open = was.get(d); }
+    }
+    if (!words.length) was.clear();
+    document.querySelectorAll(".sbox").forEach(b => { b.hidden = words.length > 0 && !b.querySelector(".sdiv:not([hidden])"); });
+    count.innerHTML = words.length ? `<b>${hits}</b> card${hits === 1 ? "" : "s"} found` : "";
+  }
+  q.addEventListener("input", run);
+})();
+</script>"""
+
+    box_labels = "".join(
+        f'<div class="lab box"><h2>{E(b.name)}</h2><ol>'
+        + "".join(f'<li>{set_icon(d)}<b>{E(d.name)}</b><span>{E(d.label)}</span></li>' for d in b.dividers)
+        + "</ol></div>" for b in boxes)
+    tab_labels = "".join(
+        f'<div class="lab tab">{set_icon(d)}<b>{E(d.name)}</b><span class="h">{E(d.label)}</span><i>{E(b.name)}</i></div>'
+        for b in boxes for d in b.dividers)
+    labels = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box and divider labels — MTG Decks</title>
+<link rel="icon" href="{FAVICON}">
+<style>
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; padding: 10mm; background: #fff; color: #000; font: 11pt/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }}
+.how {{ max-width: 170mm; margin: 0 0 8mm; color: #333; }}
+.how a {{ color: inherit; }}
+h1 {{ font-size: 12pt; margin: 0 0 3mm; text-transform: uppercase; letter-spacing: .06em; }}
+.sheet {{ display: flex; flex-wrap: wrap; gap: 4mm; margin-bottom: 10mm; }}
+.lab {{ border: .3mm solid #000; break-inside: avoid; overflow: hidden; }}
+.lab .ico {{ width: 6mm; height: 6mm; flex: none; object-fit: contain; }}
+.box {{ width: 68mm; min-height: 92mm; padding: 5mm; }}
+.box h2 {{ margin: 0 0 4mm; font-size: 26pt; line-height: 1; text-transform: uppercase; border-bottom: .6mm solid #000; padding-bottom: 3mm; }}
+.box ol {{ list-style: none; margin: 0; padding: 0; }}
+.box li {{ display: grid; grid-template-columns: 6mm 1fr; column-gap: 2.5mm; align-items: center; margin-bottom: 2.5mm; }}
+.box li b {{ font-size: 11.5pt; line-height: 1.15; }}
+.box li span:last-child {{ grid-column: 2; font: 8pt/1.2 ui-monospace, Menlo, monospace; color: #444; }}
+.tab {{ width: 63mm; min-height: 16mm; padding: 2mm 3mm; display: grid; grid-template-columns: 6mm 1fr auto; column-gap: 2.5mm; align-items: center; }}
+.tab .ico {{ grid-column: 1; grid-row: 1 / 3; }}
+.tab b {{ grid-column: 2 / 4; grid-row: 1; font-size: 11.5pt; line-height: 1.1; }}
+.tab .h {{ grid-column: 2; grid-row: 2; font: 7.5pt/1.2 ui-monospace, Menlo, monospace; color: #444; }}
+.tab i {{ grid-column: 3; grid-row: 2; font: 7.5pt/1.2 ui-monospace, Menlo, monospace; font-style: normal; color: #444; white-space: nowrap; }}
+@media print {{ body {{ padding: 0; }} .how {{ display: none; }} @page {{ margin: 10mm; }} }}
+</style></head><body>
+<p class="how"><a href="boxes.html">← Boxes</a> · Print at 100% (no scaling). A box label is 68 × 92 mm, for the end of a box; a divider label is 63 × 16 mm, the width of a card, for the top edge of a divider. They carry no card counts, so they stay right when cards are added.</p>
+<h1>Boxes</h1><div class="sheet">{box_labels}</div>
+<h1>Dividers</h1><div class="sheet">{tab_labels}</div>
+</body></html>
+"""
+    return body, cards, script, labels
 
 
 # ---------------------------------------------------------------- front page
@@ -1538,6 +1739,8 @@ def main():
         shutil.rmtree(out)
     (out / "decks").mkdir(parents=True)
     (out / "assets").mkdir()
+    global HAS_BOXES
+    HAS_BOXES = bool(storage.load()[0])
     css, js = TOKENS + NAV_CSS + CSS, JS.lstrip()
     (out / "assets" / "site.css").write_text(css)
     (out / "assets" / "site.js").write_text(js)
@@ -1608,6 +1811,13 @@ def main():
                                              "Every MTG card I own that isn't in a deck, plus the deck cards",
                                              inv_cards, inv_script))
 
+    if HAS_BOXES:
+        box_body, box_cards, box_script, labels = build_boxes(index, decks, loaded)
+        (out / "boxes.html").write_text(page("Boxes — MTG Decks", box_body, "", decks, "boxes",
+                                             "Which box and which divider every loose card is behind",
+                                             box_cards, box_script))
+        (out / "labels.html").write_text(labels)
+
     body, cards = build_index(decks, inv, index, front)
     (out / "index.html").write_text(page("MTG Decks", body, "", decks, "home",
                                          "Commander decks rebuilt from precons: the plan and every swap, explained"
@@ -1618,7 +1828,7 @@ def main():
     except ValueError:          # --out outside the repo
         shown = out
     undecided = sum(1 for d in decks if d["spec"] and not picked_direction(d["spec"]))
-    print(f"built {shown}: index + bulk list + {len(decks)} decks"
+    print(f"built {shown}: index + bulk list + {'boxes + labels + ' if HAS_BOXES else ''}{len(decks)} decks"
           + (f" + {undecided} comparison(s) awaiting a pick" if undecided else ""))
 
 

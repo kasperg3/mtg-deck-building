@@ -20,7 +20,9 @@ recorded twice. This fails when the records can't all be true:
   * a deck breaks its format's rules (tools/decks.py): size, copies, the
     command zone, and with card data colour identity and legality;
   * a row's Set never had that card, or its Number isn't in that set
-    (tools/printings.py): the site would show a printing I don't own.
+    (tools/printings.py): the site would show a printing I don't own;
+  * a loose card has no divider to stand behind, or storage.md names one
+    thing behind two dividers (tools/storage.py).
 
 A deck whose cards are in another deck's box is not a problem: that is what
 sharing a card looks like. It is reported, with where the cards are.
@@ -34,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
 import printings  # noqa: E402
+import storage  # noqa: E402
 from decks import ROOT, all_decks, check_deck, find_deck  # noqa: E402
 
 
@@ -80,8 +83,8 @@ def main():
 
     # which printing each row is: Set (and Number) must name a real printing of the card
     versions = Counter()
-    if cards is not None:
-        index = printings.load_index()
+    index = printings.load_index() if cards is not None else None
+    if index:
         for r in rows:
             print_, status, others = printings.resolve(r, index)
             versions[status] += 1
@@ -96,6 +99,13 @@ def main():
                               f"{', '.join(printings.describe(p).split(' ', 1)[1] for p in others[:8])}")
             elif status == printings.UNKNOWN:
                 errors.append(f"{where}: Scryfall has no card or token with that name")
+
+    # where the loose cards stand: every one of them behind one divider of storage.md
+    boxes, layout_problems = storage.load()
+    errors += layout_problems
+    known_sets = {p["set"] for part in ("cards", "tokens") for e in index[part].values() for p in e["prints"]} if index else None
+    storage_errors, storage_notes = storage.check(boxes, rows, index, known_sets)
+    errors += storage_errors
 
     pending = inventory.settle([dict(r) for r in rows], decks)
     strays = {name: src for _, name, src, dst in pending if dst == inventory.LOOSE}
@@ -168,6 +178,12 @@ def main():
     if versions:
         print(f"Printings: {versions[printings.EXACT]} rows match one printing · {versions[printings.REGULAR]} take the regular "
               f"version of their set · {versions[printings.NO_SET]} have no set (python3 tools/printings.py lists them)")
+    if boxes:
+        room = sum(max(b.capacity - n, 0) for b, n, _ in storage.summary(boxes, rows, index))
+        print(f"Storage: {len(boxes)} boxes · {sum(len(b.dividers) for b in boxes)} dividers · room for {room} more "
+              f"cards (python3 tools/storage.py lists them)")
+        for n in storage_notes:
+            print(f"  note: {n}")
     if cards is None:
         print("Card data skipped (--offline): colour identity, legality and printings were not checked")
 
@@ -176,7 +192,7 @@ def main():
         for e in errors:
             print(f"  error: {e}", file=sys.stderr)
         sys.exit(1)
-    print("OK: every copy is in one place, and every list is legal and covered.")
+    print("OK: every copy is in one place, every loose card has a divider, and every list is legal and covered.")
 
 
 if __name__ == "__main__":

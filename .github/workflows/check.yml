@@ -2,7 +2,8 @@ name: Check decks and inventory
 
 # Static check on every push: each deck list follows its format's rules, and
 # inventory.csv puts every owned copy in exactly one place that makes sense
-# (a deck that lists it, or Loose). See tools/check_inventory.py.
+# (a deck that lists it, or Loose, behind a divider of storage.md). See
+# tools/check_inventory.py.
 on:
   push:
   workflow_dispatch:
@@ -18,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Tests for the deck model and the location rules
+      - name: Tests for the deck model, the location rules and the storage layout
         run: python3 tools/test_inventory.py
       - name: Week number (Scryfall cache key)
         id: week
