@@ -60,11 +60,11 @@
 ## Lands (23)
 1 Adarkar Wastes
 1 Avengers Hangar
+1 Birnin Zana Plaza
 1 Deserted Beach
 1 Dreamroot Cascade
 1 Karn's Bastion
 1 Krosan Verge
-1 Lake-town
 1 Overgrown Farmland
 1 Pym Technologies
 1 Yavimaya Coast
@@ -86,3 +86,4 @@ Tokens this deck makes:
 - 2026-12-31 — First list: 60 cards around Tamiyo, Field Researcher. Bought for it: Tamiyo, Kiora of Salt and Sand, Merfolk Skydiver, Pollenbright Druid, Good-Fortune Unicorn, Metastatic Evangel, Guildpact Informant and Flux Channeler. The other 52 come from the loose pile and from cards the three Bant and Sultai Commander decks also list, which stay in those decks' boxes until this one is assembled.
 - 2026-12-31 — Assembled: the 25 shared cards moved here from the Counter Blitz, Landing Party and Mutant Menace boxes (`python3 tools/sync_inventory.py --assemble "Field Research"`).
 - 2027-01-01 — +Jennifer Walters / −Phlox, Unorthodox Doctor (a second "your opponents can't cast spells during your turn" next to Kutzil, for two mana; Phlox was a four-mana copy of the card draw Ray Fillet, Kutzil and Tamiyo already give). +Primal Vigor / −Settle the Wreckage (doubles every +1/+1 counter, four times with Loading Zone, which gets Simic Ascendancy to twenty fast; it doubles the opponents' counters and tokens too, and is the deck's only five-mana card). Both from the Marvel packs scanned 2026-12-11.
+- 2027-01-01 — +Birnin Zana Plaza / −Lake-town (a green-white land for a white-blue one, both entering tapped: green has the most mana symbols in the deck and had nine sources to blue's eleven; now ten each. Lake-town's two counters on a Human are given up. From the Marvel packs scanned 2026-12-11.)

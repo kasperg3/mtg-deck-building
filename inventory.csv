@@ -610,7 +610,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Kree Sentinel,MSH,141,Loose,Bulk,2026-11-11,
 1,K'un-Lun Warrior,MSH,140,Loose,Bulk,2026-11-11,
 2,Lakeshore Apothecary,HOB,43,Loose,Bulk,2026-11-11,
-1,Lake-town,HOB,186,Field Research,Bulk,2026-11-11,
+1,Lake-town,HOB,186,Loose,Bulk,2026-11-11,
 4,Lake-town Lookout,HOB,18,Loose,Bulk,2026-11-11,
 1,Lake-town Toymaker,HOB,19,Loose,Bulk,2026-11-11,
 1,Lantern Flare,VOW,23,Loose,Bulk,2026-11-15,
@@ -912,7 +912,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Metastatic Evangel,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Guildpact Informant,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Flux Channeler,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
-1,Birnin Zana Plaza,MSH,262,Loose,Bulk,2026-12-11,foil
+1,Birnin Zana Plaza,MSH,262,Field Research,Bulk,2026-12-11,foil
 1,Blazing Crescendo,MSH,125,Loose,Bulk,2026-12-11,foil
 1,Common Crook,MSC,792,Loose,Bulk,2026-12-11,
 1,Flying Drone,MSC,621,Loose,Bulk,2026-12-11,
