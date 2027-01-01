@@ -62,6 +62,12 @@ def kinds(card):
         on = (m.group(3) or m.group(4) or "").strip()
         how = "+1" if "plus one" in t or "plus 1" in t else "x2"
         out["counters"] = f"{how} {what} counters on {on}"
+    if "counters" not in out:
+        # no "you control": it doubles everyone's (Primal Vigor), so the opponents' counters grow too
+        m = re.search(r"if one or more ([+\-/\w]+ )?counters would be put on (a creature|a permanent)\b", t)
+        if m:
+            how = "+1" if "plus one" in t or "plus 1" in t else "x2"
+            out["counters"] = f"{how} {(m.group(1) or '').strip() or 'any'} counters on {m.group(2)} (every player's)"
     m = re.search(r"if (an? [^.]*?) (?:entering|dying|dies)[^.]*?causes a triggered ability[^.]*?"
                   r"triggers? an additional time", t)
     if m:
