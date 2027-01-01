@@ -105,7 +105,8 @@ FORMATS = {f.name.lower(): f for f in (
     Format("Oathbreaker", 60, command={"Oathbreaker": (1, 2), "Signature Spell": (1, 2)}, leaders="Oathbreaker",
            legality="oathbreaker", types={"Oathbreaker": ("Planeswalker",), "Signature Spell": ("Instant", "Sorcery")},
            paired=("Oathbreaker", "Signature Spell"),
-           note="One Signature Spell for each Oathbreaker; two Oathbreakers only with partner."),
+           note="The Oathbreaker is a planeswalker and sets the colour identity; the Signature Spell is an instant or "
+                "sorcery inside it. One Signature Spell for each Oathbreaker; two Oathbreakers only with partner."),
     Format("Brawl", 100, command={"Commander": (1, 2)}, leaders="Commander", legality="brawl", life=25),
     Format("Standard Brawl", 60, command={"Commander": (1, 1)}, leaders="Commander", legality="standardbrawl", life=25),
     Format("Pauper Commander", 100, command={"Commander": (1, 2)}, leaders="Commander", legality="paupercommander",
@@ -119,6 +120,25 @@ LEGALITIES = sorted({f.legality for f in FORMATS.values() if f.legality})
 
 
 # ---------------------------------------------------------------- deck files
+
+def changelog_dates(text, name):
+    """The days on which a deck file's changelog names `name`, oldest first.
+
+    A card that isn't on the list but is named there was cut, or weighed and left out: the entry says why."""
+    if "## Changelog" not in text:
+        return []
+    found, day = [], None
+    want = re.compile(r"(?<![\w'’])" + re.escape(name) + r"(?![\w'’])", re.I)
+    for ln in text.split("## Changelog", 1)[1].splitlines():
+        m = re.match(r"- (\d{4}-\d{2}-\d{2})", ln)
+        if m:
+            day = m.group(1)
+        elif ln.startswith("## "):
+            break
+        if day and want.search(ln) and day not in found:
+            found.append(day)
+    return found
+
 
 @dataclass
 class Deck:
@@ -226,9 +246,14 @@ def all_decks(deck_dir=DECK_DIR):
 
 
 def find_deck(name, decks):
-    """The deck called `name` (its title, its file name or a path to it), or None."""
+    """The deck called `name` (its title, its file name or a path to it), or None.
+
+    A path to a deck file outside decks/ is read too: a draft of a deck that isn't built yet."""
     k = key(Path(name).stem if name.endswith(".md") else name)
-    return next((d for d in decks if k in (key(d.title), key(d.slug))), None)
+    found = next((d for d in decks if k in (key(d.title), key(d.slug))), None)
+    if found is None and name.endswith(".md") and Path(name).is_file():
+        return load_deck(Path(name).resolve())
+    return found
 
 
 # ---------------------------------------------------------------- rules

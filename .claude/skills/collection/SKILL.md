@@ -45,9 +45,18 @@ file in the scratchpad, not in the repo.
   contents from a published list: what is in the box is what was opened.
 - **The printing comes from the user** (the order confirmation, the card's
   bottom-left corner, the scan). When they don't know, leave the set off for
-  that line and say so; `python3 tools/printings.py "<Card>"` lists the
-  candidates to ask about. `python3 tools/printings.py` lists every row that
-  isn't pinned to one printing.
+  that line and ask: `python3 tools/printings.py "<Card>"` lists the
+  candidates to ask about. The one exception: a card that list shows in a
+  single printing gets that printing, since there is nothing to guess.
+  `python3 tools/printings.py` alone lists every row not pinned to one
+  printing.
+- **Singles bought for a deck:** before adding them, run
+  `python3 tools/pool.py --cards "A" "B" … --deck "<Deck>"`. A ⊘ line is a
+  card that deck can't play (banned in its format, outside its colours,
+  already on its list). Add it anyway, it is owned, and tell the user.
+- `--notes` puts the same note on every row of the run. A note for one card
+  (a price, "ships in January") is a hand edit of that row's Notes
+  afterwards.
 - **Singles count as owned from the day they are ordered**, so a deck can
   list them. Put what is known in the notes (`for Counter Intelligence;
   €0.58; SP; ships in January`) and update the note when they arrive.
@@ -105,6 +114,10 @@ python3 tools/check_inventory.py
 ```
 
 It must pass: every deck holds its whole list, every loose card has a
-divider, every row's set and number name a real printing. Then commit with
-what came in and from where: `Inventory: five singles from CardTrader
-(2027-01-01)`.
+divider, every row's set and number name a real printing. (`add_cards.py`
+doesn't run it for you. `tools/test_inventory.py` tests the tools, not the
+data: run it when `tools/` changed.) Then commit with what came in and from
+where: `Inventory: five singles from CardTrader (2027-01-01)`.
+
+Tell the user where the cards go (the filing list) and what you still need
+from them (printings, a count you couldn't settle).

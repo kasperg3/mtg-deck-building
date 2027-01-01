@@ -25,6 +25,19 @@ One command instead of five edits by hand. For every --in/--out/--why it
      one goes;
   6. runs tools/check_inventory.py.
 
+It also prints a second look at the swap, which never blocks it:
+  - the deck before and after: cards by type, average mana value, mana
+    symbols per colour;
+  - a card coming in that the deck's changelog already names (it was cut
+    before, or weighed and left out: the entry says why);
+  - what else in the deck needs a card going out (cards that search for it
+    or name its type, an engine left without enablers;
+    tools/deck_dependencies.py);
+  - what an incoming token, counter or trigger doubler multiplies in this
+    deck (tools/multipliers.py);
+  - where the upgrade spec's texts name a card going out, to reword.
+Run it with --dry-run on a proposal before showing it to the user.
+
 Nothing is written unless every swap passes step 1. --why is about the card
 coming in: what it does for the deck, and why the card going out is the one
 to lose. Several swaps in one call are one changelog entry (--title names it).
@@ -49,7 +62,8 @@ import inventory  # noqa: E402
 import storage  # noqa: E402
 import tokens  # noqa: E402
 from build_comparison import fetch_cards, load_index  # noqa: E402
-from decks import COMMAND_SECTIONS, NOT_CARDS, ROOT, SIDEBOARD, all_decks, check_deck, find_deck, is_basic_name, key, load_deck  # noqa: E402
+from decks import (COMMAND_SECTIONS, NOT_CARDS, ROOT, SIDEBOARD, all_decks, changelog_dates, check_deck,  # noqa: E402
+                   find_deck, is_basic_name, key, load_deck)
 from pool import SECTIONS, fits, section  # noqa: E402
 
 HEADING = re.compile(r"^##\s+(.+?)\s*(?:\((\d+)\))?\s*$")
@@ -172,6 +186,78 @@ def with_proxies(text, add, drop):
     return head.rstrip("\n") + "\n" + new + "\n" + sep + rest
 
 
+def spec_mentions(deck, name):
+    """Where the deck's upgrade spec names a card in running text (not as a swap's in or out): ["core.swaps[1].why", …]."""
+    spec_path = ROOT / "comparisons" / f"{deck.slug}-upgrades.json"
+    if not spec_path.exists():
+        return []
+    spec = json.loads(spec_path.read_text())
+    if spec.get("shelved"):
+        return []
+    picked = next((d.get("id") for d in spec.get("directions", []) if d.get("picked")), None)
+    found = []
+    short = name.split(",")[0].split(" // ")[0]            # the texts say "Tannuk", not "Tannuk, Memorial Ensign"
+    want = re.compile(r"(?<!\w)" + re.escape(short if len(short) > 3 else name) + r"(?!\w)")
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k not in ("in", "out", "name"):
+                    walk(v, f"{path}.{k}" if path else k)
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                label = v.get("id") if isinstance(v, dict) and v.get("id") else i
+                walk(v, f"{path}[{label}]")
+        elif isinstance(node, str) and want.search(node):
+            found.append(path)
+    walk(spec, "")
+    # the directions that weren't picked are history: what they say about the card doesn't describe the deck
+    return [p for p in found if not p.startswith("directions[") or p.startswith(f"directions[{picked}]")]
+
+
+def in_numbers(before, after, cards):
+    """One line: what the swaps do to the types, the curve and the colours."""
+    from deck_stats import COLOURS, stats
+    a, b = stats(before, cards), stats(after, cards)
+    parts = [f"{sec}s {a['types'][sec]} → {b['types'][sec]}"
+             for sec in SECTIONS + ["Other"] if a["types"][sec] != b["types"][sec]]
+    parts.append(f"average mana value {a['average']:.2f} → {b['average']:.2f}")
+    colours = [f"{COLOURS[c]} {a['symbols'][c]} → {b['symbols'][c]}" for c in "WUBRG" if a["symbols"][c] != b["symbols"][c]]
+    parts.append("mana symbols " + (", ".join(colours) if colours else "unchanged"))
+    sources = [f"{COLOURS[c]} {a['land_sources'][c]} → {b['land_sources'][c]}" for c in "WUBRG"
+               if a["land_sources"][c] != b["land_sources"][c]]
+    if sources:
+        parts.append("lands making " + ", ".join(sources))
+    return "  the deck: " + " · ".join(parts).replace("Sorcerys", "Sorceries")
+
+
+def second_look(pairs, deck, after, cards):
+    """Lines about what the swaps do to the rest of the deck (`after`: the deck with the swaps made)."""
+    from deck_dependencies import check_cut
+    from multipliers import report
+
+    def info(n):
+        return cards.get(key(n)) or {}
+    need, names = after.needs()
+    pool = {names[k]: q for k, q in need.items()}
+    log = deck.path.read_text()
+    lines = [in_numbers(deck, after, cards)]
+    for name_in, name_out, _ in pairs:
+        days = changelog_dates(log, name_in)
+        if days:
+            lines.append(f"  +{name_in}: the changelog names it on {', '.join(days)}. If it was cut then, say why it is "
+                         f"right now, and ask before reversing a cut the user chose")
+        where = spec_mentions(deck, name_out)
+        if where:
+            lines.append(f"  −{name_out}: the upgrade spec names it in {', '.join(where)}: reword what is no longer true")
+        flags, notes = check_cut(name_out, name_in, pool, info)
+        lines += [f"  −{name_out}: {m}" for m in flags] + [f"  −{name_out} (smaller): {m}" for m in notes]
+        mult = report(name_in, list(pool), info)
+        if mult:
+            lines += [f"  +{name_in} multiplies {mult[0].split(': ', 1)[-1]}"] + ["  " + ln for ln in mult[1:]]
+    return lines
+
+
 def record_in_spec(deck, pairs, when, dry_run):
     """Append the swaps to the deck_changes of the deck's upgrade spec. Returns a sentence about what happened."""
     path = ROOT / "comparisons" / f"{deck.slug}-upgrades.json"
@@ -187,9 +273,8 @@ def record_in_spec(deck, pairs, when, dry_run):
     spec.setdefault("deck_changes", []).extend({"date": when, "in": i, "out": o, "why": why} for i, o, why in pairs)
     if not dry_run:
         path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""))
-    return (f"{'Would record' if dry_run else 'Recorded'} in {path.relative_to(ROOT)} (deck_changes). If a card going out "
-            f"is named in the picked direction's how_to_play, rewrite that point; then run "
-            f"python3 tools/verify_comparison.py {path.relative_to(ROOT)}")
+    return (f"{'Would record' if dry_run else 'Recorded'} in {path.relative_to(ROOT)} (deck_changes): the why is what the "
+            f"website shows for the card. Afterwards: python3 tools/verify_comparison.py {path.relative_to(ROOT)}")
 
 
 def main():
@@ -211,6 +296,8 @@ def main():
     deck = find_deck(args.deck, decks)
     if deck is None:
         sys.exit(f"no deck called '{args.deck}' (have: {', '.join(d.title for d in decks)})")
+    if deck.path.parent != ROOT / "decks":
+        sys.exit(f"{deck.path} is a draft, not a deck in decks/: edit it by hand")
     full = load_index(refresh=False, max_age_days=args.max_age_days)
     cards = full["cards"]
     gaps = fetch_cards(args.ins + args.outs + deck.commanders, cards)
@@ -251,7 +338,8 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:               # the deck as it would be, against its format's rules
             trial = Path(tmp) / deck.path.name
             trial.write_text(new_text)
-            problems += check_deck(load_deck(trial), cards)
+            after = load_deck(trial)
+            problems += check_deck(after, cards)
     if problems:
         print("\n".join(f"error: {p}" for p in problems), file=sys.stderr)
         sys.exit("nothing changed")
@@ -267,9 +355,15 @@ def main():
     for name_in, name_out, why in pairs:
         print(f"  +{name_in} / −{name_out}" + (f"  ({why})" if why else ""))
     print(record_in_spec(deck, pairs, args.date, args.dry_run))
+    print("\nA second look (for you to judge; it doesn't block the swap):")
+    print("\n".join(second_look(pairs, deck, after, cards)))
     if args.dry_run:
-        print("\nTake from:")
-        print("\n".join(f"  {n}: {w}" for n, w in take.items()))
+        print("\nOn the table it would be:")
+        for name_in, name_out, _ in pairs:
+            row = next((r for r in rows if key(r["Name"]) == key(name_out) and r["Location"] == deck.title), None)
+            print(f"  take {name_in} from {take[name_in]}")
+            print(f"  file {name_out} behind {storage.where({**row, 'Location': inventory.LOOSE}, boxes, full)}" if row else
+                  f"  {name_out} is a proxy: nothing to file")
         print("\nDry run: nothing written.")
         return
 

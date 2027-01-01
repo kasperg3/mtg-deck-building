@@ -2,208 +2,267 @@
 
 What makes a set of swaps a better deck rather than ten defensible
 one-for-ones. Written from mistakes made in this repo; the examples are the
-decks in `decks/`. Read before choosing cards for a review, a new deck or an
-upgrade comparison. "Direction" below means any package of swaps, whether it
-is one of three on a comparison page or a single round of tuning.
+decks in `decks/`. Read before *choosing* cards: for a review, a new deck or
+an upgrade comparison. A swap the user named needs only **Rules for cuts**,
+to tell them what it costs.
 
-## Every direction is a plan: an engine *and* a way to win
+A "package" below is any set of swaps decided together: a round of tuning,
+a new deck's list, or one direction on a comparison page.
 
-Ten defensible one-for-ones can still be a bad deck. Judge a direction by what
-it does once all ten cards are on the table, not by whether each cut is fair.
-An engine produces advantage; it doesn't end the game. A direction that only
-makes the engine run better can still lose to a deck that just has bigger
-threats, so judge every direction on both: does the engine run, and how does
-the game end?
+## A deck is a plan: an engine *and* a way to win
 
-Keep a ledger for the stock list **before** choosing cards, and again after the
-swaps. Every direction needs all four columns:
+Judge a package by what it does once all its cards are on the table, not by
+whether each cut is fair. An engine produces advantage; it doesn't end the
+game. A package that only makes the engine run better can still lose to a
+deck that just has bigger threats, so ask both: does the engine run, and how
+does the game end?
 
-- **Enablers** — cards that make the engine fire: extra land drops for a
-  landfall deck, sacrifice outlets for a death-trigger deck, top-deck control
-  for a "cast from the top" commander, mana accelerants, recursion.
-- **Payoffs** — cards that convert those triggers into advantage.
-- **Support** — what keeps the engine alive: protection, evasion, card
-  selection, graveyard hate for your own plan.
-- **Finishers (win conditions)** — cards that turn the advantage into a won
-  game: big or evasive threats that can kill on their own, team-wide pumps or
-  evasion granters (Herald of Secret Streams, Chocobo Knights, Felidar
-  Retreat), drain and burn that scales (Hearthhull, Ob Nixilis, the Fallen),
-  and alternative routes such as mill or rad counters. Group them into
-  **routes** (combat, drain, mill, …).
+Keep a ledger for the deck **before** choosing cards, and again after the
+swaps. `python3 tools/deck_stats.py "<Deck>" --cards` prints every card's
+rules text to fill it from. Four columns:
 
-### Win conditions are a column, not an afterthought
+- **Enablers**: cards that make the engine fire. Extra land drops for a
+  landfall deck, sacrifice outlets for a death-trigger deck, counter sources
+  for a counters deck, mana, recursion.
+- **Payoffs**: cards that turn those triggers into advantage.
+- **Support**: what keeps the engine alive. Protection, evasion, card
+  selection.
+- **Finishers (win conditions)**: cards that turn the advantage into a won
+  game, grouped into **routes** (combat, drain, mill, …).
 
-Counter Blitz's Cheer Every Turn upgrade fixed the engine (Cheer fired every
-turn) but cut Sin, Summon: Magus Sisters and Forgotten Ancient for cheap
-evasive 1/1s. The deck then depended on Herald of Secret Streams, Chocobo Knights and
-Wakka to close, so two removal spells left it attacking with small creatures.
-It took a later review to bring Forgotten Ancient back. Rules:
+A column that is the deck's plan will be far over the usual target (twelve
+land enablers in a landfall deck). That is the engine, not a surplus.
 
-1. **Count finishers in the stock list and in every direction.** Target
-   **5–8 finishers across at least 2 routes** (see the analysis table). A
-   direction may not end with fewer finishers than stock unless its
-   `win_conditions_note` says why (e.g. a stronger single route replaces two
-   weak ones, or the core package trades a finisher for interaction). Record
-   the count as the `Win conditions` metric; `verify_comparison.py` fails when
-   a direction drops below stock without that note.
+### What counts as a finisher
 
-   **What counts as a finisher** — use this rule so counts are comparable
-   between decks. Count nonland cards in the 99 (not the commander) that can
-   end a game on their own:
-   - **Threat:** a creature with 5+ power, or one that grows there by itself
-     (Lily Bowen, Managorger Hydra, Forgotten Ancient), that also has evasion
-     (flying, trample, menace, can't be blocked) or is hard to answer
-     (indestructible, ward, returns when it dies). Any creature with 7+ power
-     counts regardless. Self-sacrificing Saga creatures (Summon: Magus
-     Sisters) don't count.
-   - **Team closer:** team-wide evasion or double strike (Herald of Secret
-     Streams, Chocobo Knights, Shuttlecraft Galileo), repeated team pumps
-     (Wakka, Mazirek, Felidar Retreat), extra combats (Moraug), a scaling
-     one-shot team pump (Biomass Mutation, Fangs of Kalonia overloaded), or an
-     army maker that makes two or more bodies, or a 4+ power body, per trigger
-     (Rampaging Baloths, M'Ress, Scute Swarm). One 1/1 per trigger doesn't count.
-   - **Drain or burn:** repeatable damage or life loss to each opponent
-     (Sabotender, Mayhem Devil, Braids) or scaling X damage (Worldsoul's
-     Rage, Walking Ballista).
-   - **Mill:** a repeatable mill engine, in a deck whose plan mills.
-   - **Alternative win:** a card that wins the game outright on a condition
-     the deck meets in normal play (Simic Ascendancy in a +1/+1 counter deck).
-   Support that only makes another card a finisher (a counter doubler, a
-   single-target pump, one-creature evasion like Rikku) doesn't count. List
-   the finishers in the analysis note and the `Win conditions` interaction row
-   so the count can be checked.
-2. **A cut finisher needs a replacement finisher.** If a card going out is in
-   the Finishers column, the same direction must add a finisher, or the count
-   must stay at target. "It's slow" or "it's expensive" is not enough on its own
-   to cut the deck's top end; cut a durdly utility card instead.
-3. **The finisher must use the engine, not compete with it.** Sin, Unending
-   Cataclysm grows by removing counters from your own creatures, which turns
-   off Herald (unblockable only with +1/+1 counters) and Cheer. Forgotten
-   Ancient grows from every spell cast and *hands out* counters, so it feeds
-   the same finishers. Prefer the second kind.
-4. **Don't stack one finisher type.** Three team-evasion enchantments are one
-   route that dies to one enchantment wipe. Mix a resilient single threat, a
-   team-wide closer, and (where the colours allow) a non-combat route.
-5. **Write how it wins in `how_to_play.summary`** naming the actual finishers,
-   and name the board state you need ("Herald plus three creatures with
-   counters"). If you can't write that sentence, the direction has no plan.
+Use this rule so counts are comparable between decks. Count nonland cards
+outside the command zone that can end a game on their own:
 
-Rules that came out of getting this wrong:
+- **Threat:** a creature with 5+ power, or one that grows there by itself
+  (Lily Bowen, Managorger Hydra, Forgotten Ancient), that also has evasion
+  (flying, trample, menace, can't be blocked) or is hard to answer
+  (indestructible, ward, returns when it dies). Any creature with 7+ power
+  counts regardless. Self-sacrificing Saga creatures don't count.
+- **Team closer:** team-wide evasion or double strike (Herald of Secret
+  Streams, Chocobo Knights), repeated team pumps (Wakka, Mazirek, Felidar
+  Retreat), extra combats (Moraug), a scaling one-shot team pump (Biomass
+  Mutation), or an army maker that makes two or more bodies, or a 4+ power
+  body, per trigger (Rampaging Baloths, Scute Swarm). One 1/1 or 2/2 per
+  trigger doesn't count.
+- **Drain or burn:** repeatable damage or life loss to each opponent
+  (Sabotender, Mayhem Devil) or scaling X damage (Walking Ballista).
+- **Mill:** a repeatable mill engine, in a deck whose plan mills.
+- **Alternative win:** a card that wins outright on a condition the deck
+  meets in normal play (Simic Ascendancy in a +1/+1 counter deck).
 
-1. **Buy the thin column.** Landing Party had ten landfall payoffs and one card
-   that plays an extra land (Exploration), so the payoffs fired once a turn.
-   Adding five *more* payoffs changed nothing; the direction had to buy land
-   drops. If one column is at 8+ and the other at 1, more of the fat column is
-   win-more, however good the individual cards are.
-2. **Ask what the commander needs and whether the direction supplies it.**
-   Spock needs the top card to be known, needs to survive, and needs to connect
-   — the stock list gave him none of the three. A direction whose plan dies to
-   one removal spell or one blocker is not a plan.
-3. **Cards that fill two columns are the best slots.** Mole Man, Moloid Master
-   is a land-drop enabler *and* a landfall payoff; Penance is top-deck control
-   *and* a free cast.
-4. **Check the package against itself.** Whispersilk Cloak grants shroud, which
-   locks out your own Aqueous Form — Swiftfoot Boots (hexproof) was correct. A
-   second "cast from the top" effect competes with the commander for the same
-   card rather than supporting him.
-5. **Say how it loses.** If a direction folds when the commander is answered
-   twice, or when its one or two finishers are removed, put that in the `pitch`
-   and only recommend it to a user who wants that build.
-6. **Engine cards don't outrank finishers.** When choosing between another
-   payoff for an engine that already works and keeping a finisher, keep the
-   finisher. More engine on top of a working engine is win-more.
-7. **A cut can weaken the cards that stay.** World Shaper runs 15 cards that
-   can only fetch basic lands (fetch lands, Harrow, Planar Engineering, Horizon
-   Explorer, …), wanting about 22 basics from the 14 in the deck. Cutting a
-   Forest for Echoing Deeps would have made every one of them worse; Llanowar
-   Wastes, a painland none of them can find, was the right slot. Before you
-   pick a cut, ask what in the deck **searches for it, counts it, or names its
-   type** ("basic land", "Forest card", "Desert", "Vulcan", "Zombie"), and
-   whether it is an **enabler or payoff of an engine** the deck runs (land
-   sacrifice, landfall, mill). Prefer a cut nothing else depends on, unless
-   dropping that mechanic is the point: a direction can change what the deck
-   does, and then the dependants should go too (cut them or list them as next
-   cuts), not just lose their support.
-8. **A multiplier is only worth what it multiplies in this deck.** Doubling
-   Season was first rated "high" for both World Shaper and Landing Party. In
-   World Shaper it doubles 5/5s, 4/4s, 5/3s and X/Xs (Omnath, Titania, both
-   Baloths, Formless Genesis) and Hearthhull's station counters, so each trigger
-   gains a big body. In Landing Party most tokens are 1/1 Officers, Moloids and
-   Insects, so each trigger gains a 1/1, which is no better than Hardened
-   Scales. Neither deck's drain is doubled: life loss and damage aren't tokens
-   or counters. Before you rate a token, counter, trigger or damage doubler,
-   run `python3 tools/multipliers.py decks/<deck>.md "<card>"` and read:
-   - **what it multiplies, by size**: a doubled 5/5 adds a 5/5, a doubled 1/1
-     adds a 1/1. "+1 per event" effects (Hardened Scales, Peregrin Took) are
-     worth the number of events, not their size;
-   - **what it makes worse**: counters you don't want doubled (Baloth Prime
-     enters with 12 stun counters under Doubling Season);
-   - **what it doesn't touch**: name the deck's main win route and say whether
-     the multiplier reaches it ("doesn't double the drain; gets Hearthhull to
-     8 a turn sooner").
-   Then state the gain as what one typical trigger gains ("two 5/5s and a 5/3
-   become six bodies, 15 → 30 power"), not as "doubles everything".
+Support that only makes another card a finisher (a counter doubler, a
+single-target pump, evasion for one creature) doesn't count.
 
-### Search by role, never by memory
+**Target: 5–8 finishers across at least two routes in a 100-card deck, 3–5
+across two routes in a 60-card Oathbreaker deck** (opponents start at 20
+life there, so a smaller threat closes).
 
-Name the role you need, then search for it. Card names recalled from memory
-skew to famous cards that don't fit the curve or the budget.
+### Rules for finishers
 
-1. **The collection first.** `python3 tools/pool.py "<Deck>"` lists the loose
-   cards the deck could play (in its colours, legal, not on its list) with
-   rules text, price and where they stand. Narrow it by role:
-   - evasion: `--type creature --text "flying|can't be blocked|menace|trample"`
-   - counters: `--text '\+1/\+1 counter|proliferate'`
-   - removal: `--text 'destroy target|exile target|counter target'`
-   - card draw: `--text 'draw'`, ramp: `--text 'add \{|search your library for .* land'`
-   - cheap plays: `--mv-max 2`; lands: `--type land`
-   A regex only finds the wording you thought of, so for a role that matters
-   read the whole type (`--type creature --mv-max 3`) rather than trust one
-   pattern.
-2. **Then every card there is.** `mcp__mtg-search__search_cards` with
-   `color_identity` and `format` from the deck, so every result is playable.
-   - **One need per call.** Queries in one call are merged into one ranking,
-     so "hexproof for planeswalkers" and "+1/+1 counter sources" in the same
-     call crowd each other out.
-   - **2–4 queries, each worded like the rules text of a card that would do
-     the job**, each a different way to do it: for evasion,
-     `["Creatures you control with +1/+1 counters on them can't be blocked.",
-     "Creatures you control have flying.", "Target creature can't be blocked
-     this turn."]`. "Evasion for my counter deck" finds little.
-   - **Filters, not words:** `types=["creature"]`, `mana_value_max=3`. Don't
-     put colours, types or costs in the query text.
-   - **The ranking is text match only.** It doesn't know which card is
-     strong, popular or cheap: ask for 15–30, then judge.
-   - `mcp__mtg-search__find_similar` for "a cheaper or in-colour version of
-     X" and for redundancy ("more cards like Herald of Secret Streams").
-3. **Own it? What does it cost?** `python3 tools/pool.py --cards "A" "B" …
-   --deck "<Deck>"` on the names worth considering: ✓ loose, ✗ only in another
-   deck's box (not available: a card is in one place), € not owned with the
-   cheapest price and a total. Never price from memory.
-4. **Read the whole card** with `mcp__mtg-search__get_card` before it goes in
-   a list: search results shorten long text, and rulings decide interactions.
-5. Say in the review which search produced a non-obvious pick, so the
-   reasoning is checkable later.
+Counter Blitz's Cheer Every Turn upgrade fixed the engine but cut Sin,
+Summon: Magus Sisters and Forgotten Ancient for cheap evasive 1/1s. The deck
+then depended on three cards to close, so two removal spells left it
+attacking with small creatures. From that:
 
-Without the mtg-search tools, use Scryfall search with `order=edhrec`
-(`f:commander id<=WUG o:"additional land" -t:land`); still never memory.
+1. **Count finishers before and after.** A package shouldn't end with fewer
+   than it started with unless you can say why (a stronger single route
+   replaces two weak ones; the deck was over target).
+2. **A cut finisher needs a replacement finisher**, or the count must stay
+   at target. "It's slow" or "it's expensive" is not enough to cut the top
+   end; cut a durdly utility card instead.
+3. **The finisher must use the engine, not compete with it.** Sin grows by
+   removing counters from your own creatures, which turns off Herald
+   (unblockable only with +1/+1 counters). Forgotten Ancient *hands out*
+   counters, so it feeds the same finishers. Prefer the second kind.
+4. **Don't stack one finisher type.** Three team-evasion enchantments are
+   one route that dies to one enchantment wipe. Mix a resilient single
+   threat, a team-wide closer and, where the colours allow, a non-combat
+   route.
+5. **Write how it wins**, naming the finishers and the board you need
+   ("Herald plus three creatures with counters"). If you can't write that
+   sentence, the package has no plan.
 
-### Check cuts against EDHREC
+### Rules for the package
 
-Before cutting a card, check how often decks with the same commander play it:
-`https://json.edhrec.com/pages/commanders/<slug>.json` (slug: lowercase name,
-punctuation dropped, spaces as hyphens, e.g. `tidus-yunas-guardian`). For each
-card in `container.json_dict.cardlists[].cardviews[]`, `num_decks /
-potential_decks` is its inclusion rate and `synergy` how much more it shows up
-here than in other decks of those colours. Read it as a sanity check, not a
-ranking: most lists for a precon commander are near-stock, so every precon card
-looks popular.
+1. **Buy the thin column.** Landing Party had ten landfall payoffs and one
+   card that plays an extra land, so the payoffs fired once a turn. Five
+   *more* payoffs changed nothing; it had to buy land drops. If one column is
+   at 8+ and the other at 1, more of the fat column is win-more.
+2. **Ask what the command zone needs and whether the package supplies it.**
+   Spock needs the top card to be known, needs to survive, and needs to
+   connect; the stock list gave him none of the three. Tamiyo needs two
+   creatures that get through by turn four, and to survive being attacked.
+3. **Cards that fill two columns are the best slots.** Mole Man, Moloid
+   Master is a land-drop enabler *and* a landfall payoff.
+4. **Check the package against itself.** Whispersilk Cloak grants shroud,
+   which locks out your own Aqueous Form; Swiftfoot Boots (hexproof) was
+   correct.
+5. **Say how it loses.** If the deck folds when the commander is answered
+   twice, or when its one or two finishers are removed, tell the user.
+6. **Engine cards don't outrank finishers.** Between another payoff for an
+   engine that already works and keeping a finisher, keep the finisher.
+7. **Protection is two different things.** Hexproof, ward and "can't cast
+   spells during your turn" answer *spells*. They do nothing against
+   *attackers*, which is how a planeswalker usually dies: that takes
+   blockers that stay untapped (vigilance, creatures that don't attack),
+   effects that tax or stop attacks on **planeswalkers** (many say only
+   "can't attack you": read the card), fogs, or removal. Count the two
+   separately.
 
-- Cutting a card that is in **≥ 60%** of that commander's decks needs a reason
-  in its `why` that EDHREC can't see (it works against this direction, a
-  strictly better card replaces it).
+### Rules for cuts
+
+1. **A cut can weaken the cards that stay.** World Shaper runs 15 cards that
+   can only fetch basic lands, wanting about 22 basics from the 14 in the
+   deck. Cutting a Forest would have made every one of them worse; Llanowar
+   Wastes, which none of them can find, was the right slot. Before you pick
+   a cut, ask what in the deck **searches for it, counts it, or names its
+   type** ("basic land", "Forest card", "Vulcan"), and whether it is an
+   **enabler or payoff of an engine** the deck runs. `tools/swap.py
+   --dry-run` prints what it finds of this; it doesn't find everything.
+2. **Don't cut what the plan or the command zone needs** (see the ledger),
+   or a finisher without a replacement.
+3. **Read the changelog.** A card the user brought back, or chose over
+   another, is not yours to cut: ask. A card the changelog shows was cut
+   needs a reason that is new since then before it comes back
+   (`tools/pool.py` marks these "was in <Deck>").
+4. **In a Commander deck, check EDHREC** (below) before cutting a card most
+   decks with that commander play.
+
+### A multiplier is only worth what it multiplies in this deck
+
+Doubling Season was first rated "high" for both World Shaper and Landing
+Party. In World Shaper it doubles 5/5s, 4/4s and X/Xs, so each trigger gains
+a big body. In Landing Party most tokens are 1/1s, so each trigger gains a
+1/1, no better than Hardened Scales. Neither deck's drain is doubled: life
+loss and damage aren't tokens or counters. Before you rate a token, counter,
+trigger or damage doubler, run `python3 tools/multipliers.py decks/<deck>.md
+"<card>"` (`swap.py --dry-run` runs it for a card coming in) and read:
+
+- **what it multiplies, by size**: a doubled 5/5 adds a 5/5, a doubled 1/1
+  adds a 1/1. "+1 per event" effects (Hardened Scales) are worth the number
+  of events, not their size;
+- **what it makes worse**: counters you don't want doubled;
+- **what it doesn't touch**: say whether it reaches the deck's main win
+  route.
+
+State the gain as what one typical trigger gains ("two 5/5s and a 5/3 become
+six bodies"), not as "doubles everything".
+
+## Finding cards: by role, never by memory
+
+Name the role you need, then look for it. Card names recalled from memory
+skew to famous cards that don't fit the curve, the budget or the collection.
+
+### 1. The collection
+
+`python3 tools/pool.py "<Deck>"` lists the loose cards the deck could play
+(in its colours, legal, not on its list) with their whole rules text, price
+and place. The full pool is long (about 60 KB for two colours): start with
+`--brief`, or go straight to a role:
+
+- evasion: `--type creature --text "flying|can't be blocked|menace|trample"`
+- counters: `--text '\+1/\+1 counter|proliferate'`
+- removal: `--text 'destroy target|exile target|counter target|fights'`
+- card draw: `--text 'draw'`; ramp: `--text 'add \{|search your library for .* land'`
+- protection from spells: `--text 'hexproof|ward|indestructible|phase out'`
+- protection from attackers: `--text "can't attack|prevent all|vigilance|untap target"`
+- cheap plays: `--mv-max 2`; lands: `--type land`
+
+A pattern finds the wording you thought of and cards that merely mention it
+("can't attack *alone*"). For a role that matters, read the whole type
+(`--type creature --mv-max 3`) rather than trust one pattern.
+
+### 2. Every card there is
+
+`mcp__mtg-search__search_cards`, with `color_identity` and `format` from the
+deck so every result is playable.
+
+- **One need per call.** Queries in one call are merged into one ranking, so
+  "protect a planeswalker" and "+1/+1 counter sources" in one call crowd
+  each other out.
+- **Each query is worded like the rules text of a card that would do the
+  job**: `"Creatures you control with +1/+1 counters on them can't be
+  blocked."`, not "evasion for my counter deck".
+- **Two queries is usually right, four only for a broad need.** Every extra
+  query dilutes the others: a fourth, looser query ("Creatures you control
+  have vigilance.") has filled the results with its own matches, and an
+  exact-text query has missed its own card among three siblings. For one
+  specific effect, send that one wording alone.
+- **Filters, not words:** `types=["creature"]`, `mana_value_max=3`. Don't
+  put colours, types or costs in the query text.
+- **The ranking is text match only.** It doesn't know which card is strong,
+  popular or cheap, and it matches reminder text too. Ask for 15–25 and
+  judge; each result costs about 130 tokens.
+- **`mcp__mtg-search__find_similar` on the best card you already have** is
+  often the better search: ten cards like Omnath, Locus of Rage gave
+  Titania, Avenger of Zendikar and Greensleeves where a four-query search
+  gave commons. Use it for redundancy and for a cheaper or in-colour version.
+- **`color_identity` means "fits inside"**, so RG also returns every
+  mono-green and colourless card. For exactly those colours, an exact
+  wording, or the cheapest, use the index instead:
+  `python3 tools/pool.py --any --identity RG --exact --format oathbreaker
+  --type planeswalker` (every card there is, cheapest first; `--text`,
+  `--name`, `--mv-max` as for the pool).
+
+### 3. Owned? What does it cost?
+
+`python3 tools/pool.py --cards "A" "B" "10 Forest" … --deck "<Deck>"` on the
+names worth considering:
+
+| Mark | Means |
+|---|---|
+| ✓ | a loose copy: free to use |
+| ✗ | owned, but every copy is in another deck's box. Not available (a card is in one place); the line gives the price of a second copy |
+| € | not owned, or fewer loose than asked for, with the cheapest price |
+| ⊘ | this deck can't play it: banned, outside the colours, or already on the list |
+
+The totals are Scryfall's cheapest printing without shipping, and an odd
+printing can be far off. Never price from memory.
+
+### 4. Read the card
+
+`pool.py` and `deck_stats.py --cards` print the whole current rules text;
+that is reading the card. Search results shorten long text, so call
+`mcp__mtg-search__get_card` for:
+
+- a card you only saw in search results, before it is named to the user;
+- the command zone of a new deck;
+- any card whose **rulings** decide whether the plan works (an interaction,
+  a replacement effect, "does this count as…").
+
+In `get_card`'s answer read the `legality:` block for the deck's format. The
+short `legal:` line above it leaves formats out (Oathbreaker among them).
+
+Say in the proposal which search produced a non-obvious pick, so the
+reasoning is checkable later.
+
+Without the mtg-search tools, use `pool.py --any` and Scryfall's search
+(`https://api.scryfall.com/cards/search?q=f:commander+id<=WUG+o:"additional
+land"&order=edhrec`); still never memory.
+
+## Commander only: check cuts against EDHREC
+
+Before cutting a card from a Commander deck, check how often decks with the
+same commander play it:
+`https://json.edhrec.com/pages/commanders/<slug>.json` (slug: lowercase
+name, punctuation dropped, spaces as hyphens, e.g. `tidus-yunas-guardian`).
+For each card in `container.json_dict.cardlists[].cardviews[]`, `num_decks /
+potential_decks` is its inclusion rate. Read it as a sanity check, not a
+ranking: most lists for a precon commander are near-stock, so every precon
+card looks popular.
+
+- Cutting a card that is in **≥ 60%** of that commander's decks needs a
+  reason EDHREC can't see (it works against this plan, a strictly better
+  card replaces it).
 - When two cards are equally weak on paper, cut the one with the lower
-  inclusion rate. That's how Counter Blitz kept Gatta and Luzzu (60%) and cut
-  Summoner's Sending (25%) instead.
-- Don't treat a low rate as a reason to cut on its own: new cards (Loading Zone,
-  12%) haven't been picked up yet.
+  rate. That's how Counter Blitz kept Gatta and Luzzu (60%) and cut
+  Summoner's Sending (25%).
+- A low rate is not a reason to cut on its own: new cards haven't been
+  picked up yet.
+
+There is no such data for Oathbreaker: skip this.

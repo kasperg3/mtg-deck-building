@@ -24,9 +24,11 @@ Card names, rules text, colour identity, legality and prices from memory are the
 
 1. **What do I already own?** `python3 tools/pool.py "<Deck>" --type … --text '…'` lists the loose cards that fit a deck with their rules text and where they stand. Look here before proposing a buy.
 2. **What exists?** `mcp__mtg-search__search_cards`: one need per call, 2–4 queries worded like rules text ("Creatures you control with +1/+1 counters on them can't be blocked."), with `color_identity` and `format` set from the deck. It ranks by how well the text matches, not by how good, popular or cheap a card is. `mcp__mtg-search__find_similar` gives alternatives to a named card.
-3. **Do I own what the search found, and what does it cost?** `python3 tools/pool.py --cards "A" "B" … --deck "<Deck>"`: ✓ loose, ✗ only in another deck's box (not available), € not owned with the cheapest price.
-4. **Read the whole card before it goes in or comes out:** `mcp__mtg-search__get_card` for every card in a swap, both sides. Search results shorten long text.
-5. **The deck itself:** `python3 tools/deck_stats.py "<Deck>"` for curve, types and colours; `mcp__mtg-search__get_deck` with the output of `deck_stats.py "<Deck>" --list` for each card's role.
+3. **Do I own what the search found, and what does it cost?** `python3 tools/pool.py --cards "A" "2 B" … --deck "<Deck>"`: ✓ loose, ✗ only in another deck's box (not available), € to buy with the cheapest price, ⊘ the deck can't play it (banned, outside its colours).
+4. **The deck itself:** `python3 tools/deck_stats.py "<Deck>"` for the rules check, curve, types and colours, and `--cards` for every card's whole rules text in one call; `mcp__mtg-search__get_deck` with the output of `deck_stats.py "<Deck>" --list` for each card's role.
+5. **Read the whole card before it goes in or comes out.** `pool.py` and `deck_stats.py --cards` print the whole rules text. Search results shorten it: use `mcp__mtg-search__get_card` for a card you only saw there, and whenever rulings or legality decide the answer (read its `legality:` block; the short `legal:` line leaves formats out).
+
+`python3 tools/pool.py --any …` looks through every card by exact colours, wording and price, which the search can't. A deck that isn't built yet is a draft file outside the repo; `deck_stats.py` and `pool.py --cards --deck` take its path.
 
 If the mtg-search tools aren't connected, say so and use the Scryfall API (`https://api.scryfall.com/cards/named?exact=…`, `/cards/search?q=…`); don't fall back to memory.
 
@@ -36,12 +38,15 @@ If the mtg-search tools aren't connected, say so and use the Scryfall API (`http
 - **Never edit the Location column by hand.** `tools/sync_inventory.py` moves copies after a list changed; `swap.py` and `add_cards.py` run the same moves.
 - **Rows are never deleted for cards that are still owned.** A cut card goes `Loose`. A row goes only when the card was never owned (a scan mistake) or has left the collection, and the user says so.
 - **Don't guess a printing.** Set and Number say which copy is owned and which picture the site shows. Ask, or leave Set empty.
-- **Before every commit:** `python3 tools/test_inventory.py` and `python3 tools/check_inventory.py` both pass. After a change to a deck with an upgrade spec, also `python3 tools/verify_comparison.py comparisons/<deck>-upgrades.json`.
+- **Before every commit:** `python3 tools/check_inventory.py` passes (the data), and `python3 tools/test_inventory.py` when anything in `tools/` changed (the tools). After a change to a deck with an upgrade spec, also `python3 tools/verify_comparison.py comparisons/<deck>-upgrades.json`.
+- **Numbers come from tool output**, not from counting in your head: section counts, totals, prices, what a swap does to the curve.
 - Tell the user what to do on the table: `swap.py` and `add_cards.py` print which box and divider each card comes from or goes behind. Pass that on.
 
 ## What the user decides
 
-Ask before: buying anything or writing a buy list, cutting a card the user brought back or named as a favourite, moving a card out of another deck, raising a deck's bracket, deleting a deck or inventory rows. Otherwise proceed and report.
+Ask before: buying anything or writing a buy list to a file, cutting a card the user brought back or named as a favourite, bringing back a card the changelog shows they cut, moving a card out of another deck, raising a deck's bracket, deleting a deck or inventory rows. Otherwise proceed and report.
+
+A swap the user names themselves is their decision, including a cut of a card they once brought back: check it, apply it, and say what it costs. Swaps you propose wait for their choice.
 
 When a count or a fact about the collection is in doubt (two copies or three?), say what the inventory shows and ask; don't commit a guess and revert it.
 

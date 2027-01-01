@@ -18,7 +18,7 @@ import storage  # noqa: E402
 import deck_stats  # noqa: E402
 import pool  # noqa: E402
 import swap  # noqa: E402
-from decks import all_decks, check_deck, load_deck  # noqa: E402
+from decks import all_decks, changelog_dates, check_deck, find_deck, load_deck  # noqa: E402
 
 LOOSE = inventory.LOOSE
 
@@ -462,6 +462,17 @@ class PoolAndStats(Case):
         self.assertEqual((s["land_sources"]["G"], s["land_sources"]["U"]), (50, 47))
         self.assertEqual(dict(s["other_sources"]), {"G": 1, "U": 1})               # the Rock's red is outside the identity
         self.assertTrue(deck_stats.plain_list(d).startswith("Commander\n1 Boss\n\nDeck\n1 Bear\n1 Giant\n1 Rock\n"))
+        self.assertEqual(find_deck(str(self.dir / "small.md"), []).title, "Small")      # a draft outside decks/
+
+    def test_names_as_pasted_with_the_copies_wanted(self):
+        self.assertEqual(pool.wanted(["Commander", "1 Boss", "", "Deck", "10 Forest", "2x Bear", "Drake", "Forest", "# no"]),
+                         [(1, "Boss"), (11, "Forest"), (2, "Bear"), (1, "Drake")])
+
+    def test_the_changelog_says_when_a_card_was_in_the_deck(self):
+        self.assertEqual(changelog_dates(SMALL + "- 2026-02-02 — +Bear / −Drake. Slow.\n  - and Drake again\n", "drake"),
+                         ["2026-02-02"])
+        self.assertEqual(changelog_dates(SMALL, "First"), ["2026-01-01"])
+        self.assertEqual(changelog_dates(SMALL, "Giant"), [])            # the Proxies line is not the changelog
 
 
 class RealData(unittest.TestCase):

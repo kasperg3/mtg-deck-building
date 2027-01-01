@@ -1,6 +1,6 @@
 ---
 name: deck-comparison
-description: Analyse one of the user's decks (mana curve, win conditions, removal and other interaction, card draw, ramp) and propose upgrade directions as card swaps, rendered as a reusable HTML comparison page with Scryfall card images and prices. Use when the user asks to upgrade, improve, compare directions for, or find swaps for a deck in decks/.
+description: Upgrade a precon Commander deck by comparing directions. Analyse the stock list (mana curve, win conditions, interaction, card draw, ramp) and propose two or three upgrade directions as packages of card swaps, written as a spec in comparisons/ and rendered as an HTML comparison page with card images and prices. Use when the user asks to upgrade a precon, compare upgrade directions, pick or apply a direction, or change a comparison page. For single swaps, tuning, reviews and new decks use deck-building instead.
 ---
 
 # Deck upgrade comparison
@@ -41,19 +41,28 @@ things can differ, and `tools/decks.py` is where they are defined:
 ## Read the principles first
 
 `.claude/skills/deck-building/principles.md` holds the rules every package of
-swaps is judged by, and how to find cards. Read it before picking cards:
+swaps is judged by, and how to find cards. A direction is a package. Read it
+before picking cards; its section names are used below:
 
-- **Every direction is a plan: an engine and a way to win.** Keep the ledger
-  (enablers, payoffs, support, finishers) for stock and for every direction.
-- **Win conditions are a column**, with the definition of a finisher that
-  makes counts comparable, and the target of 5–8 across two routes.
-- **Rules from getting it wrong**: buy the thin column, what the commander
-  needs, a cut can weaken the cards that stay (rule 7), a multiplier is only
-  worth what it multiplies (rule 8, `tools/multipliers.py`).
-- **Search by role, never by memory**: the collection first
-  (`tools/pool.py`), then `mcp__mtg-search__search_cards`, then
-  `tools/pool.py --cards` for what is owned and what it costs.
+- **A deck is a plan**: the ledger (enablers, payoffs, support, finishers),
+  kept for the stock list and for every direction.
+- **What counts as a finisher**, and the target of 5–8 across two routes.
+- **Rules for finishers, for the package, for cuts**, and **A multiplier is
+  only worth what it multiplies** (`tools/multipliers.py`).
+- **Finding cards**: the collection first (`tools/pool.py`), then
+  `mcp__mtg-search__search_cards`, then `tools/pool.py --cards` for what is
+  owned and what it costs.
 - **Check cuts against EDHREC.**
+
+Where those rules land in a spec:
+
+| Rule | In the spec |
+|---|---|
+| Count finishers before and after | the `Win conditions` metric and its interaction row, which lists them; `verify_comparison.py` fails when a direction drops below stock without a `win_conditions_note` saying why |
+| Write how it wins | `how_to_play.summary`, naming the finishers and the board |
+| Say how it loses | the direction's `pitch` |
+| A cut something else depends on | the swap's `dependency_note`, or pick another cut |
+| A cut EDHREC says most decks keep | the swap's `why` |
 
 ## Scryfall data (local only)
 
@@ -112,10 +121,10 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
      direction then gets `10 − len(core)` swaps of its own.
    - Cut the weakest cards first: cards that cost too much for their effect,
      do nothing on the board, or work against the direction. Finishers are not
-     "weakest" just because they're expensive; see rule 2 under **Win
-     conditions are a column**.
-   - Design each direction as one plan (see **Every direction is a plan**
-     above): write down the enablers, the payoffs, the support and the
+     "weakest" just because they're expensive; see rule 2 under **Rules for
+     finishers** in `principles.md`.
+   - Design each direction as one plan (see **A deck is a plan** in
+     `principles.md`): write down the enablers, the payoffs, the support and the
      finishers it needs, then choose cards that fill the gaps in the stock
      ledger. If the six direction cards don't reference each other, it's still
      a card list; if none of them is or feeds a finisher, it's an engine with no
@@ -132,16 +141,17 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
    because prices drift between the weekly refreshes. Prefer cheap
    functional reprints, e.g. Ramunap Excavator over Crucible of Worlds.
 
-5. **Find cards with the tools, not from memory** (**Search by role** in
+5. **Find cards with the tools, not from memory** (**Finding cards** in
    `principles.md`): `python3 tools/pool.py "<Deck>"` for loose cards first,
    then `mcp__mtg-search__search_cards` with `color_identity` and
-   `format="commander"`, one need per call, 2–4 queries worded like rules
-   text; then `python3 tools/pool.py --cards … --deck "<Deck>"` for what is
+   `format="commander"`, one need per call, one or two queries worded like
+   rules text; then `python3 tools/pool.py --cards … --deck "<Deck>"` for what is
    owned and what the rest costs. A card with a loose copy gets
-   `"owned": true` on its swap. Read every card with
-   `mcp__mtg-search__get_card` before it reaches the spec. For a token, counter, trigger or
+   `"owned": true` on its swap. Read every card's whole text
+   before it reaches the spec (`pool.py` prints it; `mcp__mtg-search__get_card`
+   for a card seen only in search results). For a token, counter, trigger or
    damage doubler, run `tools/multipliers.py` against the deck before you rate
-   it (rule 8 under **Every direction is a plan**).
+   it (**A multiplier is only worth what it multiplies** in `principles.md`).
    Don't add Game Changers unless the user wants a higher bracket, and below
    bracket 4 never add a Permanent Fast Mana Game Changer, a card that
    completes a two-card combo, or a second extra-turn card (see **Brackets**).
@@ -195,8 +205,8 @@ creatures.
    deck's finishers? If either is yes, cut a different card, or (for a
    finisher) make sure the direction adds one back. Check its EDHREC inclusion
    rate (see **Check cuts against EDHREC**). Record the reason in the swap's
-   `why`. Then ask **what else needs it** (rule 7 under **Every direction is
-   a plan**): the cards that search for it or name its subtypes, and the
+   `why`. Then ask **what else needs it** (rule 1 under **Rules for cuts** in
+   `principles.md`): the cards that search for it or name its subtypes, and the
    engine side it sits on. `verify_comparison.py` lists these mechanically
    (step 4). For each flag, decide which it is and say so in the swap's
    `"dependency_note"`: an accepted cost ("keeps the only red source"), or a
