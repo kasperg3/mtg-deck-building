@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Deck files and the formats they can be in. Every other tool reads decks through this.
 
-A deck is a list: what the deck is meant to hold. A card can be on several
-lists at once. Where each owned copy physically is, is not here: that is the
-Location column of inventory.csv (tools/inventory.py).
+A deck file is the list of cards the deck holds. The copies themselves are in
+inventory.csv, whose Location column names the deck (tools/inventory.py): a
+copy is in one place, so a card is on two lists only when there are two copies.
 
 A deck file (decks/<slug>.md) is:
 

@@ -11,7 +11,7 @@ regroups the list by card type, sets the Status line, rewrites the Tokens
 section (tools/tokens.py) and appends a changelog entry listing every swap.
 Run the deck-comparison review first,
 and only once the user has the cards. Afterwards run
-tools/sync_inventory.py so the inventory's Deck column matches.
+tools/sync_inventory.py so the inventory's Location column matches.
 """
 
 import argparse

@@ -16,6 +16,8 @@ Checks, per direction, with the core package applied first:
   * win conditions: a direction may not end with fewer than stock (the hand-counted
     "Win conditions" metric) unless it sets "win_conditions_note" saying why;
     warns when the spec doesn't count them at all
+  * a spec with "shelved": "<date>" is an upgrade that was taken out of the deck
+    again: only the checks above run, against the stock list
   * played deck: the stock list plus the core, the picked direction (minus swaps
     marked "pending") and "deck_changes" must reproduce "played_deck" exactly, so a
     swap made in the deck file can't be left out of the comparison
@@ -124,6 +126,9 @@ def main():
 
     spec_path = Path(args.spec)
     spec = json.loads(spec_path.read_text())
+    shelved = spec.get("shelved")
+    if shelved:      # the upgrade was taken out again: check the directions against the stock list, nothing else
+        spec = {k: v for k, v in spec.items() if k not in ("played_deck", "deck_changes", "bracket3")}
     deck_path = ROOT / spec["deck"]
     commanders, cards = parse_deck(deck_path)
     fmt = load_deck(deck_path).format or FORMATS["commander"]     # the size and the legality to check against
@@ -348,7 +353,10 @@ def main():
             fails.append(f"{label}: card already in the deck: {s['in']}")
         pool[s["in"]] = pool.get(s["in"], 0) + 1
 
-    if played is None:
+    if shelved:
+        print(f"shelved {shelved}: the deck is the stock list, so the played deck, later changes and bracket 3 "
+              "package are not checked")
+    elif played is None:
         warns.append("no 'played_deck': cannot check that deck changes are in the comparison")
     else:
         picked = [d for d in spec["directions"] if d.get("picked")]
