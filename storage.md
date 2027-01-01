@@ -13,15 +13,14 @@ Each divider is a line `- Name` followed by what it holds in backticks: set code
 ## Box 1 (holds 400)
 - The Hobbit `HOB`
 - Crimson Vow `VOW, PVOW`
-- Avatar: The Last Airbender `TLA, TLE`
 
 ## Box 2 (holds 400)
 - Star Trek `TRK`
 - Marvel Super Heroes `MSH, MAR`
-- Tokens `tokens`
 
 ## Box 3 (holds 400)
 - Singles `from CardTrader`
 - Commander precon leftovers `TRC, PIP, FIC, EOC, EOE, MSC`
 - Other sets `other`
+- Tokens `tokens`
 - Basic lands `basics`
