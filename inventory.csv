@@ -178,7 +178,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 5,Swamp,PIP,,Mutant Menace,Mutant Menace precon,,
 1,"Tidus, Yuna's Guardian",FIC,,Counter Blitz,Counter Blitz precon,,commander
 1,Walking Ballista,FIC,,Counter Blitz,Counter Blitz precon,,
-1,Duskshell Crawler,FIC,,Counter Intelligence,Counter Blitz precon,,
+1,Duskshell Crawler,FIC,,Loose,Counter Blitz precon,,
 1,Grateful Apparition,FIC,,Counter Blitz,Counter Blitz precon,,
 1,Gyre Sage,FIC,,Counter Blitz,Counter Blitz precon,,
 1,Incubation Druid,FIC,,Counter Blitz,Counter Blitz precon,,
@@ -186,7 +186,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"O'aka, Traveling Merchant",FIC,,Counter Blitz,Counter Blitz precon,,
 1,Scholar of New Horizons,FIC,,Counter Blitz,Counter Blitz precon,,
 1,"Shelinda, Yevon Acolyte",FIC,,Counter Blitz,Counter Blitz precon,,
-1,Chasm Skulker,FIC,,Counter Intelligence,Counter Blitz precon,,
+1,Chasm Skulker,FIC,,Loose,Counter Blitz precon,,
 1,Gatta and Luzzu,FIC,,Loose,Counter Blitz precon,,
 1,Generous Patron,FIC,,Loose,Counter Blitz precon,,
 1,"Lulu, Stern Guardian",FIC,,Loose,Counter Blitz precon,,
@@ -908,7 +908,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Tamiyo, Field Researcher",,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence (the Oathbreaker); set, price and arrival not recorded yet"
 1,Kiora of Salt and Sand,FRA,,Loose,CardTrader,2026-12-31,for Counter Intelligence; FRA is its only printing; price and arrival not recorded yet
 1,Merfolk Skydiver,,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
-1,Pollenbright Druid,,,Loose,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
+1,Pollenbright Druid,,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
 1,Good-Fortune Unicorn,,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
 1,Metastatic Evangel,,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
 1,Guildpact Informant,,,Counter Intelligence,CardTrader,2026-12-31,"for Counter Intelligence; set, price and arrival not recorded yet"
@@ -933,7 +933,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Cloudfin Raptor,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; MP; CardTrader Zero; set and arrival not recorded yet
 1,"Tomik, Orzhov Lawmage",,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
 1,Spectral Sailor,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
-1,Faerie Vandal,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
+1,Faerie Vandal,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
 1,Tainted Observer,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.17; PL; CardTrader Zero; set and arrival not recorded yet
 1,Triton Shorestalker,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.24; SP; CardTrader Zero; set and arrival not recorded yet
 1,Cold-Eyed Selkie,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.29; NM; CardTrader Zero; set and arrival not recorded yet

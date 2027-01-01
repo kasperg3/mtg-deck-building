@@ -21,19 +21,19 @@
 1 Bilbo, Luckwearer // Burglar's Plot
 1 Conclave Mentor
 1 Deanna Troi, Psychic Counsel
-1 Duskshell Crawler
+1 Faerie Vandal
 1 Jennifer Walters // The Sensational She-Hulk
 1 Luminarch Aspirant
 1 Matt Murdock, Justice Seeker
 1 Merfolk Skydiver
 1 Metastatic Evangel
+1 Pollenbright Druid
 1 Silent Hallcreeper
 1 Teyo, Lightshield Expert
 1 The Wondrous Wasp
 1 Thrummingbird
 1 Tomik, Orzhov Lawmage
 1 Abzan Falconer
-1 Chasm Skulker
 1 Edric, Spymaster of Trest
 1 Elusive Krasis
 1 Good-Fortune Unicorn
@@ -74,7 +74,6 @@
 Tokens this deck makes:
 - Beast, 3/3 green creature — Beast Within
 - Elephant, 3/3 green creature — Generous Gift
-- Squid, 1/1 blue creature: "Islandwalk" — Chasm Skulker
 - Tamiyo, Field Researcher Emblem, marker card, not a token — Tamiyo, Field Researcher
 
 ## Changelog
@@ -88,3 +87,4 @@ Tokens this deck makes:
 - 2027-01-01 — Renamed from Field Research to Counter Intelligence (the first name was a placeholder). Same list, same box.
 - 2027-01-01 — Five bought singles from the review's list, for the two gaps it found (protection for Tamiyo, repeatable counter sources). +Deification / −Test of Conviction (Tamiyo has hexproof, and damage can't remove her last loyalty counter while a creature is out). +Teyo, Lightshield Expert / −Faerie Vandal (flash: hexproof and a loyalty counter for Tamiyo, or a +1/+1 counter for a creature). +Matt Murdock, Justice Seeker / −Kami of Whispered Hopes (a counter every combat for one mana and ward for every creature with a counter, in place of the fourth doubler; Kami goes back to its own decks). +Elusive Krasis / −Cold-Eyed Selkie (can't be blocked and grows, where the Selkie only got through against Islands). +Birds of Paradise / −Xenobotanist (the same mana a turn earlier, on a flyer). Basics 4 Forest / 6 Island / 3 Plains -> 4 / 5 / 4: white is now 15 of the 48 coloured mana symbols.
 - 2027-01-01 — +Hardened Scales / −Primal Vigor (one extra counter on every placement for one mana instead of five; nearly every source in the deck adds a single counter, so that is the same doubling, and with Loading Zone one counter still becomes four. Primal Vigor also doubled the opponents' counters and the tokens Beast Within and Generous Gift give them. It is a third copy, so the ones in Counter Blitz and Mutant Menace stay where they are; Primal Vigor goes back to the loose Marvel cards.)
+- 2027-01-01 — +Faerie Vandal / −Chasm Skulker and +Pollenbright Druid / −Duskshell Crawler. The Counter Blitz deck is kept as the stock precon for now, so its two cards stay in it. Both replacements were bought for this deck and were loose: the Vandal also grows on the second card drawn each turn, with flash and flying; the Druid puts a counter on a creature as it enters, or proliferates.
