@@ -61,7 +61,7 @@ def stats(deck, cards):
         if deck.commanders else set("WUBRG")
     types, curve, symbols = Counter(), Counter(), Counter()
     land_sources, other_sources = Counter(), Counter()
-    mv_total = nonland = 0
+    mv_total = nonland = fetchers = 0
     for q, name in everything:
         info = cards.get(key(name)) or {}
         sec = section(info.get("type_line", ""))
@@ -81,7 +81,10 @@ def stats(deck, cards):
         made = set(info.get("produced_mana") or []) & (identity or set("WUBRG"))
         for c in made:
             (land_sources if sec == "Land" else other_sources)[c] += q
-    return {"types": types, "curve": curve, "average": mv_total / nonland if nonland else 0, "nonland": nonland,
+        if sec == "Land" and re.search(r"search your library for [^.]*\b(basic|land|forest|island|swamp|mountain|plains)\b",
+                                       info.get("oracle_text") or "", re.I):
+            fetchers += q
+    return {"fetchers": fetchers, "types": types, "curve": curve, "average": mv_total / nonland if nonland else 0, "nonland": nonland,
             "lands": types["Land"], "symbols": symbols, "land_sources": land_sources, "other_sources": other_sources,
             "identity": identity}
 
@@ -162,6 +165,9 @@ def main():
             share = f"{s['symbols'][c] * 100 / total:.0f}%" if total else "—"
             print(f"  {COLOURS[c]:<6} {s['symbols'][c]:>3} symbols ({share:>3})   {s['land_sources'][c]:>2} lands"
                   + (f" + {s['other_sources'][c]} other" if s["other_sources"][c] else ""))
+    if s["fetchers"]:
+        print(f"  and {s['fetchers']} land{'s' if s['fetchers'] > 1 else ''} that fetch{'' if s['fetchers'] > 1 else 'es'} "
+              f"a land of the colour needed, counted under no colour")
     print(f"\nThe cards with their rules text: python3 tools/deck_stats.py \"{deck.title}\" --cards (or --text, --type, --mv-max).")
     print(f"Each card's role: the output of --list into mtg-search get_deck with "
           f"format=\"{deck.format.legality if deck.format and deck.format.legality else 'commander'}\".")

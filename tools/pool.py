@@ -19,6 +19,7 @@ Filters, all optional and combined:
     --exact                with --identity: exactly those colours, not every card that fits inside them
     --limit 40             with --any: how many to print
     --brief                one line a card, without rules text
+    --compact              name, cost, size and rules text only: for reading a whole pile to see what it is good at
 
 The first form is how to look in the collection before buying: the loose
 cards inside the deck's colour identity, legal in its format, that the deck
@@ -28,12 +29,14 @@ doesn't know what I own; --cards takes the names it returns and says which
 are loose (free to use), which are in another deck (not free: a card is in
 one place) and which would have to be bought, with the cheapest price. A
 number before a name is how many copies are wanted: "10 Forest" with two
-loose Forests means eight to buy. --wants adds the list to paste into
-Cardmarket.
+loose Forests means eight to buy. --wants adds the cards to buy as a plain
+list to paste into a shop.
 
 --any looks through every card instead of the collection. It is for what
 card search can't do: an exact colour identity (a red-green planeswalker to
 build around, not every green one), an exact wording, and "the cheapest".
+Colour identity counts the mana symbols in the rules text too, so a card
+that costs only green can be black-green.
 
 A card marked "<Deck>: cut <day>" or "<Deck>: named in its changelog <day>"
 was in that deck before, or was weighed and left out. Read the entry before
@@ -77,9 +80,14 @@ def fits(info, identity, legality):
     return ""
 
 
-def line(info, count, where, brief):
-    """A card on one line, and under it the whole rules text unless `brief`. `where`: price and place, or ""."""
+def line(info, count, where, brief, compact=False):
+    """A card on one line, and under it the whole rules text unless `brief`. `where`: price and place, or "".
+
+    `compact`: name, cost, size and text on one line, with reminder text (the brackets) left out."""
     cost = info.get("mana_cost") or ""
+    if compact:
+        text = " / ".join(x.strip() for x in re.sub(r" ?\([^)]*\)", "", info.get("oracle_text") or "").split("\n") if x.strip())
+        return f"{info['name']} {cost}" + (f" {info['stats']}" if info.get("stats") else "") + (f": {text}" if text else "")
     head = (f"{count}  {info['name']}  {cost}  ·  {info.get('type_line', '')}"
             + (f"  ·  {info['stats']}" if info.get("stats") else "") + (f"  ·  {where}" if where else ""))
     if brief:
@@ -115,7 +123,8 @@ def candidates(rows, cards, boxes, full, identity, legality, listed, args, deck=
         if args.exact and set(info.get("color_identity") or []) != set(identity or []):
             continue
         type_line, text = info.get("type_line", ""), info.get("oracle_text") or ""
-        if any(t.lower() not in type_line.lower() for t in args.type or []):
+        front = type_line.split("//")[0] if args.any else type_line     # to buy a planeswalker, its front face is one
+        if any(t.lower() not in front.lower() for t in args.type or []):
             continue
         if args.text and not re.search(args.text, text, re.I) or args.name and not re.search(args.name, info["name"], re.I):
             continue
@@ -130,7 +139,10 @@ def candidates(rows, cards, boxes, full, identity, legality, listed, args, deck=
         if before:
             where += f"  ·  {deck.title}: {before}"
         rank = (info.get("eur") if info.get("eur") is not None else 1e9) if args.any else mv
-        out.append((section(type_line), rank, info["name"], line(info, sum(spots.values()) or "–", where, args.brief)))
+        shown = line(info, sum(spots.values()) or "–", where, args.brief, args.compact)
+        if args.compact and args.any:              # what it costs is the point of looking through every card
+            shown = f"{price(info)}{'' if not spots else ' (owned)'}  {shown}"
+        out.append((section(type_line), rank, info["name"], shown))
     order = {s: i for i, s in enumerate(SECTIONS + ["Other"])}
     if args.any:                                   # the cheapest first, whatever the type
         return sorted(out, key=lambda x: (x[1], x[2]))
@@ -166,7 +178,7 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
     listed = deck.needs()[0] if deck and not own_list else {}
     log = deck.path.read_text() if deck and not own_list else ""
     fetch_cards([n for _, n in names], cards)
-    free, barred, buy, second = [], [], [], []          # buy, second: [(copies, name, price each)]
+    free, barred, buy, second, have = [], [], [], [], 0     # buy, second: [(copies, name, price each)]
     if deck or identity is not None:
         colours = (''.join(sorted(identity, key='WUBRG'.index)) or 'colourless') if identity is not None else "any colours"
         print(f"Against {deck.title} ({deck.format_name}, {colours}):\n" if deck else
@@ -186,13 +198,14 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
             if r["Location"] == inventory.LOOSE:
                 loose += r["Count"]
                 spots["loose: " + storage.where(r, boxes, full)] += r["Count"]
-            elif not (own_list and deck and r["Location"] == deck.title):
-                spots[f"in the {r['Location']} box"] += r["Count"]
+            elif not (own_list and deck and r["Location"] == deck.title) and not is_basic_name(info["name"]):
+                spots[f"in the {r['Location']} box"] += r["Count"]       # every deck has basics: only the loose ones matter
         each = info.get("eur")
         cost = f"€{each:.2f} ({info.get('eur_set')})" if each is not None else "no price on Scryfall"
         where = "; ".join(f"{s} ×{n}" if n > 1 else s for s, n in spots.items())
         label = f"{q} {info['name']}" if q > 1 else info["name"]
         short = max(0, q - loose)
+        have += 0 if any(notes) else q - short
         if any(notes):
             mark, text = "⊘", where or f"not owned, cheapest {cost}"      # whoever owns it, this deck can't take it
             barred.append(info["name"])
@@ -200,7 +213,7 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
             mark, text = "✓", where
             free.append(info["name"])
         elif loose:                                    # some of the copies wanted are loose, not all
-            mark, text = "€", f"only {loose} of {q} loose ({where}); {short} more at {cost} each"
+            mark, text = "€", f"{loose} of {q} {where}; {short} more at {cost} each"
             buy.append((short, info["name"], each))
         elif spots:                                    # owned, but every copy is in a deck: a card is in one place
             mark, text = "✗", f"{where}, so another copy costs {cost}"
@@ -214,7 +227,7 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
 
     def total(lines):
         return sum(n * (p or 0) for n, _, p in lines)
-    print(f"\n✓ loose, free to use: {len(free)}   € to buy: {sum(n for n, _, _ in buy)} cards, about €{total(buy):.2f}   "
+    print(f"\n✓ loose, free to use: {have} cards   € to buy: {sum(n for n, _, _ in buy)} cards, about €{total(buy):.2f}   "
           f"✗ only in another deck's box: {len(second)}"
           + (f", second copies about €{total(second):.2f}" if second else "")
           + (f"   ⊘ can't go in: {len(barred)}" if barred else ""))
@@ -224,7 +237,7 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
         print("Prices are Scryfall's cheapest printing (Cardmarket trend), without shipping; an odd printing can be far off: "
               "check the basket.")
     if wants and (buy or second):
-        print("\nTo buy, as Cardmarket's Wants › Add deck list takes it:")
+        print("\nTo buy, one card a line as a shop's wish list or deck import takes it:")
         print("\n".join(f"{n} {name}" for n, name, _ in buy))
         if second:
             print("Second copies, if the other decks keep theirs:")
@@ -250,6 +263,7 @@ def main():
     ap.add_argument("--mv-min", type=float)
     ap.add_argument("--everywhere", action="store_true")
     ap.add_argument("--brief", action="store_true")
+    ap.add_argument("--compact", action="store_true")
     ap.add_argument("--max-age-days", type=float, default=7)
     args = ap.parse_args()
 

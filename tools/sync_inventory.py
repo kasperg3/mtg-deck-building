@@ -4,6 +4,10 @@
 Usage:
     python3 tools/sync_inventory.py              # after a deck list changed
     python3 tools/sync_inventory.py --dry-run    # show the moves, write nothing
+
+After the moves it prints what to do on the table: which copies (set and
+number) to take from which box and divider for which deck, and which to file
+back. For a new deck that is the whole list of cards to pull.
     python3 tools/sync_inventory.py --rename "Old Name" "New Name"    # a deck was renamed
     python3 tools/sync_inventory.py --rename "Old Name" Loose         # a deck was taken apart
 
@@ -30,6 +34,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
 from decks import all_decks  # noqa: E402
 
+FIELDS = ("Name", "Set", "Number", "Source", "Acquired", "Notes")
+
+
+def spread(rows):
+    """{(the fields that say which copy it is): {location: copies}}"""
+    out = {}
+    for r in rows:
+        out.setdefault(tuple(r[f] for f in FIELDS), Counter())[r["Location"]] += r["Count"]
+    return out
+
+
+def on_the_table(before, after):
+    """Lines for the hands: which copies leave which box and divider for a deck's box, and which go back behind one."""
+    import printings
+    import storage
+    boxes, _ = storage.load()
+    index = printings.load_index()
+    pulls, files = {}, {}                      # {(deck, place): [(sort key, line)]}
+    for which, now in after.items():
+        was = before.get(which, Counter())
+        row = dict(zip(FIELDS, which), Location=inventory.LOOSE, Count=1)
+        place = storage.where(row, boxes, index)
+        order = storage.slot(row, boxes, index)[1] or ()
+        printing = " ".join(x for x in (row["Set"], row["Number"]) if x)
+        note = f"   [{row['Notes'][:60]}]" if row["Notes"] else ""
+        for deck in set(was) | set(now):
+            n = now[deck] - was[deck]
+            if deck == inventory.LOOSE or not n:
+                continue
+            (pulls if n > 0 else files).setdefault((deck, place), []).append(
+                (order, f"    {abs(n):>2}  {printing:<10} {row['Name']}{note}"))
+    lines = []
+    for what, verb in ((pulls, "Take for the {} box from"), (files, "File from the {} box behind")):
+        for (deck, place), cards in sorted(what.items()):
+            lines.append(f"  {verb.format(deck)} {place}:")
+            lines += [text for _, text in sorted(cards, key=lambda c: (c[0], c[1]))]
+    return lines
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -53,7 +95,9 @@ def main():
         sys.exit(f"inventory.csv has copies in {', '.join(repr(b) for b in bad)}, which is neither Loose nor a deck "
                  f"({', '.join(d.title for d in decks)}). Fix the Location column first.")
 
+    before = spread(rows)
     moves = inventory.settle(rows, decks)
+    table = on_the_table(before, spread(rows)) if moves else []
     if not args.dry_run:
         rows = inventory.save(rows, decks)
 
@@ -66,6 +110,9 @@ def main():
         print(f"{'would move' if args.dry_run else 'moved'} {n} from {src} to {dst}: {shown}")
     if not moves:
         print("nothing to move: the locations already match the lists")
+    if table:
+        print("\nOn the table (a card whose note says it is still in the post goes into the box when it arrives):")
+        print("\n".join(table) + "\n")
 
     by_loc = Counter()
     for r in rows:

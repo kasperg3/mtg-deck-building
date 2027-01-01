@@ -51,7 +51,8 @@ file in the scratchpad, not in the repo.
   `python3 tools/printings.py` alone lists every row not pinned to one
   printing.
 - **Singles bought for a deck:** before adding them, run
-  `python3 tools/pool.py --cards "A" "B" … --deck "<Deck>"`. A ⊘ line is a
+  `python3 tools/pool.py --cards "A" "B" … --deck "<Deck>"` (for a deck
+  that is still a draft, the draft file's path). A ⊘ line is a
   card that deck can't play (banned in its format, outside its colours,
   already on its list). Add it anyway, it is owned, and tell the user.
 - `--notes` puts the same note on every row of the run. A note for one card

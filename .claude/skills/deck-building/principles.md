@@ -162,8 +162,9 @@ skew to famous cards that don't fit the curve, the budget or the collection.
 
 `python3 tools/pool.py "<Deck>"` lists the loose cards the deck could play
 (in its colours, legal, not on its list) with their whole rules text, price
-and place. The full pool is long (about 60 KB for two colours): start with
-`--brief`, or go straight to a role:
+and place. The full pool is long (about 60 KB for two colours): read it once
+with `--compact` (name, cost, rules text: about half that), or go straight
+to a role:
 
 - evasion: `--type creature --text "flying|can't be blocked|menace|trample"`
 - counters: `--text '\+1/\+1 counter|proliferate'`
@@ -188,7 +189,8 @@ deck so every result is playable.
 - **Each query is worded like the rules text of a card that would do the
   job**: `"Creatures you control with +1/+1 counters on them can't be
   blocked."`, not "evasion for my counter deck".
-- **Two queries is usually right, four only for a broad need.** Every extra
+- **Two queries is usually right, four only for a broad need** (the tool's
+  own description suggests 2–4; in this repo fewer has worked better). Every extra
   query dilutes the others: a fourth, looser query ("Creatures you control
   have vigilance.") has filled the results with its own matches, and an
   exact-text query has missed its own card among three siblings. For one

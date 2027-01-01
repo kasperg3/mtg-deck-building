@@ -180,12 +180,14 @@ when its cards are in the inventory.
    a sentence, and whether it is built only from the collection or with a
    budget. When the user leaves the build-around card to you, look first and
    propose: what the loose pile is good at (`python3 tools/pool.py
-   --identity RG --format oathbreaker --brief`, then full text per type),
-   and the candidates for the command zone
+   --identity RG --format oathbreaker --compact` is the whole pile as name,
+   cost and rules text, about 35 KB for two colours; read it once and note
+   the themes), and the candidates for the command zone
    (`python3 tools/pool.py --any --identity RG --exact --format oathbreaker
-   --type planeswalker` lists every one there is with its price; drop
-   `--exact` for a card of fewer colours, which makes the whole deck those
-   colours). Read the two or three best with `get_card`.
+   --type planeswalker` lists every one there is with its text and price;
+   drop `--exact` for a card of fewer colours, which makes the whole deck
+   those colours). `get_card` for the one you pick: its rulings and its
+   `legality:` block.
    - The format's rules: `python3 tools/decks.py --formats`. In Oathbreaker
      the Oathbreaker is a planeswalker and sets the colour identity, and the
      Signature Spell is an instant or sorcery inside it that can only be
@@ -194,7 +196,9 @@ when its cards are in the inventory.
 2. **Build to the table above**: lands first (count and colours), then the
    plan's enablers, payoffs and finishers, then interaction and card draw.
    Collection first, then search for the gaps, as in **Find candidates**.
-   Cards in another deck's box stay there unless the user says otherwise.
+   Cards in another deck's box stay there: a card the plan wants that is
+   only there (✗) is a second copy to buy, priced as such, with "or move it
+   from <Deck>" offered as the cheaper choice for the user to make.
    **Basic lands are counted like any card**: the deck needs loose ones, and
    a green deck with two loose Forests needs eight more.
 3. **Write the draft** as a deck file in the scratchpad, in this shape (the
@@ -236,8 +240,9 @@ when its cards are in the inventory.
    python3 tools/pool.py --cards --deck <scratchpad>/draft.md    # every card: loose, in another deck, to buy; the totals
    ```
 
-   and `get_deck` on `deck_stats.py <draft> --list` for roles. Quote section
-   counts and prices from these outputs.
+   Quote section counts, card counts and prices from these outputs. The
+   `--cards` totals count cards: "✓ 45 cards" of a 60-card list is 45 from
+   the loose pile.
 5. **Propose it**: the list by section with ✓ / ✗ / € marks, how it plays
    (engine, finishers and routes, the board it wants), how it stands against
    the table, what it costs in total (cards to buy **and** second copies;
@@ -245,15 +250,23 @@ when its cards are in the inventory.
    of, and where the owned cards are. Every choice you made for the user is
    listed as a question they can overturn.
 6. **When the user says buy:** give them the list (`pool.py --cards --deck
-   <draft> --wants` prints it in the form Cardmarket's Wants list takes).
-   Writing it to a file is only on request. When they have ordered, add the
-   cards (`tools/add_cards.py`, the **collection** skill).
-7. **When every card is in the inventory:** copy the draft to
-   `decks/<slug>.md`, then `python3 tools/sync_inventory.py` (the loose
-   copies move into the new box), `python3 tools/tokens.py`,
-   `python3 tools/check_inventory.py`, add the deck to the table in
-   `README.md`, commit. The user's pull list is the `pool.py --cards --deck
-   <draft>` output from before the sync: each card with its box and divider.
+   <draft> --wants` prints it one card a line, as a shop's wish list or
+   deck import takes it). Writing it to a file is only on request.
+7. **When they have ordered:** add the cards (`tools/add_cards.py`, the
+   **collection** skill; its `pool.py --cards … --deck` check takes the
+   draft's path) and commit that on its own: `Inventory: …`.
+8. **When every card is in the inventory:**
+   - bring the draft up to date (`Status`: assembled or what is still in
+     the post; the changelog's first entry) and copy it to
+     `decks/<slug>.md`. The name is the user's; when they gave none, pick a
+     short one and say it is a placeholder;
+   - `python3 tools/sync_inventory.py`: the loose copies move into the new
+     box, and it prints the **pull list**: every copy to take, by box and
+     divider, with set and number;
+   - `python3 tools/tokens.py decks/<slug>.md`, then
+     `python3 tools/check_inventory.py`;
+   - add the deck to the table in `README.md` and to *State of the decks*
+     in `CLAUDE.md`; commit: `<Deck>: new <format> deck around <card>`.
 
 ## Renaming or removing a deck
 

@@ -218,7 +218,8 @@ def main():
         stale += new != old
         if new != old and not args.check:
             path.write_text(new)
-        print(f"{path.relative_to(ROOT)}: {len(tokens)} new token(s), {state}")
+        print(f"{path.relative_to(ROOT)}: Tokens section {state}, "
+              + (f"{len(tokens)} token(s) the precon didn't come with" if has_precon(path) else f"{len(tokens)} token(s)"))
         for t, makers in tokens:
             print(f"  {t['name']}, {describe(t)} — {'; '.join(makers)}")
     if args.check and stale:
