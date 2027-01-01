@@ -488,6 +488,9 @@ comparison. Whenever you change a deck file, in the same commit:
    shown next to whatever precon card its card ends up replacing.
 2. If a swap in the picked direction was recommended but isn't bought or
    applied yet, mark it `"pending": true` instead of leaving it looking done.
+   A `deck_changes` entry takes `"pending": true` too: a swap that is decided
+   but not made (the deck file still has the old card). The deck page shows it
+   as Planned, and the verifier checks that it fits the deck as it is.
 3. Keep `played_deck` pointing at `decks/<deck>.md`.
    Run `python3 tools/tokens.py` so the deck file's `## Tokens` section (shown
    under the decklist on the deck page) matches the new list.

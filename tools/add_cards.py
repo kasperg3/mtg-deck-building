@@ -118,8 +118,8 @@ def rows_for(lines, index, source, acquired, notes=""):
             problems.append(f"line {no}: no card is called '{name}'"
                             + (f" (did you mean {', '.join(names[c] for c in close)}?)" if close else ""))
             continue
-        if key(name) in names and key(names[key(name)]) == key(name):
-            row["Name"] = names[key(name)]                # Scryfall's spelling and capitals
+        if key(name) in names:
+            row["Name"] = names[key(name)]                # Scryfall's spelling, and both faces of a two-faced card
         print_, status, others = printings.resolve(row, index)
         if status == printings.NOT_IN_SET:
             sets = sorted({p["set"] for p in entry["prints"] if p["paper"]})

@@ -133,9 +133,11 @@ def main():
     swaps = core + [s for d in spec["directions"] for s in d["swaps"]]
     b3 = spec.get("bracket3") or {}
     b3_swaps = b3.get("swaps", []) + b3.get("premium", [])
-    changes = spec.get("deck_changes") or []
+    every_change = spec.get("deck_changes") or []
+    changes = [c for c in every_change if not c.get("pending")]      # the ones that are in the deck
+    planned_changes = [c for c in every_change if c.get("pending")]  # recorded, not in the deck yet
     played = parse_deck(ROOT / spec["played_deck"])[1] if spec.get("played_deck") else None
-    extra = b3_swaps + changes
+    extra = b3_swaps + every_change
     oracle = load_oracle([s["in"] for s in swaps + extra] + [s["out"] for s in swaps + extra]
                          + commanders + [n for _, n in cards] + [n for _, n in played or []],
                          offline=args.offline, legality=legality)
@@ -368,6 +370,12 @@ def main():
                          "Add the swap to \"deck_changes\" (or mark an unbought swap \"pending\").")
         dependencies("deck change", changes, have)
         multipliers("deck change", changes, have)
+        if planned_changes:          # a planned change must fit the deck as it is: its cut is there, its card isn't
+            after = dict(have)
+            for c in planned_changes:
+                swap(after, c, "planned deck change")
+            dependencies("planned deck change", planned_changes, have)
+            multipliers("planned deck change", planned_changes, have)
         played_a = assess(have)
         bracket_report(spec["played_deck"] + (f" (declared bracket {declared})" if declared else ""),
                        played_a, declared, fail=True)

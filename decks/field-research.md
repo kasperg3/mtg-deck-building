@@ -17,6 +17,7 @@
 ## Creatures (24)
 1 Guiding Hydra
 1 Conclave Mentor
+1 Jennifer Walters // The Sensational She-Hulk
 1 Deanna Troi, Psychic Counsel
 1 Luminarch Aspirant
 1 Merfolk Skydiver
@@ -37,25 +38,24 @@
 1 Tireless Tracker
 1 Ezuri, Stalker of Spheres
 1 Herald of Secret Streams
-1 Phlox, Unorthodox Doctor
 1 Tekuthal, Inquiry Dominus
 
-## Instants (5)
+## Instants (4)
 1 Counterspell
 1 Feat of Resistance
 1 Beast Within
 1 Generous Gift
-1 Settle the Wreckage
 
 ## Sorceries (2)
 1 Pym Particles
 1 Cultivate
 
-## Enchantments (4)
+## Enchantments (5)
 1 Simic Ascendancy
 1 Web Up
 1 Felidar Retreat
 1 Loading Zone
+1 Primal Vigor
 
 ## Lands (23)
 1 Adarkar Wastes
@@ -85,3 +85,4 @@ Tokens this deck makes:
 ## Changelog
 - 2026-12-31 — First list: 60 cards around Tamiyo, Field Researcher. Bought for it: Tamiyo, Kiora of Salt and Sand, Merfolk Skydiver, Pollenbright Druid, Good-Fortune Unicorn, Metastatic Evangel, Guildpact Informant and Flux Channeler. The other 52 come from the loose pile and from cards the three Bant and Sultai Commander decks also list, which stay in those decks' boxes until this one is assembled.
 - 2026-12-31 — Assembled: the 25 shared cards moved here from the Counter Blitz, Landing Party and Mutant Menace boxes (`python3 tools/sync_inventory.py --assemble "Field Research"`).
+- 2027-01-01 — +Jennifer Walters / −Phlox, Unorthodox Doctor (a second "your opponents can't cast spells during your turn" next to Kutzil, for two mana; Phlox was a four-mana copy of the card draw Ray Fillet, Kutzil and Tamiyo already give). +Primal Vigor / −Settle the Wreckage (doubles every +1/+1 counter, four times with Loading Zone, which gets Simic Ascendancy to twenty fast; it doubles the opponents' counters and tokens too, and is the deck's only five-mana card). Both from the Marvel packs scanned 2026-12-11.

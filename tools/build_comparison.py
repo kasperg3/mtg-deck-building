@@ -363,7 +363,7 @@ def main():
         # The package is checked against the deck as it was when it was applied or declined:
         # undo the deck_changes made after that date, newest first.
         since = b3.get("applied") or b3.get("declined")
-        later = [c for c in spec.get("deck_changes", []) if since and c["date"] > since]
+        later = [c for c in spec.get("deck_changes", []) if since and c["date"] > since and not c.get("pending")]
         base, probs_later = apply_swaps(played, [{"in": c["out"], "out": c["in"]} for c in reversed(later)])
         problems += [f"{b3['name']} (undoing later changes): {p}" for p in probs_later]
         if b3.get("applied"):   # the package is in the deck: undo it to get the deck before

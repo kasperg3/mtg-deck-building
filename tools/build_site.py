@@ -920,7 +920,7 @@ def upgrade_phases(spec):
         dates = sorted({c["date"] for c in cs if c.get("date")})
         span = (dates[0] if len(dates) == 1 else f"{dates[0]} → {dates[-1]}") if dates else None
         return {"key": key_, "kicker": "After playing it", "name": "Later changes", "date": span,
-                "text": "", "swaps": [dict(c) for c in cs]}
+                "text": "", "swaps": [dict(c, planned=bool(c.get("pending"))) for c in cs]}
 
     early = [c for c in changes if not b3_date or (c.get("date") or "") <= b3_date]
     late = [c for c in changes if b3_date and (c.get("date") or "") > b3_date]
@@ -1027,8 +1027,9 @@ def history_html(phases, deck, cards):
     entries = []
     for ph in phases:
         if ph["key"] in ("later", "review"):
-            for date in sorted({s.get("date") or "" for s in ph["swaps"]}):
-                entries.append({"date": date, "msg": "Deck changes", "swaps": [s for s in ph["swaps"] if (s.get("date") or "") == date]})
+            for date, plan in sorted({(s.get("date") or "", bool(s.get("planned"))) for s in ph["swaps"]}):
+                entries.append({"date": date, "msg": "Planned changes" if plan else "Deck changes", "planned": plan,
+                                "swaps": [s for s in ph["swaps"] if (s.get("date") or "", bool(s.get("planned"))) == (date, plan)]})
         else:
             entries.append({"date": ph.get("date") or "", "msg": ph["name"], "swaps": ph["swaps"],
                             "planned": ph.get("planned"), "cost": True})

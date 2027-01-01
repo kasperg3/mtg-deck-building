@@ -489,6 +489,22 @@
       "in": "Biomass Mutation",
       "out": "Rampant Rejuvenator",
       "why": "An instant that makes your creatures X/X, with counters on top, as a team finisher. Rampant Rejuvenator only ramps when it dies, and the deck has no sacrifice outlets. From the loose pile."
+    },
+    {
+      "date": "2027-01-01",
+      "in": "Primal Vigor",
+      "out": "Sunscorch Regent",
+      "pending": true,
+      "owned": true,
+      "why": "Doubles every +1/+1 counter the deck places, and 23 of its cards place them; with Loading Zone out a counter becomes four. It doubles the opponents' counters and tokens too. Sunscorch Regent costs the same five mana and only grows itself. The one copy is in the Field Research box, so this is planned until the deck is assembled. From the Marvel packs scanned 2026-12-11."
+    },
+    {
+      "date": "2027-01-01",
+      "in": "Jennifer Walters // The Sensational She-Hulk",
+      "out": "Scholar of New Horizons",
+      "pending": true,
+      "owned": true,
+      "why": "Your opponents can't cast spells during your turn, for two mana: a second Kutzil, so the attack with counter-laden creatures can't be answered with removal or a fog. Later she becomes a 6/6 with reach and trample. Scholar of New Horizons only ramps when an opponent has more lands, and otherwise spends a counter to fetch a Plains to hand. The one copy is in the Field Research box, so this is planned until the deck is assembled. From the Marvel packs scanned 2026-12-11."
     }
   ],
   "bracket3": {
