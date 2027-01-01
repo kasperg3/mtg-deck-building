@@ -433,8 +433,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 2,Attercop,HOB,116,Loose,Bulk,2026-11-11,
 2,Automated Warfare System,TRK,93,Loose,Bulk,2026-11-30,
 1,Avengers Assemble!,MSH,297,Loose,Bulk,2026-11-11,
-1,Avengers Hangar,MSH,259,Field Research,Bulk,2026-11-11,
-1,Avengers Hangar,MSH,259,Loose,Bulk,2026-11-11,
+2,Avengers Hangar,MSH,259,Loose,Bulk,2026-11-11,
 1,Avengers Tower,MSH,452,Loose,Bulk,2026-11-11,surge foil
 1,Bard the Bowman,HOB,145,Loose,Bulk,2026-11-11,
 1,Battle-Scarred Survivalist,TRK,95,Loose,Bulk,2026-11-30,
@@ -695,7 +694,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Punishing Punch,MSH,180,Loose,Bulk,2026-11-11,
 1,Pure Energy,TRK,31,Loose,Bulk,2026-11-30,
 1,Pym Particles,MSH,70,Field Research,Bulk,2026-11-11,
-1,Pym Technologies,MSH,271,Field Research,Bulk,2026-11-11,
+1,Pym Technologies,MSH,271,Loose,Bulk,2026-11-11,
 1,Qo'noS,TRK,291,Loose,Bulk,2026-11-30,
 1,Quarrel,HOB,135,Loose,Bulk,2026-11-11,
 1,"Quicksilver, Brash Blur",MSH,148,Loose,Bulk,2026-11-11,
@@ -912,7 +911,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Metastatic Evangel,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Guildpact Informant,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Flux Channeler,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
-1,Birnin Zana Plaza,MSH,262,Field Research,Bulk,2026-12-11,foil
+1,Birnin Zana Plaza,MSH,262,Loose,Bulk,2026-12-11,foil
 1,Blazing Crescendo,MSH,125,Loose,Bulk,2026-12-11,foil
 1,Common Crook,MSC,792,Loose,Bulk,2026-12-11,
 1,Flying Drone,MSC,621,Loose,Bulk,2026-12-11,
@@ -926,3 +925,6 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Scientist Supreme of A.I.M.,MSH,225,Loose,Bulk,2026-12-11,
 1,Spider-UK,SPM,17,Loose,Bulk,2026-12-11,
 1,The Ruinous Wrecking Crew,MSH,422,Loose,Bulk,2026-12-11,foil
+1,Seachrome Coast,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
+1,Botanical Sanctum,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
+1,Razorverge Thicket,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"

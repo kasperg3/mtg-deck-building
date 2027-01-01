@@ -6,7 +6,7 @@
 - **Format:** Oathbreaker · 60 cards
 - **Origin:** Built from the collection (2026-12-31), not a precon
 - **Plan:** Put +1/+1 counters on small evasive creatures, then use Tamiyo's +1 on two of them to draw a card every time they connect. Herald of Secret Streams makes creatures with counters unblockable, and every proliferate grows the team and adds loyalty to Tamiyo. Simic Ascendancy wins on its own at twenty growth counters.
-- **Status:** Assembled 2026-12-31 · all 60 cards are in its box; 25 of them are borrowed from Counter Blitz (16), Landing Party (7) and Mutant Menace (2), which list them too. The eight CardTrader singles and Krosan Verge count as in the box although they may still be in the post
+- **Status:** Assembled 2026-12-31 · all 60 cards are in its box; 25 of them are borrowed from Counter Blitz (16), Landing Party (7) and Mutant Menace (2), which list them too. The eight CardTrader singles, Krosan Verge and the three lands bought 2027-01-01 count as in the box although they may still be in the post
 
 ## Oathbreaker (1)
 1 Tamiyo, Field Researcher
@@ -59,14 +59,14 @@
 
 ## Lands (23)
 1 Adarkar Wastes
-1 Avengers Hangar
-1 Birnin Zana Plaza
+1 Botanical Sanctum
 1 Deserted Beach
 1 Dreamroot Cascade
 1 Karn's Bastion
 1 Krosan Verge
 1 Overgrown Farmland
-1 Pym Technologies
+1 Razorverge Thicket
+1 Seachrome Coast
 1 Yavimaya Coast
 5 Forest
 4 Island
@@ -87,3 +87,4 @@ Tokens this deck makes:
 - 2026-12-31 — Assembled: the 25 shared cards moved here from the Counter Blitz, Landing Party and Mutant Menace boxes (`python3 tools/sync_inventory.py --assemble "Field Research"`).
 - 2027-01-01 — +Jennifer Walters / −Phlox, Unorthodox Doctor (a second "your opponents can't cast spells during your turn" next to Kutzil, for two mana; Phlox was a four-mana copy of the card draw Ray Fillet, Kutzil and Tamiyo already give). +Primal Vigor / −Settle the Wreckage (doubles every +1/+1 counter, four times with Loading Zone, which gets Simic Ascendancy to twenty fast; it doubles the opponents' counters and tokens too, and is the deck's only five-mana card). Both from the Marvel packs scanned 2026-12-11.
 - 2027-01-01 — +Birnin Zana Plaza / −Lake-town (a green-white land for a white-blue one, both entering tapped: green has the most mana symbols in the deck and had nine sources to blue's eleven; now ten each. Lake-town's two counters on a Human are given up. From the Marvel packs scanned 2026-12-11.)
+- 2027-01-01 — +Seachrome Coast / −Avengers Hangar, +Botanical Sanctum / −Pym Technologies, +Razorverge Thicket / −Birnin Zana Plaza (three bought lands that enter untapped with two or fewer other lands, for three that always enter tapped; the colours stay at ten green, ten blue and nine white sources. The 1 life each of the old ones gave is given up; nothing in the deck uses it.)
