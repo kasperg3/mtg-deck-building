@@ -330,15 +330,37 @@ class Storage(unittest.TestCase):
 
     def test_a_pasted_list_becomes_rows_or_mistakes(self):
         lines = add_cards.parse("# pack\n2 low\nHigh (aaa) 300 *F*\n3x Blood Token [TAAA]\n1 Strangr\n1 Stranger (AAA)\n", "AAA")
-        self.assertEqual([l[1:] for l in lines], [(2, "low", "AAA", "", False), (1, "High", "AAA", "300", True),
-                                                 (3, "Blood Token", "TAAA", "", False), (1, "Strangr", "AAA", "", False),
-                                                 (1, "Stranger", "AAA", "", False)])
+        self.assertEqual([(l["count"], l["name"], l["set"], l["number"], l["note"]) for l in lines],
+                         [(2, "low", "AAA", "", ""), (1, "High", "AAA", "300", "foil"), (3, "Blood Token", "TAAA", "", ""),
+                          (1, "Strangr", "AAA", "", ""), (1, "Stranger", "AAA", "", "")])
         rows, problems, _ = add_cards.rows_for(lines, self.index, "Bulk", "2027-01-03")
         self.assertEqual([(r["Count"], r["Name"], r["Set"], r["Number"], r["Notes"]) for r in rows if r["Name"] != "Stranger"],
                          [(2, "Low", "AAA", "", ""), (1, "High", "AAA", "300", "foil"), (3, "Blood Token", "TAAA", "", "")])
         self.assertEqual(len(problems), 2)
         self.assertIn("no card is called 'Strangr' (did you mean Stranger?)", problems[0])
         self.assertIn("AAA has no Stranger; it is printed in ZZZ", problems[1])
+
+
+    def test_a_sorted_export_is_read_as_it_is(self):
+        text = ('"sep=,"\nList Type,List Name,Collection,Format,Board,Quantity,Card Name,Set Code,Set Name,Card Number,Condition,'
+                'Printing,Rarity,Language,Price Bought,Date Bought\n'
+                ',,mtg,,,2,"High",AAA,Alpha,300,NearMint,Surge Foil,rare,en,0.1,2027-01-02\n'
+                ',,mtg,,,1,Low,AAA,Alpha,7,NearMint,Normal,common,en,0.1,2026-12-01\n'
+                'Folder,Singles,mtg,,,1,Low,AAA,Alpha,7,NearMint,Foil,common,en,0.1,2027-01-02\n'
+                ',,pokemon,,,1,Pikachu,BASE,Base,58,NearMint,Normal,common,en,0.1,2027-01-02\n')
+        self.assertTrue(add_cards.is_export(text))
+        self.assertFalse(add_cards.is_export("2 Low\n1 High (AAA) 300\n"))
+        lines = add_cards.parse_export(text)
+        self.assertEqual([(l["count"], l["name"], l["set"], l["number"], l["note"], l["date"], l["folder"]) for l in lines],
+                         [(2, "High", "AAA", "300", "surge foil", "2027-01-02", ""), (1, "Low", "AAA", "7", "", "2026-12-01", ""),
+                          (1, "Low", "AAA", "7", "foil", "2027-01-02", "Singles")])
+        loose = [l for l in lines if not l["folder"]]
+        have = [row(1, "Low", LOOSE, set_="AAA") | {"Acquired": "2026-12-01"}]
+        self.assertEqual(add_cards.days(loose, have, "Bulk"), [("2026-12-01", 1, 1), ("2027-01-02", 2, 0)])
+        rows, problems, _ = add_cards.rows_for([l for l in loose if l["date"] >= "2027-01-01"], self.index, "Bulk", "2099-01-01")
+        self.assertEqual(problems, [])
+        self.assertEqual([(r["Count"], r["Name"], r["Number"], r["Acquired"], r["Notes"]) for r in rows],
+                         [(2, "High", "300", "2027-01-02", "surge foil")])
 
 
 class RealData(unittest.TestCase):
