@@ -4,6 +4,8 @@
       "type": "stdio",
       "command": "uvx",
       "args": [
+        "--with",
+        "tokenizers<1",
         "mtg-search-mcp@latest"
       ],
       "env": {}
