@@ -289,7 +289,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Conclave Mentor,2X2,195,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Yuna's Decision; €0.50; SP; arrived by Dec 27"
 1,"Tekuthal, Inquiry Dominus",EOC,78,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Lulu, Stern Guardian; €2.85; NM; arrived by Dec 27"
 1,Herald of Secret Streams,XLN,59,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Chasm Skulker; €7.46; SP; arrived by Dec 27"
-1,Kami of Whispered Hopes,MOM,196,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Resourceful Defense; €2.85; NM; arrived by Dec 27"
+1,Kami of Whispered Hopes,MOM,196,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Resourceful Defense; €2.85; NM; arrived by Dec 27"
 1,Feat of Resistance,M21,19,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Forgotten Ancient; €0.11; NM; arrived by Dec 27"
 1,"Kutzil, Malamet Exemplar",LCI,304,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Altered Ego; €2.90; showcase, PO; arrived by Dec 27; foil"
 1,Yavimaya Coast,M3C,410,Counter Intelligence,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Overflowing Basin; €0.46; NM; arrived by Dec 27"
@@ -595,7 +595,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Iron Fist, Living Weapon",MSH,138,Loose,Bulk,2026-11-11,
 2,Iron Hills,HOB,185,Loose,Bulk,2026-11-11,
 2,Iron Hills Stalwart,HOB,102,Loose,Bulk,2026-11-11,
-1,Island,TRK,320,Counter Intelligence,Bulk,2026-11-30,foil
+1,Island,TRK,320,Loose,Bulk,2026-11-30,foil
 2,Island,TRK,308,Counter Intelligence,Bulk,2026-11-30,
 2,Island,HOB,195,Counter Intelligence,Bulk,2026-11-11,
 1,Island,HOB,190,Counter Intelligence,Bulk,2026-11-11,
@@ -676,8 +676,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 2,"Picard, Leading by Example",TRK,29,Loose,Bulk,2026-11-30,
 1,Piercing Light,VOW,30,Loose,Bulk,2026-11-15,
 1,Pinecone Strike,HOB,107,Loose,Bulk,2026-11-11,
-2,Plains,TRK,307,Counter Intelligence,Bulk,2026-11-30,
-1,Plains,TRK,307,Loose,Bulk,2026-11-30,
+3,Plains,TRK,307,Counter Intelligence,Bulk,2026-11-30,
 1,Plains,HOB,189,Counter Intelligence,Bulk,2026-11-11,
 4,Plains,HOB,189,Loose,Bulk,2026-11-11,
 2,Plains,HOB,315,Loose,Bulk,2026-11-11,
@@ -778,7 +777,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Tenacious Drone,TRK,133,Loose,Bulk,2026-11-30,
 1,Terrapact Intimidator,EOE,164,Loose,Bulk,2026-11-19,foil
 1,Terrapact Intimidator,EOE,164,Loose,Bulk,2026-11-11,
-1,Test of Conviction,TRK,39,Counter Intelligence,Bulk,2026-11-30,
+1,Test of Conviction,TRK,39,Loose,Bulk,2026-11-30,
 1,Test of Courage,TRK,220,Loose,Bulk,2026-11-30,
 1,The Black Arrow,HOB,171,Loose,Bulk,2026-11-11,
 1,The Master of Lake-town,HOB,77,Mutant Menace,Bulk,2026-11-11,
@@ -843,7 +842,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Wonder Man, Hollywood Hero",MSH,160,Loose,Bulk,2026-11-11,
 2,Wood Elves,HOB,142,Loose,Bulk,2026-11-11,
 1,Woodland Weavemaster,HOB,143,Loose,Bulk,2026-11-11,
-1,Xenobotanist,TRK,224,Counter Intelligence,Bulk,2026-11-30,
+1,Xenobotanist,TRK,224,Loose,Bulk,2026-11-30,
 2,Xindi Surveyors,TRK,225,Loose,Bulk,2026-11-30,
 1,"Zero, Incorporeal Sensate",TRK,258,Loose,Bulk,2026-11-30,
 1,Zombie Token,TVOW,8,Loose,Bulk,2026-11-15,token
@@ -934,10 +933,15 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Cloudfin Raptor,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; MP; CardTrader Zero; set and arrival not recorded yet
 1,"Tomik, Orzhov Lawmage",,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
 1,Spectral Sailor,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
-1,Faerie Vandal,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
+1,Faerie Vandal,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
 1,Tainted Observer,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.17; PL; CardTrader Zero; set and arrival not recorded yet
 1,Triton Shorestalker,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.24; SP; CardTrader Zero; set and arrival not recorded yet
-1,Cold-Eyed Selkie,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.29; NM; CardTrader Zero; set and arrival not recorded yet
+1,Cold-Eyed Selkie,,,Loose,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.29; NM; CardTrader Zero; set and arrival not recorded yet
 1,Slither Blade,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.34; NM; CardTrader Zero; set and arrival not recorded yet
 1,"Edric, Spymaster of Trest",,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €1.79; NM; CardTrader Zero; set and arrival not recorded yet
 1,Abzan Falconer,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (evasion package); €0.25; NM; CardTrader Zero; set and arrival not recorded yet
+1,"Matt Murdock, Justice Seeker",,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (review buys); €0.67; NM; CardTrader Zero; set and arrival not recorded yet
+1,"Teyo, Lightshield Expert",,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (review buys); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
+1,Elusive Krasis,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (review buys); €0.12; SP; CardTrader Zero; set and arrival not recorded yet
+1,Deification,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (review buys); €0.58; SP; CardTrader Zero; set and arrival not recorded yet
+1,Birds of Paradise,,,Counter Intelligence,CardTrader,2027-01-01,for Counter Intelligence (review buys); €7.54; NM; CardTrader Zero; set and arrival not recorded yet
