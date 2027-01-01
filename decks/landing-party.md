@@ -164,4 +164,4 @@ New tokens the swaps need, on top of the ones that came with the precon:
   - +Breeding Pool / −Reliquary Tower
   - +Ni'Var Science Academy / −Temple of the False God
   - +Temporal Anomaly / −Temple of Plenty
-- 2026-12-31 — 7 cards moved to the Field Research box (the Oathbreaker deck lists them too, and there is one copy): Beast Within, Counterspell, Deserted Beach, Dreamroot Cascade, Felidar Retreat, Generous Gift, Overgrown Farmland. The list is unchanged; fetch them back with `python3 tools/check_inventory.py --pull "Landing Party"` before playing this deck.
+- 2026-12-31 — 7 cards moved to the Counter Intelligence box (the Oathbreaker deck lists them too, and there is one copy): Beast Within, Counterspell, Deserted Beach, Dreamroot Cascade, Felidar Retreat, Generous Gift, Overgrown Farmland. The list is unchanged; fetch them back with `python3 tools/check_inventory.py --pull "Landing Party"` before playing this deck.
