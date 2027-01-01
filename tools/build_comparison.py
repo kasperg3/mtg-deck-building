@@ -300,6 +300,10 @@ def main():
 
     spec_path = Path(args.spec)
     spec = json.loads(spec_path.read_text())
+    if spec.get("shelved"):
+        # the upgrade was taken out of the deck again: the later changes and the bracket 3 package were
+        # written against a list that isn't built, so only the directions (against the stock list) are shown
+        spec = {k: v for k, v in spec.items() if k not in ("played_deck", "deck_changes", "bracket3")}
     commanders, stock = parse_deck(ROOT / spec["deck"])
 
     if args.after:

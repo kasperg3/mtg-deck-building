@@ -54,7 +54,7 @@
 
 - Salt Vampire — loose
 - Night's Whisper — loose
-- Mutavault — in the Landing Party box (shared: it stays on that deck's list too)
+- Mutavault — in the Landing Party box, which lists it. A card is in one deck, so this one needs a second copy (not in the total above) or another land
 - 7 Swamp — loose (basic lands divider)
 
 ## Import into Cardmarket

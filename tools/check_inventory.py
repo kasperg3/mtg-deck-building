@@ -1,31 +1,25 @@
 #!/usr/bin/env python3
-"""Static check: the deck lists, the formats' rules and where every copy physically is.
+"""Static check: the deck lists, the formats' rules and where every copy is.
 
 Usage:
-    python3 tools/check_inventory.py                    # check everything, exit 1 on a problem
-    python3 tools/check_inventory.py --pull "<Deck>"    # what to fetch, and from where, to play that deck
-    python3 tools/check_inventory.py --shared           # the cards more decks list than there are copies
-    python3 tools/check_inventory.py --offline          # skip what needs card data (colours, legality)
+    python3 tools/check_inventory.py              # check everything, exit 1 on a problem
+    python3 tools/check_inventory.py --offline    # skip what needs card data (colours, legality)
 
-Decks are lists and may share cards; inventory.csv says where each owned copy
-is (Location: a deck's box or Loose). One row is one place, so a copy can't be
-recorded twice. This fails when the records can't all be true:
+A copy is in one place: inventory.csv's Location is a deck's box or Loose.
+A deck holds the cards on its list and nothing else. This fails when:
 
   * a copy is somewhere that is neither Loose nor a deck;
-  * a copy is in the box of a deck that doesn't list it (or more copies than it lists);
-  * a deck lists a card that is short in its box while a copy lies Loose
-    (both of these: run tools/sync_inventory.py);
-  * a deck lists more copies of a card than are owned anywhere, unless its
-    `Proxies` line names the card;
+  * a copy is in the box of a deck that doesn't list it, or a deck lists a
+    card its box lacks while a copy lies Loose (run tools/sync_inventory.py);
+  * a deck lists a card its box lacks and no copy is Loose: the only copies
+    are in another deck, or none is owned. Cut it from the list, get another
+    copy, or name it in the deck's `Proxies` line;
   * a deck breaks its format's rules (tools/decks.py): size, copies, the
     command zone, and with card data colour identity and legality;
   * a row's Set never had that card, or its Number isn't in that set
     (tools/printings.py): the site would show a printing I don't own;
   * a loose card has no divider to stand behind, or storage.md names one
     thing behind two dividers (tools/storage.py).
-
-A deck whose cards are in another deck's box is not a problem: that is what
-sharing a card looks like. It is reported, with where the cards are.
 """
 
 import argparse
@@ -37,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
 import printings  # noqa: E402
 import storage  # noqa: E402
-from decks import ROOT, all_decks, check_deck, find_deck  # noqa: E402
+from decks import all_decks, check_deck  # noqa: E402
 
 
 def card_index(max_age_days):
@@ -49,8 +43,6 @@ def card_index(max_age_days):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pull", metavar="DECK", help="list what to fetch to play that deck, by where it is")
-    ap.add_argument("--shared", action="store_true", help="list the shared cards and the decks that list them")
     ap.add_argument("--offline", action="store_true", help="don't use card data: skip colour identity and legality")
     ap.add_argument("--max-age-days", type=float, default=7, help="re-download Scryfall bulk data older than this")
     args = ap.parse_args()
@@ -107,64 +99,34 @@ def main():
     storage_errors, storage_notes = storage.check(boxes, rows, index, known_sets)
     errors += storage_errors
 
-    pending = inventory.settle([dict(r) for r in rows], decks)
-    strays = {name: src for _, name, src, dst in pending if dst == inventory.LOOSE}
+    settled = [dict(r) for r in rows]
+    pending = inventory.settle(settled, decks)
+    strays = {name for _, name, _, dst in pending if dst == inventory.LOOSE}
     fix = "run python3 tools/sync_inventory.py"
     lines = []
     for n, name, src, dst in pending:
         if dst == inventory.LOOSE:
-            wanted = [d for _, nm, s, d in pending if nm == name and s == inventory.LOOSE]
-            lines.append(f"{n}x {name} is in the {src} box, but {src} doesn't list it"
-                         + (f" ({wanted[0]} does)" if wanted else "") + f": {fix}")
+            lines.append(f"{n}x {name} is in the {src} box, but {src} doesn't list it: {fix}")
         elif name not in strays:
             lines.append(f"{n}x {name} is loose while {dst} lists it and lacks it: {fix}")
     errors += lines[:12]
     if len(lines) > 12:
         errors.append(f"…and {len(lines) - 12} more moves that tools/sync_inventory.py would make")
 
+    for title, s in inventory.survey(settled, decks).items():       # what no sync can fix
+        for name, short, spots in s["missing"]:
+            errors.append(f"{title}: lists {short}x {name} more than its box holds, and "
+                          + (f"the only cop{'y is' if sum(spots.values()) == 1 else 'ies are'} in {', '.join(sorted(spots))}. "
+                             f"A card is in one deck: cut it from one list or get another copy"
+                             if spots else "none is owned. Buy it, or name it in the deck's Proxies line"))
+
     state = inventory.survey(rows, decks)
-    for d in decks:
-        for name, short in state[d.title]["unowned"]:
-            errors.append(f"{d.title}: lists {short}x {name} more than are owned (buy it, or name it in the "
-                          f"deck's Proxies line)")
-
-    if args.pull:
-        d = find_deck(args.pull, decks)
-        if d is None:
-            sys.exit(f"no deck called '{args.pull}' (have: {', '.join(x.title for x in decks)})")
-        s = state[d.title]
-        by_loc = {}
-        for name, n, loc in inventory.fetch_from(s):
-            by_loc.setdefault(loc, []).append(f"{n} {name}")
-        total = sum(s["need"].values())
-        print(f"{d.title}: {s['here']} of {total} cards are in its box"
-              + ("." if not by_loc else f"; fetch the other {sum(len(v) for v in by_loc.values())}:"))
-        for loc, items in sorted(by_loc.items()):
-            print(f"\nfrom {loc} ({len(items)}):")
-            print("\n".join(f"  {i}" for i in sorted(items, key=lambda x: x.split(" ", 1)[1])))
-        if s["proxies"]:
-            print(f"\nproxies (not owned copies): {', '.join(s['proxies'])}")
-        if by_loc:
-            print(f'\nThen record it: python3 tools/sync_inventory.py --assemble "{d.title}"')
-        return
-
-    sharing = inventory.shared(decks, rows)
-    if args.shared:
-        where = inventory.at(rows)
-        for name, copies, users in sharing:
-            k = name.strip().lower()
-            spots = [f"{loc} {c[k]}" if c[k] > 1 else loc for loc, c in sorted(where.items()) if c.get(k)]
-            print(f"{name}: {copies} cop{'y' if copies == 1 else 'ies'}, in {', '.join(spots) or 'no place'}; "
-                  f"listed by {', '.join(users)}")
-        return
-
     width = max(len(d.title) for d in decks)
     print("Decks")
     for d in decks:
         s = state[d.title]
         total = sum(s["need"].values())
-        bits = [f"{s['here']} in its box" if s["here"] != total or s["proxies"] else "all in its box"]
-        bits += [f"{n} in {loc}" for loc, n in inventory.spread(s).most_common()]
+        bits = ["all in its box" if s["here"] == total else f"{s['here']} in its box"]
         if s["proxies"]:
             bits.append(f"{len(s['proxies'])} prox{'y' if len(s['proxies']) == 1 else 'ies'}")
         print(f"  {d.title:<{width}}  {d.format_name:<12} {d.size:>3} cards  " + " · ".join(bits))
@@ -173,8 +135,6 @@ def main():
         by_loc[r["Location"]] += r["Count"]
     print(f"Inventory: {sum(by_loc.values())} copies · {by_loc.get(inventory.LOOSE, 0)} loose · "
           f"{sum(n for loc, n in by_loc.items() if loc != inventory.LOOSE)} in deck boxes")
-    if sharing:
-        print(f"Shared: {len(sharing)} cards are on more lists than there are copies (--shared lists them)")
     if versions:
         print(f"Printings: {versions[printings.EXACT]} rows match one printing · {versions[printings.REGULAR]} take the regular "
               f"version of their set · {versions[printings.NO_SET]} have no set (python3 tools/printings.py lists them)")
@@ -192,7 +152,7 @@ def main():
         for e in errors:
             print(f"  error: {e}", file=sys.stderr)
         sys.exit(1)
-    print("OK: every copy is in one place, every loose card has a divider, and every list is legal and covered.")
+    print("OK: every deck holds its whole list, every loose card has a divider, and every list is legal.")
 
 
 if __name__ == "__main__":

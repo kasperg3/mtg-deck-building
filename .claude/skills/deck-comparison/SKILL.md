@@ -12,7 +12,7 @@ locally). The page shows card faces for every swap instead of rules text, so
 keep prose short. Once a direction is picked, the website's deck page shows
 only what was chosen; see **Website**.
 
-## Formats, non-precon decks and shared cards
+## Formats, non-precon decks and one copy per deck
 
 The steps below are written for a Commander precon, the usual case. Three
 things can differ, and `tools/decks.py` is where they are defined:
@@ -26,12 +26,17 @@ things can differ, and `tools/decks.py` is where they are defined:
 - **No precon.** A deck without `decks/precon/<deck>.md` was built from the
   collection. Its spec's `deck` is the deck file itself, and there is no stock
   list to compare against.
-- **Shared cards.** Decks are lists; a card may be on several. Before
-  proposing a buy, check `inventory.csv` for a copy in *any* location: a copy
-  in another deck's box can be shared instead of bought. Say so in the swap's
-  `why` when a swap relies on a shared copy, and never move a copy between
-  boxes yourself: `python3 tools/sync_inventory.py --assemble "<Deck>"` is run
-  only when the user says they physically built that deck.
+- **One card, one place.** A copy is in one deck's box or `Loose`
+  (`inventory.csv`, Location), and a deck holds everything on its list. Before
+  proposing a buy, check for a `Loose` copy: mark that swap `"owned": true`. A
+  copy in another deck's box is not available: the swap needs a second copy
+  (a buy), or the other deck cuts the card first, which is the user's call.
+- **Shelved specs.** `"shelved": "<date>"` at the top of a spec means the
+  upgrade was taken out of the deck again: the deck file is the stock list and
+  the cards bought for it are loose. The tools then check and show only the
+  directions; `deck_changes` and `bracket3` stay in the file as a record. To
+  bring an upgrade back, remove the line and re-apply the swaps that are still
+  wanted (the deck file's changelog lists them in order).
 
 ## Every direction is a plan: an engine *and* a way to win
 
@@ -462,12 +467,10 @@ When the user says they bought the cards:
    and writes `decks/<deck>.md` with a changelog entry).
 3. `python3 tools/sync_inventory.py` to update the Location column (the new
    cards move into the deck's box, cut cards become `Loose`). It must report
-   no `warning:` lines. Location is where a copy physically is; decks are
-   lists and may share a card, and sync never takes a shared card out of
-   another deck's box (`--assemble "<Deck>"` does, when the user says they
-   built that deck). Then `python3 tools/check_inventory.py` must pass: it
-   checks every copy is in one sensible place and every deck is legal in its
-   format.
+   no `warning:` lines. A copy is in one place and sync never takes a card
+   out of a deck that lists it, so a warning means two decks list the same
+   single copy. Then `python3 tools/check_inventory.py` must pass: it checks
+   every deck holds its whole list and is legal in its format.
 4. `python3 tools/tokens.py` to rewrite each deck file's `## Tokens` section:
    the tokens the deck now makes that its precon didn't come with.
    `apply_direction.py` does this itself; run it after any swap made by hand.

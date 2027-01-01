@@ -5,80 +5,80 @@
 - **Colour identity:** Blue / Black / Green (Sultai)
 - **Format:** Commander · 100 cards
 - **Game Changers:** 0
-- **Bracket:** 3 (no Game Changers; Mesmeric Orb with The Water Crystal is a strong mill engine, tell the table)
-- **Status:** Owned · upgraded: Counter Engine (2026-10-16) + Bracket 3 package (2026-11-16) + review swaps (2026-11-18) + Bruvac the Grandiloquent (2026-12-16)
+- **Bracket:** 2 (no Game Changers, no combos)
+- **Status:** Owned · stock precon since 2027-01-01. The upgrade (Counter Engine + Bracket 3 package + review swaps) is shelved: its cards are loose or in Counter Intelligence
 
 ## Commander (1)
 1 The Wise Mothman
 
-## Creatures (27)
-1 Ruin Crab
+## Creatures (28)
+1 Cathedral Acolyte
+1 Piper Wright, Publick Reporter
 1 Vexing Radgull
 1 Winding Constrictor
-1 Bruvac the Grandiloquent
-1 Evolution Sage
-1 Evolution Witness
 1 Feral Ghoul
 1 Glowing One
+1 Hancock, Ghoulish Mayor
+1 Harold and Bob, First Numens
 1 Infesting Radroach
-1 Kami of Whispered Hopes
+1 Jason Bright, Glowing Prophet
 1 Rampaging Yao Guai
 1 Raul, Trouble Shooter
 1 Tato Farmer
-1 The Master of Lake-town
+1 Tireless Tracker
+1 Watchful Radstag
 1 Bloatfly Swarm
 1 Corpsejack Menace
 1 Lily Bowen, Raging Grandma
 1 Nightkin Ambusher
-1 Tekuthal, Inquiry Dominus
 1 The Master, Transcendent
+1 Young Deathclaws
 1 Marcus, Mutant Mayor
 1 Mirelurk Queen
-1 Syr Konrad, the Grim
 1 Alpha Deathclaw
 1 Screeching Scorchbeast
 1 Strong, the Brutish Thespian
 1 Agent Frank Horrigan
+1 Lumbering Megasloth
 
-## Instants (11)
-1 Assassin's Trophy
-1 Counterspell
-1 Drown in the Loch
-1 Heartless Act
-1 Beast Within
+## Instants (7)
+1 Biomass Mutation
+1 Contaminated Drink
 1 Inspiring Call
 1 Mutational Advantage
 1 Putrefy
-1 Sultai Charm
 1 Atomize
-1 Psychic Spiral
+1 Radstorm
 
-## Sorceries (6)
+## Sorceries (7)
 1 Farseek
-1 Gaea's Blessing
 1 Nuclear Fallout
 1 Rampant Growth
 1 Cultivate
+1 Harmonize
+1 Casualties of War
 1 Find // Finality
 
-## Artifacts (6)
+## Artifacts (10)
 1 Sol Ring
 1 Arcane Signet
-1 Mesmeric Orb
-1 Mindcrank
+1 Contagion Clasp
+1 Nuka-Nuke Launcher
+1 Power Fist
 1 Talisman of Curiosity
-1 The Water Crystal
+1 Talisman of Dominance
+1 Talisman of Resilience
+1 Strength Bobblehead
+1 Recon Craft Theta
 
-## Enchantments (10)
+## Enchantments (8)
 1 Hardened Scales
-1 Hollowmurk Siege
-1 Simic Ascendancy
 1 Branching Evolution
 1 Fraying Sanity
-1 Binding the Old Gods
 1 Guardian Project
 1 Struggle for Project Purity
 1 Inexorable Tide
+1 Vault 87: Forced Evolution
 1 Vault 12: The Necropolis
 
 ## Lands (39)
@@ -90,29 +90,28 @@
 1 Exotic Orchard
 1 Fetid Pools
 1 Hinterland Harbor
-1 Karn's Bastion
-1 Llanowar Wastes
 1 Mariposa Military Base
 1 Mortuary Mire
 1 Nesting Grounds
 1 Opulent Palace
+1 Overflowing Basin
 1 Path of Ancestry
 1 Sunken Hollow
 1 Tainted Isle
 1 Tainted Wood
+1 Temple of Deceit
 1 Temple of Malady
 1 Temple of Mystery
+1 Temple of the False God
 1 Terramorphic Expanse
-1 Underground River
+1 Viridescent Bog
 1 Woodland Cemetery
-1 Yavimaya Coast
 5 Forest
 5 Island
 5 Swamp
 
 ## Tokens
-New tokens the swaps need, on top of the ones that came with the precon:
-- Beast, 3/3 green creature — Beast Within
+No new tokens: every token this deck makes came with the precon.
 
 ## Changelog
 - 2026-10-16 — Added stock precon list.
@@ -148,4 +147,5 @@ New tokens the swaps need, on top of the ones that came with the precon:
   - +Binding the Old Gods / −Vault 87: Forced Evolution (owned, from the loose pile)
 - 2026-11-18 — +Psychic Spiral / −Talisman of Resilience (bought): a reset for your own library that also mills an opponent for your graveyard's size, and one mana rock fewer for Mesmeric Orb to mill you with.
 - 2026-12-16 — +Bruvac the Grandiloquent / −Talisman of Dominance (bought, from the 2026-11-30 review): opponents mill twice as many cards, so every mill source in the deck doubles, and more nonland cards milled means bigger Mothman triggers and more rad life loss. Talisman of Dominance was one more mana rock for Mesmeric Orb to mill you with.
-- 2026-12-31 — 2 cards moved to the Counter Intelligence box (the Oathbreaker deck lists them too, and there is one copy): Evolution Sage, Simic Ascendancy. The list is unchanged; fetch them back with `python3 tools/check_inventory.py --pull "Mutant Menace"` before playing this deck.
+- 2026-12-31 — 2 cards moved to the Counter Intelligence box (the Oathbreaker deck lists them too, and there is one copy): Evolution Sage, Simic Ascendancy.
+- 2027-01-01 — Back to the stock precon list: every swap above is undone, so that each card is in one place. The precon cards came back from the loose pile; the cards that had replaced them are loose (the bought singles behind the Singles divider) or in the Counter Intelligence box. The swaps and their reasons stay recorded above and in `comparisons/mutant-menace-upgrades.json`, which is marked `shelved`.

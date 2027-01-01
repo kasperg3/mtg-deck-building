@@ -6,54 +6,53 @@
 - **Format:** Commander · 100 cards
 - **Game Changers:** 0
 - **Bracket:** 2 (no Game Changers, no combos)
-- **Status:** Owned · upgraded: Land Engine (2026-11-10, completed 2026-11-15) + review swaps (2026-11-18, 2026-12-11)
+- **Status:** Owned · stock precon since 2027-01-01. The upgrade (Land Engine + review swaps) is shelved: its cards are loose or in Counter Intelligence
 
 ## Commander (1)
 1 Commander Spock
 
-## Creatures (24)
+## Creatures (29)
 1 Lotus Cobra
+1 Satyr Wayfinder
 1 Augur of Autumn
-1 Loot, Exuberant Explorer
-1 Mole Man, Moloid Master
+1 Fleet Captain Christopher Pike
+1 Lieutenant Hikaru Sulu
+1 Lieutenant Nyota Uhura
 1 Scute Swarm
+1 The Guardian of Forever
 1 Tireless Tracker
-1 Wayward Swordtooth
+1 Tribble Cluster
 1 Amanda Grayson, Logic's Link
-1 Captain Kathryn Janeway
 1 Captain Kirk, Boldly Going
 1 Chief Kyle, Transporter Tech
+1 Chief Montgomery Scott
+1 Christine Chapel, Combat Medic
 1 Janice Rand, Essential Aide
-1 Oracle of Mul Daya
 1 Pavel Chekov, First Posting
-1 Starfield Vocalist
+1 Sam Kirk, Xenoanthropologist
+1 Giant Space Amoeba
 1 M'Ress, Crew Coordinator
+1 McCoy, Not a Bricklayer
+1 Syndicate Liquidators
+1 T'Pring, Never Parted
 1 Ancient Greenwarden
+1 Cold-Blooded Crew
 1 Colossal Clone Master
-1 Multani, Yavimaya's Avatar
-1 Rampaging Baloths
 1 Sun Titan
 1 Lt. Arex, Ever-Adapting
-1 World Breaker
 1 Planet Killer
 
-## Instants (14)
+## Instants (8)
 1 Brainstorm
 1 Path to Exile
-1 Swords to Plowshares
-1 Counterspell
 1 Growth Spiral
 1 Heroic Intervention
-1 Joint Exploration
-1 Momentary Blink
+1 Merciful Mandate
 1 Reality Shift
 1 Beast Within
-1 Generous Gift
-1 Krosan Grip
-1 Stroke of Midnight
 1 Temporal Tribulation
 
-## Sorceries (8)
+## Sorceries (9)
 1 Ponder
 1 Farseek
 1 Nature's Lore
@@ -62,30 +61,29 @@
 1 Harmonize
 1 Wrath of God
 1 Austere Command
+1 Echo of Eons
 
-## Artifacts (5)
+## Artifacts (10)
+1 Jefferies Tube
 1 Sol Ring
 1 Arcane Signet
 1 U.S.S. Defiant, Mirror Migrant
+1 S.S. Botany Bay
+1 Starfleet Communicator
 1 Shuttlecraft Galileo
 1 Starship Enterprise
+1 Command Chair
+1 U.S.S. Farragut, Bold Explorer
 
-## Enchantments (8)
+## Enchantments (3)
 1 Exploration
 1 Balance of Terror
-1 Far Traveler
-1 Stable Wormhole
-1 Warp Speed
-1 Celebrate the Mountain-king
-1 Felidar Retreat
 1 Guardian Project
 
 ## Lands (40)
-1 Breeding Pool
 1 Canopy Vista
 1 Command Tower
-1 Deserted Beach
-1 Dreamroot Cascade
+1 Earth, Sector 001
 1 Evolving Wilds
 1 Exotic Orchard
 1 Fabled Passage
@@ -95,12 +93,12 @@
 1 Irrigated Farmland
 1 Mosswort Bridge
 1 Mutavault
-1 Ni'Var Science Academy
-1 Overgrown Farmland
 1 Path of Ancestry
 1 Port Town
 1 Prairie Stream
 1 Rain-Slicked Copse
+1 Reliquary Tower
+1 Risa
 1 Scattered Groves
 1 Sea of Clouds
 1 Seaside Citadel
@@ -109,24 +107,18 @@
 1 Sunpetal Grove
 1 Temple of Enlightenment
 1 Temple of Mystery
-1 Temporal Anomaly
+1 Temple of Plenty
+1 Temple of the False God
 1 Terramorphic Expanse
 1 Tranquil Landscape
 1 Vineglimmer Snarl
+1 Vulcan
 4 Forest
 2 Island
 2 Plains
 
 ## Tokens
-New tokens the swaps need, on top of the ones that came with the precon:
-- Beast, 4/4 green creature — Rampaging Baloths
-- Cat Beast, 2/2 white creature — Felidar Retreat
-- Elephant, 3/3 green creature — Generous Gift
-- Human, 1/1 white creature — Stroke of Midnight
-- Human Soldier, 1/1 white creature — Celebrate the Mountain-king
-- Moloid, 1/1 green Minion creature: "Whenever this token attacks, you may mill a card." — Mole Man, Moloid Master
-- New Planet, Planet land: "{T}: Add one mana of any color." — Stable Wormhole; Temporal Anomaly
-- City's Blessing, marker card, not a token — Wayward Swordtooth
+No new tokens: every token this deck makes came with the precon.
 
 ## Changelog
 - 2026-11-01 — Added stock precon list.
@@ -164,4 +156,5 @@ New tokens the swaps need, on top of the ones that came with the precon:
   - +Breeding Pool / −Reliquary Tower
   - +Ni'Var Science Academy / −Temple of the False God
   - +Temporal Anomaly / −Temple of Plenty
-- 2026-12-31 — 7 cards moved to the Counter Intelligence box (the Oathbreaker deck lists them too, and there is one copy): Beast Within, Counterspell, Deserted Beach, Dreamroot Cascade, Felidar Retreat, Generous Gift, Overgrown Farmland. The list is unchanged; fetch them back with `python3 tools/check_inventory.py --pull "Landing Party"` before playing this deck.
+- 2026-12-31 — 7 cards moved to the Counter Intelligence box (the Oathbreaker deck lists them too, and there is one copy): Beast Within, Counterspell, Deserted Beach, Dreamroot Cascade, Felidar Retreat, Generous Gift, Overgrown Farmland.
+- 2027-01-01 — Back to the stock precon list: every swap above is undone, so that each card is in one place. The precon cards came back from the loose pile; the cards that had replaced them are loose (the bought singles behind the Singles divider) or in the Counter Intelligence box. The swaps and their reasons stay recorded above and in `comparisons/landing-party-upgrades.json`, which is marked `shelved`.

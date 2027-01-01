@@ -26,6 +26,8 @@ Pages:
 
 Only what was chosen is shown: directions that were not picked, declined
 bracket 3 packages and premium options stay in the spec, not on the site.
+A spec marked "shelved" (the upgrade was taken out of the deck again) is not
+shown at all: the deck's page is its list, with a line that says so.
 
 Card data comes from the local Scryfall index (.cache/card-index.json),
 downloaded automatically when missing or older than a week. CI runs this on
@@ -390,10 +392,7 @@ a.tag:hover { color: var(--paper); border-color: var(--paper); }
 .dgroup li.new .cn { color: var(--paper); }
 .mk { font: 500 10.5px/1.8 var(--mono); letter-spacing: .06em; }
 .mk.new { color: var(--in); } .mk.cut { color: var(--plan); text-transform: uppercase; }
-.mk.away { color: var(--muted); cursor: help; } .mks { display: inline-flex; gap: 6px; }
-.legend .away { color: var(--muted); }
 .cmdr .zone { display: inline-flex; align-items: baseline; gap: 8px; }
-.toks.where li { grid-template-columns: 168px minmax(0, 1fr) auto; }
 .dl[data-view="list"] .dcards, .dl[data-view="cards"] .dlist { display: none; }
 .toks { list-style: none; margin: 0; padding: 0; }
 .toks li { display: grid; grid-template-columns: 168px minmax(0, 1fr) minmax(0, 300px); gap: 4px 28px; padding: 11px 0;
@@ -1077,12 +1076,8 @@ def build_deck(d, index):
     leaders = deck.leaders or commanders
     has_precon = deck.precon is not None
     pre_cmd, pre = parse_deck(deck.precon) if has_precon else (commanders, current)
-    where = d["where"]                      # the deck's list against the boxes (inventory.survey)
+    where = d["where"]                      # the deck's list against its box (inventory.survey)
     listed = sum(where["need"].values())
-    spots = inventory.spread(where)         # {location: listed cards that are there, not in this deck's box}
-    fetch = inventory.fetch_from(where)     # [(name, copies, where the copy is)]
-    away = {key(nm): loc for nm, _, loc in reversed(fetch)}
-    lends = d["lends"]                      # {other deck: cards in this box that it lists and lacks}
     cur_c, pre_c = Counter(), Counter()
     for q, n in current:
         cur_c[key(n)] += q
@@ -1123,6 +1118,9 @@ def build_deck(d, index):
                      f'<p>{E(picked.get("plays_like") or "")}</p></div>')
     elif spec:
         direction = '<div class="dir"><div class="lbl">Upgrade</div><div class="d3">Options under review</div></div>'
+    elif d["shelved"]:
+        direction = (f'<div class="dir"><div class="lbl">Upgrade</div><div class="d3">Shelved</div>'
+                     f'<p>The stock precon since {E(d["shelved"])}. The cards of the upgrade are in the bulk list.</p></div>')
     swaps_btn = '<a class="btn" href="#swaps">See the swaps</a>' if pairs or planned else '<a class="btn" href="#decklist">Decklist</a>'
     if brackets_apply:
         br_full = f"Bracket {br}" + (f" · {bracket_name(br)}" if bracket_name(br) else "")
@@ -1133,14 +1131,6 @@ def build_deck(d, index):
             note_bits.append(f"Unintended combo: {E(meta['Unintended combos'])}")
     else:       # a format without brackets: say what its rules are instead
         note_bits = [f"<b>{E(deck.format_name)}</b>" + (f" — {E(fmt.summary())}" if fmt else "")]
-    # where the cards physically are: lists share cards, a copy is in one box
-    partners = {loc for loc in spots if loc != inventory.LOOSE} | set(lends)
-    if spots:
-        note_bits.append(f"<b>{where['here']} of {listed}</b> in its box, " + ", ".join(
-            f"{n} in {E(loc)}" if loc != inventory.LOOSE else f"{n} loose" for loc, n in spots.most_common()))
-    if lends:
-        note_bits.append("Its box holds " + ", ".join(
-            f"{n} card{'s' if n != 1 else ''} {E(t)} also lists" for t, n in lends.most_common()))
     if where["proxies"]:
         note_bits.append(f"Prox{'y' if len(where['proxies']) == 1 else 'ies'}: {E(', '.join(where['proxies']))}")
     zone = {}                               # command zone sections in file order: {"Oathbreaker": [...], ...}
@@ -1155,10 +1145,9 @@ def build_deck(d, index):
     in_box = f'<div><dt>In its box</dt><dd>{where["here"]}<small>of {listed}</small></dd></div>'
     stat2 = (f'<div><dt>New since precon</dt><dd>{added_total}{f"<small>+{len(planned)} planned</small>" if planned else ""}</dd></div>'
              if has_precon else in_box)
-    n_shared = sum(n for loc, n in spots.items() if loc != inventory.LOOSE) + sum(lends.values())
     stat3 = (f'<div><dt>Bracket</dt><dd>{E(br)}{f"<small>{E(bracket_name(br))}</small>" if bracket_name(br) else ""}</dd></div>'
              if brackets_apply else in_box if has_precon else
-             f'<div><dt>Shared</dt><dd>{n_shared}<small>with {len(partners)} deck{"s" if len(partners) != 1 else ""}</small></dd></div>')
+             f'<div><dt>Life</dt><dd>{fmt.life if fmt else "—"}<small>{E(deck.format_name)}</small></dd></div>')
     hero = f"""<section class="dhero">
   <div class="dhero-bg" aria-hidden="true">{duo(art)}</div>
   <div class="wrap dhero-in">
@@ -1292,10 +1281,7 @@ def build_deck(d, index):
             marks.append('<span class="mk cut" title="Planned cut">out</span>')
         elif added:
             marks.append(f'<span class="mk new" title="New since the precon">+{added if q > 1 else ""}</span>')
-        if key(name) in away:
-            loc = away[key(name)]
-            marks.append(f'<span class="mk away" title="{E("Loose, not in the box yet" if loc == inventory.LOOSE else f"The copy is in the {loc} box")}">↗</span>')
-        return marks[0] if len(marks) == 1 else f'<span class="mks">{"".join(marks)}</span>' if marks else ""
+        return "".join(marks)
 
     lists, grids = [], []
     for sec, items in ordered:
@@ -1311,19 +1297,6 @@ def build_deck(d, index):
         grids.append(f'<div class="cgroup"><h4><span>{E(sec)}</span><span>{n}</span></h4><div class="cgrid">{tiles}</div></div>')
     decklist_text = "\n".join([*(f"1 {c}" for c in commanders), *(f"{q} {n}" for q, n in current)]
                               + (["", "SIDEBOARD:", *(f"{q} {n}" for q, n in side)] if side else []))
-    # where the cards that aren't in this deck's box are
-    elsewhere = ""
-    if away:
-        by_loc = {}
-        for nm, q, loc in fetch:
-            by_loc.setdefault(loc, []).append((nm, q))
-        rows_w = "".join(
-            f'<li><span class="tn">{E(loc)}</span><span class="td">'
-            + ", ".join(f"{f'{q} ' if q > 1 else ''}{cards.name(nm)}" for nm, q in sorted(items))
-            + f'</span><span class="tm">{sum(q for _, q in items)} card{"s" if sum(q for _, q in items) != 1 else ""}</span></li>'
-            for loc, items in sorted(by_loc.items(), key=lambda x: (x[0] == inventory.LOOSE, -len(x[1]), x[0])))
-        elsewhere = (f'<div class="ogroup" id="elsewhere"><h3 class="og-h"><span>Not in this deck\'s box · where the copy is</span>'
-                     f'<span>{sum(spots.values())}</span></h3><ul class="toks where">{rows_w}</ul></div>')
     # new tokens: the deck file's Tokens section (written by tools/tokens.py)
     tokens = ""
     if re.search(r"^## Tokens", d["path"].read_text(), re.M):
@@ -1337,8 +1310,7 @@ def build_deck(d, index):
                   f'<span>{len(toks)}</span></h3>'
                   + (f'<ul class="toks">{rows_t}</ul>' if toks else f'<p class="toks-none">{E(tok_none)}</p>') + "</div>")
     legend = '<span class="lbl legend">' + ('<span class="new">+ new since the precon</span>' if has_precon else "") + \
-        ('<span class="cut">out · planned cut</span>' if planned else "") + \
-        ('<span class="away">↗ copy is in another box</span>' if away else "") + "</span>"
+        ('<span class="cut">out · planned cut</span>' if planned else "") + "</span>"
     decklist = f"""<section class="sec" id="decklist"><div class="wrap">
   <div class="sec-h"><span class="no">{num["decklist"]:02d}</span><h2 class="d2">Decklist</h2>
     <p class="aside">The deck as it is now: {total} cards, ready to paste into Moxfield or Archidekt.</p></div>
@@ -1350,7 +1322,6 @@ def build_deck(d, index):
     <div class="dlist">{"".join(lists)}</div>
     <div class="dcards">{"".join(grids)}</div>
   </div>
-  {elsewhere}
   {tokens}
   <textarea id="decklist-text" hidden>{E(decklist_text)}</textarea>
 </div></section>"""
@@ -1657,7 +1628,6 @@ def build_index(decks, inv, index, prints):
     all_precons = all(d["stats"]["precon"] for d in decks)
     title = (f'{word} Precon{"s" if n != 1 else ""}<br>Rebuilt Card<br>By Card' if all_precons
              else f'{word} Deck{"s" if n != 1 else ""}<br>Built Card<br>By Card')
-    n_shared = len({k for d in decks for k in d["shared"]})
     added = sum(d["stats"]["added"] for d in decks)
     guilds = Counter(guild(d["meta"].get("Colour identity")) for d in decks)
     guild_txt = " · ".join(f"{g}{f' ×{c}' if c > 1 else ''}" for g, c in sorted(guilds.items()))
@@ -1674,7 +1644,6 @@ def build_index(decks, inv, index, prints):
           <dt>decks</dt><dd><b>{n}</b> · {E(guild_txt)}</dd>
           <dt>cards</dt><dd><b>{in_decks}</b> on deck lists · <b>{inv["total"]}</b> owned</dd>
           <dt>upgrades</dt><dd><b>{added}</b> new cards since the precons</dd>
-          {f"<dt>shared</dt><dd><b>{n_shared}</b> cards shared between decks</dd>" if n_shared else ""}
           <dt>bulk</dt><dd><b>{inv["loose"]}</b> loose · ≈ €{inv["loose_value"]:.0f}</dd>
           <dt>prices</dt><dd>scryfall · {E(PRICES_AS_OF or "?")}</dd>
         </dl>
@@ -1757,21 +1726,19 @@ def main():
     decks = []
     models = all_decks()
     stock = inventory.load()
-    state = inventory.survey(stock, models)          # each list against where the copies are
-    sharing = inventory.shared(models, stock)        # cards on more lists than there are copies
-    lending = inventory.lends(state)                 # whose box holds a card another deck lists
+    state = inventory.survey(stock, models)          # each list against its box
     for i, deck in enumerate(models, 1):
         path = deck.path
         spec_path = ROOT / "comparisons" / f"{path.stem}-upgrades.json"
-        mine = set(deck.needs()[0])
+        spec = json.loads(spec_path.read_text()) if spec_path.exists() else None
+        # a shelved spec is an upgrade that was taken out again: the deck is shown as the list it is
+        shelved = (spec or {}).get("shelved")
         decks.append({"no": i, "slug": path.stem, "path": path, "title": deck.title, "meta": deck.meta, "deck": deck,
-                      "spec_path": spec_path if spec_path.exists() else None,
-                      "spec": json.loads(spec_path.read_text()) if spec_path.exists() else None,
+                      "spec_path": spec_path if spec and not shelved else None,
+                      "spec": None if shelved else spec, "shelved": shelved,
                       # the cards the deck is built around: its commander, or its Oathbreaker
                       "commanders": deck.leaders or deck.commanders,
-                      "where": state[deck.title], "lends": lending.get(deck.title, Counter()),
-                      "shared": {key(nm): [t for t in users if t != deck.title]
-                                 for nm, _, users in sharing if key(nm) in mine}})
+                      "where": state[deck.title]})
 
     needed = []
     for d in decks:

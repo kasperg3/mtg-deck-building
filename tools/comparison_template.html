@@ -270,6 +270,7 @@
   h += `<header class="head">${cmd && cmd.images[0] ? `<img src="${esc(cmd.images[0].normal)}" alt="${esc(cmd.name)}" data-name="${esc(cmd.name)}">` : ""}
     <div><div class="muted small">${esc(D.deck)} · ${esc(D.date || "")}</div><h1>${esc(D.title)}</h1>
     ${D.summary ? `<p>${esc(D.summary)}</p>` : ""}
+    ${D.shelved ? `<p class="muted small">Shelved ${esc(D.shelved)}: the deck is the stock list again and the cards bought for this are loose. Later changes and the bracket 3 package are left out.</p>` : ""}
     <p class="muted small">Prices: cheapest paper printing on Scryfall (USD from TCGplayer, EUR from Cardmarket), Scryfall bulk data of ${esc(D.prices_as_of || "?")}. Hover a price to see which printing.</p></div></header>`;
 
   h += `<nav class="jump"><a href="#analysis">Stock analysis</a><a href="#compare">Comparison</a>

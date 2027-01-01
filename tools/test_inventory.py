@@ -116,41 +116,37 @@ class Locations(Case):
                 row(97, "Forest", "Alpha"), row(1, "Beta Walker", LOOSE), row(1, "Beta Spell", LOOSE),
                 row(1, "Beta Only", LOOSE), row(60, "Forest", LOOSE)]
 
-    def test_a_shared_card_stays_where_it_is(self):
+    def test_loose_copies_go_where_they_are_listed(self):
         decks, rows = self.two_decks(), self.stock()
         inventory.settle(rows, decks)
-        self.assertEqual(self.where(rows, "Shared Card"), {"Alpha": 1})          # not pulled out of Alpha
-        self.assertEqual(self.where(rows, "Beta Only"), {"Beta": 1})             # loose copies go where they're listed
+        self.assertEqual(self.where(rows, "Beta Only"), {"Beta": 1})
         self.assertEqual(self.where(rows, "Forest"), {"Alpha": 97, "Beta": 56, LOOSE: 4})
-        state = inventory.survey(rows, decks)
-        self.assertEqual(state["Beta"]["away"], [("Shared Card", 1, {"Alpha": 1})])
-        self.assertEqual(state["Beta"]["unowned"], [])
-        self.assertEqual(inventory.shared(decks, rows), [("Shared Card", 1, ["Alpha", "Beta"])])
         self.assertEqual(inventory.settle(rows, decks), [])                      # settled: nothing more to move
 
-    def test_the_total_never_changes(self):
+    def test_one_copy_is_in_one_deck(self):
         decks, rows = self.two_decks(), self.stock()
         before = inventory.owned(rows)
         inventory.settle(rows, decks)
-        inventory.settle(rows, decks, assemble=decks[1])
-        inventory.settle(rows, decks, assemble=decks[0])
-        self.assertEqual(inventory.owned(rows), before)
-
-    def test_assemble_takes_from_the_other_box(self):
-        decks, rows = self.two_decks(), self.stock()
-        inventory.settle(rows, decks)
-        moves = inventory.settle(rows, decks, assemble=decks[1])
-        self.assertEqual(moves, [(1, "Shared Card", "Alpha", "Beta")])
+        self.assertEqual(self.where(rows, "Shared Card"), {"Alpha": 1})          # not taken out of Alpha
         state = inventory.survey(rows, decks)
-        self.assertEqual(state["Alpha"]["away"], [("Shared Card", 1, {"Beta": 1})])
-        self.assertEqual(state["Beta"]["away"], [])
-        self.assertEqual(inventory.lends(state), {"Beta": {"Alpha": 1}})
+        self.assertEqual(state["Alpha"]["missing"], [])
+        self.assertEqual(state["Beta"]["missing"], [("Shared Card", 1, {"Alpha": 1})])
+        self.assertEqual((state["Alpha"]["here"], state["Beta"]["here"]), (100, 59))
+        self.assertEqual(inventory.owned(rows), before)                          # moving never changes the total
 
-    def test_a_second_copy_ends_the_sharing(self):
+    def test_a_second_copy_lets_two_decks_list_a_card(self):
         decks, rows = self.two_decks(), self.stock() + [row(1, "Shared Card", LOOSE, notes="for Beta")]
         inventory.settle(rows, decks)
         self.assertEqual(self.where(rows, "Shared Card"), {"Alpha": 1, "Beta": 1})
-        self.assertEqual(inventory.shared(decks, rows), [])
+        self.assertEqual(inventory.survey(rows, decks)["Beta"]["missing"], [])
+
+    def test_the_precon_copy_stays_when_a_spare_leaves(self):
+        decks = self.two_decks()
+        rows = self.stock() + [row(1, "Alpha Only", "Alpha", source="Shop", set_="ZZZ")]
+        rows[2]["Source"] = "Alpha precon"
+        inventory.settle(rows, decks)
+        self.assertEqual({r["Location"]: r["Source"] for r in rows if r["Name"] == "Alpha Only"},
+                         {"Alpha": "Alpha precon", LOOSE: "Shop"})
 
     def test_a_card_cut_from_a_list_goes_loose(self):
         decks, rows = self.two_decks(), self.stock() + [row(1, "Cut Card", "Alpha")]
@@ -161,11 +157,12 @@ class Locations(Case):
         self.two_decks()
         rows = [r for r in self.stock() if r["Name"] != "Beta Only"]
         decks = all_decks(self.dir)
-        self.assertEqual(inventory.survey(rows, decks)["Beta"]["unowned"], [("Beta Only", 1)])
+        self.assertIn(("Beta Only", 1, {}), inventory.survey(rows, decks)["Beta"]["missing"])
         self.deck("beta", (self.dir / "beta.md").read_text().replace("- **Format:**", "- **Proxies:** Beta Only\n- **Format:**"))
         decks = all_decks(self.dir)
         state = inventory.survey(rows, decks)["Beta"]
-        self.assertEqual((state["unowned"], state["proxies"]), ([], ["Beta Only"]))
+        self.assertNotIn("Beta Only", [m[0] for m in state["missing"]])
+        self.assertEqual(state["proxies"], ["Beta Only"])
 
     def test_unknown_location(self):
         decks = self.two_decks()
@@ -377,6 +374,7 @@ class RealData(unittest.TestCase):
         self.assertEqual(inventory.settle([dict(r) for r in rows], decks), [])
         for d in decks:
             self.assertEqual(check_deck(d), [], d.title)
+            self.assertEqual(inventory.survey(rows, decks)[d.title]["missing"], [], d.title)   # a card is in one deck
 
 
 if __name__ == "__main__":
