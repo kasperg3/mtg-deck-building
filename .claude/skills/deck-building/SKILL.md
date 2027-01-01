@@ -57,12 +57,16 @@ python3 tools/deck_stats.py "<Deck>" --cards   # every card with its whole rules
   read the matches before quoting a number.
 - Read the deck file's header (`Plan`, `Status`, `Bracket`) and its
   **Changelog**: what was tried, what the user brought back, and why.
-- `mcp__mtg-search__get_deck` with the text `deck_stats.py "<Deck>" --list`
-  prints and the deck's `format` gives a role for every card. The roles are
-  fine-grained (`repeatable-pure-draw`, `gives-hexproof`, `hatebear`): map
-  them onto the table below yourself, and there is no finisher role, so
-  count finishers by the rule in `principles.md`. It doesn't check deck size
-  or copies for Oathbreaker; `deck_stats.py` does.
+- Optional, for a 100-card deck's category counts: `mcp__mtg-search__get_deck`
+  with the text `deck_stats.py "<Deck>" --list` prints and the deck's
+  `format` gives a role for every card. The roles are fine-grained
+  (`repeatable-pure-draw`, `gives-hexproof`, `hatebear`): map them onto the
+  table below yourself, and there is no finisher role. For a 60-card deck
+  you have read with `--cards` it adds little. It doesn't check deck size or
+  copies for Oathbreaker; `deck_stats.py` does.
+- No tool counts finishers, protection or card draw for you. Count them from
+  the `--cards` text by the rules in `principles.md`, and **name the cards
+  you counted** so the user can check the number.
 - A Commander deck: `python3 tools/brackets.py decks/<deck>.md` for its
   bracket, Game Changers and combos.
 
@@ -81,7 +85,10 @@ complaint if they made one. Usual numbers at a casual table:
 | Win conditions | 5–8 across 2+ routes | 3–5 across 2 routes |
 
 A category that *is* the deck's plan runs far over its row (ramp in a
-landfall deck); that is not a fault. Colours: a colour's share of the lands
+landfall deck); that is not a fault. The rows count cards, not cover: three
+protection cards in sixty are rarely in hand when needed, so when the user
+names a weakness, believe them over the row and look for what the deck does
+about it *every* game (the command zone, a whole class of cards). Colours: a colour's share of the lands
 should be near its share of the mana symbols, and a colour needed on turn
 one or two wants the most sources. Also ask what each source of card draw or
 mana *depends on*: six draw effects that all need combat damage are no card
@@ -90,9 +97,12 @@ draw once the board is behind.
 ## Find candidates
 
 1. **The collection:** `python3 tools/pool.py "<Deck>" --type … --text '…'
-   --mv-max …`. Loose cards cost nothing and are in a box already. A card
-   marked "was in <Deck>" was cut from it or weighed before: read that
-   changelog entry.
+   --mv-max …`. Loose cards cost nothing and are in a box already. Add
+   `--brief` when a pattern is broad (`--text draw` is sixty cards), then
+   read the likely ones in full with `--name`. A card marked "<Deck>: cut
+   <day>" was in the deck before: read that changelog entry (the dry run in
+   step 5 quotes it), and when you can't tell whose choice a card was, name
+   it to the user instead of deciding.
 2. **Every card**, also when the collection has an answer: one
    `mcp__mtg-search__search_cards` call per gap (one or two queries worded
    like rules text, `color_identity` and `format` from the deck) shows

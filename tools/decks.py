@@ -121,10 +121,11 @@ LEGALITIES = sorted({f.legality for f in FORMATS.values() if f.legality})
 
 # ---------------------------------------------------------------- deck files
 
-def changelog_dates(text, name):
-    """The days on which a deck file's changelog names `name`, oldest first.
+def changelog_mentions(text, name):
+    """Where a deck file's changelog names `name`, oldest first: [(day, cut, words)].
 
-    A card that isn't on the list but is named there was cut, or weighed and left out: the entry says why."""
+    A card that isn't on the list but is named there was cut (`cut`: the entry has it after a minus sign), or
+    weighed and left out. `words` is the entry around the name, for a reader to see which."""
     if "## Changelog" not in text:
         return []
     found, day = [], None
@@ -135,9 +136,26 @@ def changelog_dates(text, name):
             day = m.group(1)
         elif ln.startswith("## "):
             break
-        if day and want.search(ln) and day not in found:
-            found.append(day)
+        for hit in want.finditer(ln) if day else []:
+            a, b = max(0, hit.start() - 90), min(len(ln), hit.end() + 150)
+            words = ("…" if a else "") + ln[a:b].strip() + ("…" if b < len(ln) else "")
+            lead = ln[:hit.start()]
+            listed = lead.rfind("Out:")             # "Out: A, B, C (why)": a list runs until its first bracket
+            cut = lead.rstrip().endswith("−") or listed >= 0 and "(" not in lead[listed:] and "In:" not in lead[listed:]
+            found.append((day, cut, words))
     return found
+
+
+def changelog_dates(text, name):
+    """The days on which a deck file's changelog names `name`, oldest first."""
+    return list(dict.fromkeys(day for day, _, _ in changelog_mentions(text, name)))
+
+
+def was_in(text, name):
+    """"cut 2027-01-01" or "named in its changelog 2027-01-01" for a card the deck's changelog knows, else ""."""
+    hits = changelog_mentions(text, name)
+    cuts = [day for day, cut, _ in hits if cut]
+    return f"cut {cuts[-1]}" if cuts else f"named in its changelog {hits[-1][0]}" if hits else ""
 
 
 @dataclass

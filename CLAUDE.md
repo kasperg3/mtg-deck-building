@@ -23,7 +23,7 @@ A Magic: The Gathering collection: the decks in `decks/`, every owned card in `i
 Card names, rules text, colour identity, legality and prices from memory are the usual source of mistakes here. Use the tools in this order:
 
 1. **What do I already own?** `python3 tools/pool.py "<Deck>" --type … --text '…'` lists the loose cards that fit a deck with their rules text and where they stand. Look here before proposing a buy.
-2. **What exists?** `mcp__mtg-search__search_cards`: one need per call, 2–4 queries worded like rules text ("Creatures you control with +1/+1 counters on them can't be blocked."), with `color_identity` and `format` set from the deck. It ranks by how well the text matches, not by how good, popular or cheap a card is. `mcp__mtg-search__find_similar` gives alternatives to a named card.
+2. **What exists?** `mcp__mtg-search__search_cards`: one need per call, one or two queries worded like rules text ("Creatures you control with +1/+1 counters on them can't be blocked."), with `color_identity` and `format` set from the deck. It ranks by how well the text matches, not by how good, popular or cheap a card is, and more queries in a call dilute each other. `mcp__mtg-search__find_similar` on the best card already known for the job is often the better search.
 3. **Do I own what the search found, and what does it cost?** `python3 tools/pool.py --cards "A" "2 B" … --deck "<Deck>"`: ✓ loose, ✗ only in another deck's box (not available), € to buy with the cheapest price, ⊘ the deck can't play it (banned, outside its colours).
 4. **The deck itself:** `python3 tools/deck_stats.py "<Deck>"` for the rules check, curve, types and colours, and `--cards` for every card's whole rules text in one call; `mcp__mtg-search__get_deck` with the output of `deck_stats.py "<Deck>" --list` for each card's role.
 5. **Read the whole card before it goes in or comes out.** `pool.py` and `deck_stats.py --cards` print the whole rules text. Search results shorten it: use `mcp__mtg-search__get_card` for a card you only saw there, and whenever rulings or legality decide the answer (read its `legality:` block; the short `legal:` line leaves formats out).
@@ -39,7 +39,7 @@ If the mtg-search tools aren't connected, say so and use the Scryfall API (`http
 - **Rows are never deleted for cards that are still owned.** A cut card goes `Loose`. A row goes only when the card was never owned (a scan mistake) or has left the collection, and the user says so.
 - **Don't guess a printing.** Set and Number say which copy is owned and which picture the site shows. Ask, or leave Set empty.
 - **Before every commit:** `python3 tools/check_inventory.py` passes (the data), and `python3 tools/test_inventory.py` when anything in `tools/` changed (the tools). After a change to a deck with an upgrade spec, also `python3 tools/verify_comparison.py comparisons/<deck>-upgrades.json`.
-- **Numbers come from tool output**, not from counting in your head: section counts, totals, prices, what a swap does to the curve.
+- **Numbers come from tool output**, not from counting in your head: section counts, totals, prices, what a swap does to the curve. A count no tool gives (finishers, protection) is stated with the cards named.
 - Tell the user what to do on the table: `swap.py` and `add_cards.py` print which box and divider each card comes from or goes behind. Pass that on.
 
 ## What the user decides

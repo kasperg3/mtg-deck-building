@@ -129,7 +129,7 @@ attacking with small creatures. From that:
 3. **Read the changelog.** A card the user brought back, or chose over
    another, is not yours to cut: ask. A card the changelog shows was cut
    needs a reason that is new since then before it comes back
-   (`tools/pool.py` marks these "was in <Deck>").
+   (`tools/pool.py` marks these "<Deck>: cut <day>").
 4. **In a Commander deck, check EDHREC** (below) before cutting a card most
    decks with that commander play.
 
@@ -170,7 +170,7 @@ and place. The full pool is long (about 60 KB for two colours): start with
 - removal: `--text 'destroy target|exile target|counter target|fights'`
 - card draw: `--text 'draw'`; ramp: `--text 'add \{|search your library for .* land'`
 - protection from spells: `--text 'hexproof|ward|indestructible|phase out'`
-- protection from attackers: `--text "can't attack|prevent all|vigilance|untap target"`
+- protection from attackers: `--text "can't attack|prevent all|vigilance|tap target|doesn't untap|stun counter"`
 - cheap plays: `--mv-max 2`; lands: `--type land`
 
 A pattern finds the wording you thought of and cards that merely mention it
@@ -197,7 +197,10 @@ deck so every result is playable.
   put colours, types or costs in the query text.
 - **The ranking is text match only.** It doesn't know which card is strong,
   popular or cheap, and it matches reminder text too. Ask for 15–25 and
-  judge; each result costs about 130 tokens.
+  judge; each result costs about 130 tokens. The `roles` on a result help
+  sort them: of the attack-tax cards only those with `protects-planeswalker`
+  cover a planeswalker (Propaganda and Ghostly Prison say "can't attack
+  you").
 - **`mcp__mtg-search__find_similar` on the best card you already have** is
   often the better search: ten cards like Omnath, Locus of Rage gave
   Titania, Avenger of Zendikar and Greensleeves where a four-query search

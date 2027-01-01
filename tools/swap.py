@@ -62,7 +62,7 @@ import inventory  # noqa: E402
 import storage  # noqa: E402
 import tokens  # noqa: E402
 from build_comparison import fetch_cards, load_index  # noqa: E402
-from decks import (COMMAND_SECTIONS, NOT_CARDS, ROOT, SIDEBOARD, all_decks, changelog_dates, check_deck,  # noqa: E402
+from decks import (COMMAND_SECTIONS, NOT_CARDS, ROOT, SIDEBOARD, all_decks, changelog_mentions, check_deck,  # noqa: E402
                    find_deck, is_basic_name, key, load_deck)
 from pool import SECTIONS, fits, section  # noqa: E402
 
@@ -222,12 +222,12 @@ def in_numbers(before, after, cards):
     parts = [f"{sec}s {a['types'][sec]} → {b['types'][sec]}"
              for sec in SECTIONS + ["Other"] if a["types"][sec] != b["types"][sec]]
     parts.append(f"average mana value {a['average']:.2f} → {b['average']:.2f}")
-    colours = [f"{COLOURS[c]} {a['symbols'][c]} → {b['symbols'][c]}" for c in "WUBRG" if a["symbols"][c] != b["symbols"][c]]
-    parts.append("mana symbols " + (", ".join(colours) if colours else "unchanged"))
-    sources = [f"{COLOURS[c]} {a['land_sources'][c]} → {b['land_sources'][c]}" for c in "WUBRG"
-               if a["land_sources"][c] != b["land_sources"][c]]
-    if sources:
-        parts.append("lands making " + ", ".join(sources))
+    def made(c):
+        return (f"{b['land_sources'][c]} lands" if a["land_sources"][c] == b["land_sources"][c]
+                else f"lands {a['land_sources'][c]} → {b['land_sources'][c]}") + " make it"
+    colours = [f"{COLOURS[c]} {a['symbols'][c]} → {b['symbols'][c]} ({made(c)})" for c in "WUBRG"
+               if a["symbols"][c] != b["symbols"][c] or a["land_sources"][c] != b["land_sources"][c]]
+    parts.append("mana symbols " + (", ".join(colours) if colours else "and the lands for them unchanged"))
     return "  the deck: " + " · ".join(parts).replace("Sorcerys", "Sorceries")
 
 
@@ -242,19 +242,27 @@ def second_look(pairs, deck, after, cards):
     pool = {names[k]: q for k, q in need.items()}
     log = deck.path.read_text()
     lines = [in_numbers(deck, after, cards)]
+    quiet = []
     for name_in, name_out, _ in pairs:
-        days = changelog_dates(log, name_in)
-        if days:
-            lines.append(f"  +{name_in}: the changelog names it on {', '.join(days)}. If it was cut then, say why it is "
-                         f"right now, and ask before reversing a cut the user chose")
+        hits = changelog_mentions(log, name_in)
+        if hits:
+            day, cut, words = next((h for h in reversed(hits) if h[1]), hits[-1])
+            lines.append(f"  +{name_in}: " + ("cut from this deck" if cut else "named in the changelog") + f" on {day}: "
+                         f"“{words}” Say what is new since then, and ask before reversing a cut the user chose")
         where = spec_mentions(deck, name_out)
         if where:
             lines.append(f"  −{name_out}: the upgrade spec names it in {', '.join(where)}: reword what is no longer true")
         flags, notes = check_cut(name_out, name_in, pool, info)
         lines += [f"  −{name_out}: {m}" for m in flags] + [f"  −{name_out} (smaller): {m}" for m in notes]
+        if not (flags or notes):
+            quiet.append(name_out)
         mult = report(name_in, list(pool), info)
         if mult:
             lines += [f"  +{name_in} multiplies {mult[0].split(': ', 1)[-1]}"] + ["  " + ln for ln in mult[1:]]
+    if quiet:
+        lines.append(f"  −{', −'.join(quiet)}: no card in the deck searches for {'it' if len(quiet) == 1 else 'them'} or names "
+                     f"{'its' if len(quiet) == 1 else 'their'} type, and no engine loses its last enabler. The check knows "
+                     f"landfall, sacrifice, mill and the like, not every theme: count the deck's own (proliferate, counters) yourself")
     return lines
 
 

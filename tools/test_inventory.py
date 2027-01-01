@@ -18,7 +18,7 @@ import storage  # noqa: E402
 import deck_stats  # noqa: E402
 import pool  # noqa: E402
 import swap  # noqa: E402
-from decks import all_decks, changelog_dates, check_deck, find_deck, load_deck  # noqa: E402
+from decks import all_decks, changelog_dates, check_deck, find_deck, load_deck, was_in  # noqa: E402
 
 LOOSE = inventory.LOOSE
 
@@ -473,6 +473,9 @@ class PoolAndStats(Case):
                          ["2026-02-02"])
         self.assertEqual(changelog_dates(SMALL, "First"), ["2026-01-01"])
         self.assertEqual(changelog_dates(SMALL, "Giant"), [])            # the Proxies line is not the changelog
+        log = SMALL + "- 2026-02-02 — +Bear / −Drake. Slow.\n- 2026-03-03 — Weighed Rock against Bolt; In: Bear. Out: Grove\n"
+        self.assertEqual([was_in(log, n) for n in ("Drake", "Rock", "Grove", "Ponder")],
+                         ["cut 2026-02-02", "named in its changelog 2026-03-03", "cut 2026-03-03", ""])
 
 
 class RealData(unittest.TestCase):

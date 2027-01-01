@@ -35,8 +35,9 @@ Cardmarket.
 card search can't do: an exact colour identity (a red-green planeswalker to
 build around, not every green one), an exact wording, and "the cheapest".
 
-A card marked "was in <Deck>" is named in that deck's changelog: it was cut
-from the deck, or weighed and left out. Read the entry before proposing it.
+A card marked "<Deck>: cut <day>" or "<Deck>: named in its changelog <day>"
+was in that deck before, or was weighed and left out. Read the entry before
+proposing it; tools/swap.py --dry-run quotes it.
 
 Card data is the local Scryfall index (.cache/card-index.json), downloaded
 when missing or a week old. The rules text printed is the whole current
@@ -54,7 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
 import storage  # noqa: E402
 from build_comparison import fetch_cards, load_index  # noqa: E402
-from decks import FORMATS, all_decks, changelog_dates, find_deck, is_basic_name, key  # noqa: E402
+from decks import FORMATS, all_decks, find_deck, is_basic_name, key, was_in  # noqa: E402
 
 SECTIONS = ["Creature", "Planeswalker", "Instant", "Sorcery", "Artifact", "Enchantment", "Battle", "Land"]
 
@@ -125,9 +126,9 @@ def candidates(rows, cards, boxes, full, identity, legality, listed, args, deck=
             continue                               # no paper price: not a card to go and buy
         where = price(info) + "  ·  " + ("; ".join(f"{loc} ×{n}" if n > 1 else loc for loc, n in sorted(spots.items()))
                                          or "not owned")
-        days = changelog_dates(log, info["name"]) if log and not is_basic_name(k) else []
-        if days:
-            where += f"  ·  was in {deck.title}: see its changelog, {days[-1]}"
+        before = was_in(log, info["name"]) if log and not is_basic_name(k) else ""
+        if before:
+            where += f"  ·  {deck.title}: {before}"
         rank = (info.get("eur") if info.get("eur") is not None else 1e9) if args.any else mv
         out.append((section(type_line), rank, info["name"], line(info, sum(spots.values()) or "–", where, args.brief)))
     order = {s: i for i, s in enumerate(SECTIONS + ["Other"])}
@@ -207,9 +208,9 @@ def lookup(names, rows, cards, boxes, full, deck, identity, legality, own_list=F
         else:
             mark, text = "€", f"not owned, cheapest {cost}"
             buy.append((short, info["name"], each))
-        days = changelog_dates(log, info["name"]) if log and not any(notes) else []
+        before = was_in(log, info["name"]) if log and not any(notes) else ""
         print(f"{mark}  {label}: " + "".join(f"{n.upper()} — " for n in notes if n) + text
-              + (f" — was in {deck.title}: see its changelog, {days[-1]}" if days else ""))
+              + (f" — {deck.title}: {before}" if before else ""))
 
     def total(lines):
         return sum(n * (p or 0) for n, _, p in lines)
