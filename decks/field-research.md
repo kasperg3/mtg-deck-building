@@ -6,7 +6,7 @@
 - **Format:** Oathbreaker · 60 cards
 - **Origin:** Built from the collection (2026-12-31), not a precon
 - **Plan:** Put +1/+1 counters on small evasive creatures, then use Tamiyo's +1 on two of them to draw a card every time they connect. Herald of Secret Streams makes creatures with counters unblockable, and every proliferate grows the team and adds loyalty to Tamiyo. Simic Ascendancy wins on its own at twenty growth counters.
-- **Status:** Assembled 2026-12-31 · all 60 cards are in its box; 25 of them are borrowed from Counter Blitz (16), Landing Party (7) and Mutant Menace (2), which list them too. The eight CardTrader singles, Krosan Verge and the three lands bought 2027-01-01 count as in the box although they may still be in the post
+- **Status:** Assembled 2026-12-31 · all 60 cards are in its box; 20 of them are borrowed from Counter Blitz (13), Landing Party (6) and Mutant Menace (1), which list them too. The eight CardTrader singles, Krosan Verge, the three lands and the ten creatures bought 2027-01-01 count as in the box although they may still be in the post
 
 ## Oathbreaker (1)
 1 Tamiyo, Field Researcher
@@ -14,46 +14,46 @@
 ## Signature Spell (1)
 1 Swords to Plowshares
 
-## Creatures (24)
-1 Guiding Hydra
+## Creatures (28)
+1 Cloudfin Raptor
+1 Slither Blade
+1 Spectral Sailor
+1 Triton Shorestalker
 1 Conclave Mentor
-1 Jennifer Walters // The Sensational She-Hulk
 1 Deanna Troi, Psychic Counsel
+1 Faerie Vandal
+1 Jennifer Walters // The Sensational She-Hulk
 1 Luminarch Aspirant
 1 Merfolk Skydiver
 1 Metastatic Evangel
-1 Pollenbright Druid
 1 Silent Hallcreeper
+1 The Wondrous Wasp
 1 Thrummingbird
+1 Tomik, Orzhov Lawmage
 1 Xenobotanist
-1 Ant-Man, Colony Commander
-1 Evolution Sage
-1 Flux Channeler
+1 Abzan Falconer
+1 Cold-Eyed Selkie
+1 Edric, Spymaster of Trest
 1 Good-Fortune Unicorn
 1 Guildpact Informant
 1 Kami of Whispered Hopes
 1 Kiora of Salt and Sand
 1 Kutzil, Malamet Exemplar
 1 Ray Fillet, Wave Warrior
-1 Tireless Tracker
-1 Ezuri, Stalker of Spheres
+1 Tainted Observer
 1 Herald of Secret Streams
 1 Tekuthal, Inquiry Dominus
 
-## Instants (4)
+## Instants (3)
 1 Counterspell
-1 Feat of Resistance
 1 Beast Within
 1 Generous Gift
 
-## Sorceries (2)
+## Sorceries (1)
 1 Pym Particles
-1 Cultivate
 
-## Enchantments (5)
+## Enchantments (3)
 1 Simic Ascendancy
-1 Web Up
-1 Felidar Retreat
 1 Loading Zone
 1 Primal Vigor
 
@@ -68,18 +68,16 @@
 1 Razorverge Thicket
 1 Seachrome Coast
 1 Yavimaya Coast
-5 Forest
-4 Island
-4 Plains
+4 Forest
+6 Island
+3 Plains
 
 ## Tokens
 Tokens this deck makes:
 - Beast, 3/3 green creature — Beast Within
-- Cat Beast, 2/2 white creature — Felidar Retreat
-- Clue, artifact — Tireless Tracker
 - Elephant, 3/3 green creature — Generous Gift
-- Insect, 1/1 green creature — Ant-Man, Colony Commander
 - Leviathan, 8/8 blue creature: "Hexproof" — Kiora of Salt and Sand
+- Poison Counter, marker card, not a token — Tainted Observer
 - Tamiyo, Field Researcher Emblem, marker card, not a token — Tamiyo, Field Researcher
 
 ## Changelog
@@ -88,3 +86,4 @@ Tokens this deck makes:
 - 2027-01-01 — +Jennifer Walters / −Phlox, Unorthodox Doctor (a second "your opponents can't cast spells during your turn" next to Kutzil, for two mana; Phlox was a four-mana copy of the card draw Ray Fillet, Kutzil and Tamiyo already give). +Primal Vigor / −Settle the Wreckage (doubles every +1/+1 counter, four times with Loading Zone, which gets Simic Ascendancy to twenty fast; it doubles the opponents' counters and tokens too, and is the deck's only five-mana card). Both from the Marvel packs scanned 2026-12-11.
 - 2027-01-01 — +Birnin Zana Plaza / −Lake-town (a green-white land for a white-blue one, both entering tapped: green has the most mana symbols in the deck and had nine sources to blue's eleven; now ten each. Lake-town's two counters on a Human are given up. From the Marvel packs scanned 2026-12-11.)
 - 2027-01-01 — +Seachrome Coast / −Avengers Hangar, +Botanical Sanctum / −Pym Technologies, +Razorverge Thicket / −Birnin Zana Plaza (three bought lands that enter untapped with two or fewer other lands, for three that always enter tapped; the colours stay at ten green, ten blue and nine white sources. The 1 life each of the old ones gave is given up; nothing in the deck uses it.)
+- 2027-01-01 — Evasion package, so Tamiyo's +1 has two creatures that get through by turn four (6 evasive creatures before, 14 now; Abzan Falconer and Tomik also give flying to creatures with counters). In: Cloudfin Raptor, Slither Blade, Spectral Sailor, Triton Shorestalker, Faerie Vandal, Tomik, Orzhov Lawmage, Abzan Falconer, Cold-Eyed Selkie, Edric, Spymaster of Trest, Tainted Observer (ten CardTrader singles) and The Wondrous Wasp (from the Marvel packs). Out: Guiding Hydra, Pollenbright Druid, Ant-Man, Colony Commander, Evolution Sage, Flux Channeler, Tireless Tracker, Ezuri, Stalker of Spheres, Feat of Resistance, Cultivate, Web Up, Felidar Retreat (ground creatures and slow cards; Edric takes over Ezuri's card draw, the Wasp some of Web Up's job). Basics 5 Forest / 4 Island / 4 Plains -> 4 / 6 / 3: blue is now 24 of the 52 coloured mana symbols and has twelve sources, green nine, white eight.

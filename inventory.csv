@@ -13,7 +13,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Mayhem Devil,EOC,,World Shaper,World Shaper precon,,
 1,Scouring Swarm,EOC,,World Shaper,World Shaper precon,,
 1,Springbloom Druid,EOC,,World Shaper,World Shaper precon,,
-1,Tireless Tracker,EOC,,Field Research,World Shaper precon,,
+1,Tireless Tracker,EOC,,Loose,World Shaper precon,,
 1,"Uurg, Spawn of Turg",EOC,,Loose,World Shaper precon,,
 1,Baloth Prime,EOC,,World Shaper,World Shaper precon,,
 1,Centaur Vinecrasher,EOC,,Loose,World Shaper precon,,
@@ -44,7 +44,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Nature's Lore,EOC,,World Shaper,World Shaper precon,,
 1,Night's Whisper,EOC,,Loose,World Shaper precon,,
 1,Worldsoul's Rage,EOC,,World Shaper,World Shaper precon,,
-1,Cultivate,EOC,,Field Research,World Shaper precon,,
+1,Cultivate,EOC,,Loose,World Shaper precon,,
 1,Formless Genesis,EOC,,World Shaper,World Shaper precon,,
 1,Gaze of Granite,EOC,,Loose,World Shaper precon,,
 1,Skyshroud Claim,EOC,,World Shaper,World Shaper precon,,
@@ -290,7 +290,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Tekuthal, Inquiry Dominus",EOC,78,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Lulu, Stern Guardian; €2.85; NM; arrived by Dec 27"
 1,Herald of Secret Streams,XLN,59,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Chasm Skulker; €7.46; SP; arrived by Dec 27"
 1,Kami of Whispered Hopes,MOM,196,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Resourceful Defense; €2.85; NM; arrived by Dec 27"
-1,Feat of Resistance,M21,19,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Forgotten Ancient; €0.11; NM; arrived by Dec 27"
+1,Feat of Resistance,M21,19,Counter Blitz,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Forgotten Ancient; €0.11; NM; arrived by Dec 27"
 1,"Kutzil, Malamet Exemplar",LCI,304,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Altered Ego; €2.90; showcase, PO; arrived by Dec 27; foil"
 1,Yavimaya Coast,M3C,410,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Overflowing Basin; €0.46; NM; arrived by Dec 27"
 1,Adarkar Wastes,BLC,291,Field Research,CardTrader,2026-10-16,"for Counter Blitz (Cheer Every Turn), replaces Skycloud Expanse; €0.47; NM; arrived by Dec 27"
@@ -302,9 +302,9 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Ruin Crab,ZNR,75,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Cathedral Acolyte; €1.95; NM; arrived by Dec 27"
 1,Kami of Whispered Hopes,MOM,196,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Power Fist; €2.95; NM; arrived by Dec 27"
 1,Evolution Witness,MH3,151,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Nuka-Nuke Launcher; €0.22; NM; arrived by Dec 27"
-1,Evolution Sage,ECC,105,Field Research,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Watchful Radstag; €3.08; NM; arrived by Dec 27"
+1,Evolution Sage,ECC,105,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Watchful Radstag; €3.08; NM; arrived by Dec 27"
 1,Mindcrank,NPH,144,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Piper Wright, Publick Reporter; €10.00; PL; arrived by Dec 27"
-1,"Ezuri, Stalker of Spheres",ONE,201,Field Research,CardTrader,2026-10-16,"bought for Mutant Menace (Counter Engine); not used, kept Radstorm instead; €0.60; NM; arrived by Dec 27"
+1,"Ezuri, Stalker of Spheres",ONE,201,Counter Blitz,CardTrader,2026-10-16,"bought for Mutant Menace (Counter Engine); not used, kept Radstorm instead; €0.60; NM; arrived by Dec 27"
 1,Yavimaya Coast,M3C,410,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Overflowing Basin; €0.46; NM; arrived by Dec 27"
 1,Llanowar Wastes,EOC,165,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Viridescent Bog; €1.02; NM; arrived by Dec 27"
 1,Underground River,FRC,87,Mutant Menace,CardTrader,2026-10-16,"for Mutant Menace (Counter Engine), replaces Temple of the False God; €0.62; NM; arrived by Dec 27"
@@ -411,7 +411,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Azusa, Lost but Seeking",FCA,15,World Shaper,CardTrader,2026-11-02,"bought for Landing Party (Land Engine); moved to World Shaper (Bracket 3 package) on 2026-11-16, replaces Juri, Master of the Revue; €9.14; borderless, NM; arrived by Dec 27"
 1,Wayward Swordtooth,CMM,331,Landing Party,CardTrader,2026-11-02,"for Landing Party (Land Engine), replaces Sam Kirk, Xenoanthropologist; €4.86; NM; arrived by Dec 27"
 1,"Mole Man, Moloid Master",MSH,177,Landing Party,CardTrader,2026-11-02,"for Landing Party (Land Engine), replaces S.S. Botany Bay; €3.05; NM; arrived by Dec 27"
-1,Felidar Retreat,FDN,574,Field Research,CardTrader,2026-11-02,"for Landing Party (Land Engine), replaces Merciful Mandate; €1.04; NM; arrived by Dec 27"
+1,Felidar Retreat,FDN,574,Landing Party,CardTrader,2026-11-02,"for Landing Party (Land Engine), replaces Merciful Mandate; €1.04; NM; arrived by Dec 27"
 1,Rampaging Baloths,FDN,645,Landing Party,CardTrader,2026-11-02,"for Landing Party (Land Engine), replaces Christine Chapel, Combat Medic; €0.27; NM; arrived by Dec 27"
 1,"Agent 13, Sharon Carter",MSH,1,Loose,Bulk,2026-11-11,
 1,Agents of HYDRA,MSH,85,Loose,Bulk,2026-11-11,
@@ -423,7 +423,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Amok Time,TRK,183,Loose,Bulk,2026-11-30,
 3,Ancestral Anger,VOW,142,Loose,Bulk,2026-11-15,
 1,Andromedan Automatons,TRK,2,Loose,Bulk,2026-11-30,
-1,"Ant-Man, Colony Commander",MSH,201,Field Research,Bulk,2026-11-11,
+1,"Ant-Man, Colony Commander",MSH,201,Loose,Bulk,2026-11-11,
 1,Ant-Man's Army,MSH,161,Loose,Bulk,2026-11-11,
 1,An Unexpected Party // At the Door,HOB,29,Loose,Bulk,2026-11-11,
 1,Asgardian Citadel,MSH,258,Loose,Bulk,2026-11-11,
@@ -536,7 +536,8 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Fin Fang Foom,MSH,129,Loose,Bulk,2026-11-11,
 1,First Contact,TRK,199,Loose,Bulk,2026-11-30,
 1,Fisk Tower,MSH,265,Loose,Bulk,2026-11-11,
-4,Forest,HOB,193,Field Research,Bulk,2026-11-11,
+3,Forest,HOB,193,Field Research,Bulk,2026-11-11,
+1,Forest,HOB,193,Loose,Bulk,2026-11-11,
 1,Forest,HOB,198,Field Research,Bulk,2026-11-11,
 1,Forest,HOB,198,Loose,Bulk,2026-11-11,
 1,Free Borg Revolutionaries,TRK,19,Loose,Bulk,2026-11-30,
@@ -595,9 +596,9 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 2,Iron Hills Stalwart,HOB,102,Loose,Bulk,2026-11-11,
 1,Island,TRK,320,Field Research,Bulk,2026-11-30,foil
 2,Island,TRK,308,Field Research,Bulk,2026-11-30,
-1,Island,HOB,195,Field Research,Bulk,2026-11-11,
-1,Island,HOB,195,Loose,Bulk,2026-11-11,
-5,Island,HOB,190,Loose,Bulk,2026-11-11,
+2,Island,HOB,195,Field Research,Bulk,2026-11-11,
+1,Island,HOB,190,Field Research,Bulk,2026-11-11,
+4,Island,HOB,190,Loose,Bulk,2026-11-11,
 1,Isolinear Processor,TRK,266,Loose,Bulk,2026-11-30,
 1,Ka-Zar of the Savage Land,MSH,174,Loose,Bulk,2026-11-11,
 1,Kessig Flamebreather,VOW,164,Loose,Bulk,2026-11-15,
@@ -674,7 +675,8 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 2,"Picard, Leading by Example",TRK,29,Loose,Bulk,2026-11-30,
 1,Piercing Light,VOW,30,Loose,Bulk,2026-11-15,
 1,Pinecone Strike,HOB,107,Loose,Bulk,2026-11-11,
-3,Plains,TRK,307,Field Research,Bulk,2026-11-30,
+2,Plains,TRK,307,Field Research,Bulk,2026-11-30,
+1,Plains,TRK,307,Loose,Bulk,2026-11-30,
 1,Plains,HOB,189,Field Research,Bulk,2026-11-11,
 4,Plains,HOB,189,Loose,Bulk,2026-11-11,
 2,Plains,HOB,315,Loose,Bulk,2026-11-11,
@@ -786,7 +788,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,The Ruinous Wrecking Crew,MSH,224,Loose,Bulk,2026-11-11,
 1,"The Sentry, Golden Guardian",MSH,35,Loose,Bulk,2026-11-11,
 2,The Vision,MSH,255,Loose,Bulk,2026-11-11,
-1,The Wondrous Wasp,MSH,84,Loose,Bulk,2026-11-11,
+1,The Wondrous Wasp,MSH,84,Field Research,Bulk,2026-11-11,
 1,Thirst for Knowledge,MSH,79,Loose,Bulk,2026-11-11,
 2,Thorin Oakenshield,HOB,202,Loose,Bulk,2026-11-11,
 1,Thorin's Last Stand,HOB,209,Loose,Bulk,2026-11-11,
@@ -828,7 +830,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Wall Token,TMSH,1,Loose,Bulk,2026-11-11,token
 2,Wargling,HOB,140,Loose,Bulk,2026-11-11,
 2,Warg Tactics,HOB,139,Loose,Bulk,2026-11-11,
-1,Web Up,MSH,41,Field Research,Bulk,2026-11-11,
+1,Web Up,MSH,41,Loose,Bulk,2026-11-11,
 3,Well-Worn Spatula,HOB,180,Loose,Bulk,2026-11-11,
 1,We Say Thee Nay!,MSH,82,Loose,Bulk,2026-11-11,
 1,"White Tiger, Ava Ayala",MSH,196,Loose,Bulk,2026-11-11,
@@ -876,7 +878,7 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Defend the Rider,DFT,157,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Rakdos Charm; €1.30; NM; arrived by Dec 27"
 1,Ramunap Ruins,PLST,HOU-181,World Shaper,CardTrader,2026-11-18,"for World Shaper (Review swaps), replaces Mountain; €0.29; SP; The List (Mystery Booster 2), no number on the order: HOU-181 is its only List printing; arrived by Dec 27"
 1,Swords to Plowshares,,,Field Research,CardTrader,2026-11-18,"for Counter Blitz (Review swaps), replaces Pull from Tomorrow; €1.08; NM; #173, M3C or PIP; ships in January"
-1,Guiding Hydra,FRA,360,Field Research,CardTrader,2026-11-18,"for Counter Blitz (Review swaps), replaces Path of Discovery; €0.41; borderless, SP; arrived by Dec 27"
+1,Guiding Hydra,FRA,360,Counter Blitz,CardTrader,2026-11-18,"for Counter Blitz (Review swaps), replaces Path of Discovery; €0.41; borderless, SP; arrived by Dec 27"
 1,Oracle of Mul Daya,EOC,102,Landing Party,CardTrader,2026-11-18,"for Landing Party (Review swaps), replaces Ka-Zar of the Savage Land; €2.55; NM; arrived by Dec 27"
 1,Stroke of Midnight,FDN,148,Landing Party,CardTrader,2026-11-18,"for Landing Party (Review swaps), replaces Jefferies Tube; €0.13; NM; arrived by Dec 27"
 1,Psychic Spiral,RTR,47,Mutant Menace,CardTrader,2026-11-18,"for Mutant Menace (Review swaps), replaces Talisman of Resilience; €0.21; NM; arrived by Dec 27"
@@ -906,11 +908,11 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,"Tamiyo, Field Researcher",,,Field Research,CardTrader,2026-12-31,"for Field Research (the Oathbreaker); set, price and arrival not recorded yet"
 1,Kiora of Salt and Sand,FRA,,Field Research,CardTrader,2026-12-31,for Field Research; FRA is its only printing; price and arrival not recorded yet
 1,Merfolk Skydiver,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
-1,Pollenbright Druid,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Pollenbright Druid,,,Loose,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Good-Fortune Unicorn,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Metastatic Evangel,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Guildpact Informant,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
-1,Flux Channeler,,,Field Research,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
+1,Flux Channeler,,,Loose,CardTrader,2026-12-31,"for Field Research; set, price and arrival not recorded yet"
 1,Birnin Zana Plaza,MSH,262,Loose,Bulk,2026-12-11,foil
 1,Blazing Crescendo,MSH,125,Loose,Bulk,2026-12-11,foil
 1,Common Crook,MSC,792,Loose,Bulk,2026-12-11,
@@ -928,3 +930,13 @@ Count,Name,Set,Number,Location,Source,Acquired,Notes
 1,Seachrome Coast,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
 1,Botanical Sanctum,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
 1,Razorverge Thicket,,,Field Research,CardTrader,2027-01-01,"for Field Research; set, price and arrival not recorded yet"
+1,Cloudfin Raptor,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; MP; CardTrader Zero; set and arrival not recorded yet
+1,"Tomik, Orzhov Lawmage",,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
+1,Spectral Sailor,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; NM; CardTrader Zero; set and arrival not recorded yet
+1,Faerie Vandal,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.11; SP; CardTrader Zero; set and arrival not recorded yet
+1,Tainted Observer,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.17; PL; CardTrader Zero; set and arrival not recorded yet
+1,Triton Shorestalker,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.24; SP; CardTrader Zero; set and arrival not recorded yet
+1,Cold-Eyed Selkie,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.29; NM; CardTrader Zero; set and arrival not recorded yet
+1,Slither Blade,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.34; NM; CardTrader Zero; set and arrival not recorded yet
+1,"Edric, Spymaster of Trest",,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €1.79; NM; CardTrader Zero; set and arrival not recorded yet
+1,Abzan Falconer,,,Field Research,CardTrader,2027-01-01,for Field Research (evasion package); €0.25; NM; CardTrader Zero; set and arrival not recorded yet
