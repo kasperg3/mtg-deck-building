@@ -139,7 +139,12 @@ def chosen(rows, index, location=None, source=None):
 
 
 def load_index():
-    return json.loads((ROOT / ".cache" / "card-index.json").read_text())
+    """The card index; downloaded first when this checkout has none yet."""
+    path = ROOT / ".cache" / "card-index.json"
+    if not path.exists():
+        from build_comparison import load_index as build
+        return build(refresh=False, max_age_days=7)
+    return json.loads(path.read_text())
 
 
 def main():

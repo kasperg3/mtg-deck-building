@@ -14,8 +14,10 @@ A text list has one card per line, in the form deck sites and scanner apps expor
     1 Card Name (TDM) 123
     1 Card Name (TDM) 123 *F*
 
-A line without a count is one copy; a line without a set takes --set; a
-number is needed only when the set has the card in several versions (the
+A line without a count is one copy. A line without a set takes --set, and
+without that it is recorded with no printing (the site shows a stock picture
+until the set is filled in): right for a card whose printing isn't known yet.
+A number is needed only when the set has the card in several versions (the
 regular one is assumed otherwise). `*F*` marks a foil. Blank lines and lines
 starting with # are skipped.
 

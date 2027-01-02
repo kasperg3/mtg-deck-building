@@ -15,7 +15,10 @@ import inventory  # noqa: E402
 import add_cards  # noqa: E402
 import printings  # noqa: E402
 import storage  # noqa: E402
-from decks import all_decks, check_deck, load_deck  # noqa: E402
+import deck_stats  # noqa: E402
+import pool  # noqa: E402
+import swap  # noqa: E402
+from decks import all_decks, changelog_dates, check_deck, find_deck, load_deck, was_in  # noqa: E402
 
 LOOSE = inventory.LOOSE
 
@@ -358,6 +361,121 @@ class Storage(unittest.TestCase):
         self.assertEqual(problems, [])
         self.assertEqual([(r["Count"], r["Name"], r["Number"], r["Acquired"], r["Notes"]) for r in rows],
                          [(2, "High", "300", "2027-01-02", "surge foil")])
+
+
+CARDS = {n.lower(): {"name": n, "type_line": t, "cmc": mv, "mana_cost": cost, "color_identity": ci,
+                     "produced_mana": made, "oracle_text": text, "legalities": {"commander": leg}}
+         for n, t, mv, cost, ci, made, text, leg in [
+             ("Boss", "Legendary Creature — Elf", 3, "{1}{G}{U}", ["G", "U"], [], "", "legal"),
+             ("Bear", "Creature — Bear", 2, "{1}{G}", ["G"], [], "", "legal"),
+             ("Drake", "Creature — Drake", 3, "{2}{U}", ["U"], [], "Flying", "legal"),
+             ("Giant", "Creature — Giant", 5, "{3}{G}{G}", ["G"], [], "Trample", "legal"),
+             ("Bolt", "Instant", 1, "{R}", ["R"], [], "Bolt deals 3 damage to any target.", "legal"),
+             ("Ponder", "Sorcery", 1, "{U}", ["U"], [], "Look at the top three cards.", "banned"),
+             ("Rock", "Artifact", 2, "{2}", [], ["G", "U", "R"], "{T}: Add one mana of any color.", "legal"),
+             ("Grove", "Land", 0, "", ["G", "U"], ["G", "U"], "", "legal"),
+             ("Forest", "Basic Land — Forest", 0, "", ["G"], ["G"], "", "legal"),
+             ("Island", "Basic Land — Island", 0, "", ["U"], ["U"], "", "legal")]}
+
+SMALL = """# Small
+
+- **Format:** Commander · 100 cards
+- **Proxies:** Giant
+
+## Commander (1)
+1 Boss
+
+## Creatures (2)
+1 Bear
+1 Giant
+
+## Lands (97)
+1 Grove
+50 Forest
+46 Island
+
+## Tokens
+- Bear, 2/2 green creature — Bear
+
+## Changelog
+- 2026-01-01 — First list.
+"""
+
+
+class Swaps(Case):
+    def swap(self, *pairs, text=SMALL, title=""):
+        return swap.rewrite(text, [(i, o, why) for i, o, why in pairs], CARDS, "2027-01-02", title)
+
+    def test_a_card_goes_to_the_section_for_its_type_in_mana_value_order(self):
+        text, problems = self.swap(("Drake", "Forest", "It flies."))
+        self.assertEqual(problems, [])
+        self.assertIn("## Creatures (3)\n1 Bear\n1 Drake\n1 Giant\n", text)
+        self.assertIn("## Lands (96)\n1 Grove\n49 Forest\n46 Island\n", text)
+        self.assertTrue(text.endswith("- 2026-01-01 — First list.\n- 2027-01-02 — +Drake / −Forest. It flies.\n"))
+        self.deck("small", text)
+        self.assertEqual(check_deck(load_deck(self.dir / "small.md"), CARDS), [])
+
+    def test_a_new_type_gets_its_section_and_an_empty_one_goes(self):
+        text, problems = self.swap(("Rock", "Bear", "Ramp."), ("Island", "Giant", "A land."), title="Two at once")
+        self.assertEqual(problems, [])
+        self.assertNotIn("## Creatures", text)
+        self.assertLess(text.index("## Commander (1)"), text.index("## Artifacts (1)\n1 Rock\n"))
+        self.assertLess(text.index("## Artifacts (1)"), text.index("## Lands (98)\n1 Grove\n50 Forest\n47 Island\n"))
+        self.assertIn("- 2027-01-02 — Two at once:\n  - +Rock / −Bear. Ramp.\n  - +Island / −Giant. A land.\n", text)
+        self.assertIn("## Tokens\n- Bear, 2/2 green creature — Bear\n", text)       # other sections are left alone
+
+    def test_what_can_not_be_swapped_is_refused_and_nothing_changes(self):
+        text, problems = self.swap(("Drake", "Nobody", ""), ("Bear", "Giant", ""), ("Drake", "Boss", ""))
+        self.assertEqual(text, SMALL)
+        self.assertEqual(problems, ["Nobody is not on the list", "Bear is already on the list",
+                                    "Boss is under 'Commander': change the command zone or the sideboard by hand"])
+
+    def test_a_file_that_is_not_grouped_by_type_keeps_its_section(self):
+        text, problems = self.swap(("Drake", "Shared Card", ""), text=deck_text(
+            "Alpha", "Commander · 100 cards", {"Commander": ["Alpha Boss"]}, [(1, "Shared Card"), (98, "Forest")]))
+        self.assertEqual(problems, [])
+        self.assertIn("## Cards (99)\n1 Drake\n98 Forest\n", text)
+        self.assertIn("- 1 Not A Card\n- 2027-01-02 — +Drake / −Shared Card\n", text)
+
+    def test_the_proxies_line_follows_the_swap(self):
+        self.assertIn("- **Proxies:** Drake\n\n## Commander", swap.with_proxies(SMALL, ["Drake"], ["Giant"]))
+        self.assertNotIn("Proxies", swap.with_proxies(SMALL, [], ["Giant"]))
+        self.assertIn("- **Proxies:** Giant; Drake\n", swap.with_proxies(SMALL, ["Drake"], []))
+        bare = SMALL.replace("- **Proxies:** Giant\n", "")
+        self.assertIn("- **Format:** Commander · 100 cards\n- **Proxies:** Drake\n\n## Commander", swap.with_proxies(bare, ["Drake"], []))
+
+
+class PoolAndStats(Case):
+    def test_a_card_fits_by_identity_and_legality(self):
+        self.assertEqual(pool.fits(CARDS["bear"], {"G", "U"}, "commander"), "")
+        self.assertEqual(pool.fits(CARDS["bolt"], {"G", "U"}, "commander"), "R is outside the identity")
+        self.assertEqual(pool.fits(CARDS["ponder"], {"G", "U"}, "commander"), "banned in the format")
+        self.assertEqual(pool.fits(CARDS["bolt"], None, None), "")                # no deck yet: anything goes
+
+    def test_a_deck_in_numbers(self):
+        self.deck("small", SMALL.replace("1 Giant", "1 Giant\n\n## Artifacts (1)\n1 Rock").replace("50 Forest", "49 Forest"))
+        d = load_deck(self.dir / "small.md")
+        s = deck_stats.stats(d, CARDS)
+        self.assertEqual((s["lands"], s["nonland"], round(s["average"], 2)), (96, 3, 3.0))
+        self.assertEqual(dict(s["curve"]), {"2": 2, "5": 1})
+        self.assertEqual(dict(s["symbols"]), {"G": 4, "U": 1})                     # the commander's cost counts
+        self.assertEqual((s["land_sources"]["G"], s["land_sources"]["U"]), (50, 47))
+        self.assertEqual(dict(s["other_sources"]), {"G": 1, "U": 1})               # the Rock's red is outside the identity
+        self.assertTrue(deck_stats.plain_list(d).startswith("Commander\n1 Boss\n\nDeck\n1 Bear\n1 Giant\n1 Rock\n"))
+        self.assertEqual(find_deck(str(self.dir / "small.md"), []).title, "Small")      # a draft outside decks/
+
+    def test_names_as_pasted_with_the_copies_wanted(self):
+        self.assertEqual(pool.wanted(["Commander", "1 Boss", "", "Deck", "10 Forest", "2x Bear", "Drake", "Forest", "# no"]),
+                         [(1, "Boss"), (11, "Forest"), (2, "Bear"), (1, "Drake")])
+
+    def test_the_changelog_says_when_a_card_was_in_the_deck(self):
+        self.assertEqual(changelog_dates(SMALL + "- 2026-02-02 — +Bear / −Drake. Slow.\n  - and Drake again\n", "drake"),
+                         ["2026-02-02"])
+        self.assertEqual(changelog_dates(SMALL, "First"), ["2026-01-01"])
+        self.assertEqual(changelog_dates(SMALL, "Giant"), [])            # the Proxies line is not the changelog
+        log = SMALL + "- 2026-02-02 — +Bear / −Drake. Slow.\n- 2026-03-03 — Weighed Rock against Bolt; In: Bear. Out: Grove\n"
+        self.assertEqual([was_in(log, n) for n in ("Drake", "Rock", "Grove", "Ponder")],
+                         ["cut 2026-02-02", "named in its changelog 2026-03-03", "cut 2026-03-03", ""])
 
 
 class RealData(unittest.TestCase):

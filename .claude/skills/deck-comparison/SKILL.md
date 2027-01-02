@@ -1,6 +1,6 @@
 ---
 name: deck-comparison
-description: Analyse one of the user's decks (mana curve, win conditions, removal and other interaction, card draw, ramp) and propose upgrade directions as card swaps, rendered as a reusable HTML comparison page with Scryfall card images and prices. Use when the user asks to upgrade, improve, compare directions for, or find swaps for a deck in decks/.
+description: Upgrade a precon Commander deck by comparing directions. Analyse the stock list (mana curve, win conditions, interaction, card draw, ramp) and propose two or three upgrade directions as packages of card swaps, written as a spec in comparisons/ and rendered as an HTML comparison page with card images and prices. Use when the user asks to upgrade a precon, compare upgrade directions, pick or apply a direction, or change a comparison page. For single swaps, tuning, reviews and new decks use deck-building instead.
 ---
 
 # Deck upgrade comparison
@@ -38,183 +38,31 @@ things can differ, and `tools/decks.py` is where they are defined:
   bring an upgrade back, remove the line and re-apply the swaps that are still
   wanted (the deck file's changelog lists them in order).
 
-## Every direction is a plan: an engine *and* a way to win
+## Read the principles first
 
-Ten defensible one-for-ones can still be a bad deck. Judge a direction by what
-it does once all ten cards are on the table, not by whether each cut is fair.
-An engine produces advantage; it doesn't end the game. A direction that only
-makes the engine run better can still lose to a deck that just has bigger
-threats, so judge every direction on both: does the engine run, and how does
-the game end?
+`.claude/skills/deck-building/principles.md` holds the rules every package of
+swaps is judged by, and how to find cards. A direction is a package. Read it
+before picking cards; its section names are used below:
 
-Keep a ledger for the stock list **before** choosing cards, and again after the
-swaps. Every direction needs all four columns:
+- **A deck is a plan**: the ledger (enablers, payoffs, support, finishers),
+  kept for the stock list and for every direction.
+- **What counts as a finisher**, and the target of 5–8 across two routes.
+- **Rules for finishers, for the package, for cuts**, and **A multiplier is
+  only worth what it multiplies** (`tools/multipliers.py`).
+- **Finding cards**: the collection first (`tools/pool.py`), then
+  `mcp__mtg-search__search_cards`, then `tools/pool.py --cards` for what is
+  owned and what it costs.
+- **Check cuts against EDHREC.**
 
-- **Enablers** — cards that make the engine fire: extra land drops for a
-  landfall deck, sacrifice outlets for a death-trigger deck, top-deck control
-  for a "cast from the top" commander, mana accelerants, recursion.
-- **Payoffs** — cards that convert those triggers into advantage.
-- **Support** — what keeps the engine alive: protection, evasion, card
-  selection, graveyard hate for your own plan.
-- **Finishers (win conditions)** — cards that turn the advantage into a won
-  game: big or evasive threats that can kill on their own, team-wide pumps or
-  evasion granters (Herald of Secret Streams, Chocobo Knights, Felidar
-  Retreat), drain and burn that scales (Hearthhull, Ob Nixilis, the Fallen),
-  and alternative routes such as mill or rad counters. Group them into
-  **routes** (combat, drain, mill, …).
+Where those rules land in a spec:
 
-### Win conditions are a column, not an afterthought
-
-Counter Blitz's Cheer Every Turn upgrade fixed the engine (Cheer fired every
-turn) but cut Sin, Summon: Magus Sisters and Forgotten Ancient for cheap
-evasive 1/1s. The deck then depended on Herald of Secret Streams, Chocobo Knights and
-Wakka to close, so two removal spells left it attacking with small creatures.
-It took a later review to bring Forgotten Ancient back. Rules:
-
-1. **Count finishers in the stock list and in every direction.** Target
-   **5–8 finishers across at least 2 routes** (see the analysis table). A
-   direction may not end with fewer finishers than stock unless its
-   `win_conditions_note` says why (e.g. a stronger single route replaces two
-   weak ones, or the core package trades a finisher for interaction). Record
-   the count as the `Win conditions` metric; `verify_comparison.py` fails when
-   a direction drops below stock without that note.
-
-   **What counts as a finisher** — use this rule so counts are comparable
-   between decks. Count nonland cards in the 99 (not the commander) that can
-   end a game on their own:
-   - **Threat:** a creature with 5+ power, or one that grows there by itself
-     (Lily Bowen, Managorger Hydra, Forgotten Ancient), that also has evasion
-     (flying, trample, menace, can't be blocked) or is hard to answer
-     (indestructible, ward, returns when it dies). Any creature with 7+ power
-     counts regardless. Self-sacrificing Saga creatures (Summon: Magus
-     Sisters) don't count.
-   - **Team closer:** team-wide evasion or double strike (Herald of Secret
-     Streams, Chocobo Knights, Shuttlecraft Galileo), repeated team pumps
-     (Wakka, Mazirek, Felidar Retreat), extra combats (Moraug), a scaling
-     one-shot team pump (Biomass Mutation, Fangs of Kalonia overloaded), or an
-     army maker that makes two or more bodies, or a 4+ power body, per trigger
-     (Rampaging Baloths, M'Ress, Scute Swarm). One 1/1 per trigger doesn't count.
-   - **Drain or burn:** repeatable damage or life loss to each opponent
-     (Sabotender, Mayhem Devil, Braids) or scaling X damage (Worldsoul's
-     Rage, Walking Ballista).
-   - **Mill:** a repeatable mill engine, in a deck whose plan mills.
-   - **Alternative win:** a card that wins the game outright on a condition
-     the deck meets in normal play (Simic Ascendancy in a +1/+1 counter deck).
-   Support that only makes another card a finisher (a counter doubler, a
-   single-target pump, one-creature evasion like Rikku) doesn't count. List
-   the finishers in the analysis note and the `Win conditions` interaction row
-   so the count can be checked.
-2. **A cut finisher needs a replacement finisher.** If a card going out is in
-   the Finishers column, the same direction must add a finisher, or the count
-   must stay at target. "It's slow" or "it's expensive" is not enough on its own
-   to cut the deck's top end; cut a durdly utility card instead.
-3. **The finisher must use the engine, not compete with it.** Sin, Unending
-   Cataclysm grows by removing counters from your own creatures, which turns
-   off Herald (unblockable only with +1/+1 counters) and Cheer. Forgotten
-   Ancient grows from every spell cast and *hands out* counters, so it feeds
-   the same finishers. Prefer the second kind.
-4. **Don't stack one finisher type.** Three team-evasion enchantments are one
-   route that dies to one enchantment wipe. Mix a resilient single threat, a
-   team-wide closer, and (where the colours allow) a non-combat route.
-5. **Write how it wins in `how_to_play.summary`** naming the actual finishers,
-   and name the board state you need ("Herald plus three creatures with
-   counters"). If you can't write that sentence, the direction has no plan.
-
-Rules that came out of getting this wrong:
-
-1. **Buy the thin column.** Landing Party had ten landfall payoffs and one card
-   that plays an extra land (Exploration), so the payoffs fired once a turn.
-   Adding five *more* payoffs changed nothing; the direction had to buy land
-   drops. If one column is at 8+ and the other at 1, more of the fat column is
-   win-more, however good the individual cards are.
-2. **Ask what the commander needs and whether the direction supplies it.**
-   Spock needs the top card to be known, needs to survive, and needs to connect
-   — the stock list gave him none of the three. A direction whose plan dies to
-   one removal spell or one blocker is not a plan.
-3. **Cards that fill two columns are the best slots.** Mole Man, Moloid Master
-   is a land-drop enabler *and* a landfall payoff; Penance is top-deck control
-   *and* a free cast.
-4. **Check the package against itself.** Whispersilk Cloak grants shroud, which
-   locks out your own Aqueous Form — Swiftfoot Boots (hexproof) was correct. A
-   second "cast from the top" effect competes with the commander for the same
-   card rather than supporting him.
-5. **Say how it loses.** If a direction folds when the commander is answered
-   twice, or when its one or two finishers are removed, put that in the `pitch`
-   and only recommend it to a user who wants that build.
-6. **Engine cards don't outrank finishers.** When choosing between another
-   payoff for an engine that already works and keeping a finisher, keep the
-   finisher. More engine on top of a working engine is win-more.
-7. **A cut can weaken the cards that stay.** World Shaper runs 15 cards that
-   can only fetch basic lands (fetch lands, Harrow, Planar Engineering, Horizon
-   Explorer, …), wanting about 22 basics from the 14 in the deck. Cutting a
-   Forest for Echoing Deeps would have made every one of them worse; Llanowar
-   Wastes, a painland none of them can find, was the right slot. Before you
-   pick a cut, ask what in the deck **searches for it, counts it, or names its
-   type** ("basic land", "Forest card", "Desert", "Vulcan", "Zombie"), and
-   whether it is an **enabler or payoff of an engine** the deck runs (land
-   sacrifice, landfall, mill). Prefer a cut nothing else depends on, unless
-   dropping that mechanic is the point: a direction can change what the deck
-   does, and then the dependants should go too (cut them or list them as next
-   cuts), not just lose their support.
-8. **A multiplier is only worth what it multiplies in this deck.** Doubling
-   Season was first rated "high" for both World Shaper and Landing Party. In
-   World Shaper it doubles 5/5s, 4/4s, 5/3s and X/Xs (Omnath, Titania, both
-   Baloths, Formless Genesis) and Hearthhull's station counters, so each trigger
-   gains a big body. In Landing Party most tokens are 1/1 Officers, Moloids and
-   Insects, so each trigger gains a 1/1, which is no better than Hardened
-   Scales. Neither deck's drain is doubled: life loss and damage aren't tokens
-   or counters. Before you rate a token, counter, trigger or damage doubler,
-   run `python3 tools/multipliers.py decks/<deck>.md "<card>"` and read:
-   - **what it multiplies, by size**: a doubled 5/5 adds a 5/5, a doubled 1/1
-     adds a 1/1. "+1 per event" effects (Hardened Scales, Peregrin Took) are
-     worth the number of events, not their size;
-   - **what it makes worse**: counters you don't want doubled (Baloth Prime
-     enters with 12 stun counters under Doubling Season);
-   - **what it doesn't touch**: name the deck's main win route and say whether
-     the multiplier reaches it ("doesn't double the drain; gets Hearthhull to
-     8 a turn sooner").
-   Then state the gain as what one typical trigger gains ("two 5/5s and a 5/3
-   become six bodies, 15 → 30 power"), not as "doubles everything".
-
-### Search by role, never by memory
-
-Name the role you need, then search for it. Card names recalled from memory
-skew to famous cards that don't fit the curve or the budget.
-
-- `mcp__mtg-search__search_cards` when it is running; otherwise Scryfall search
-  with `order=edhrec`, filtered to the commander's identity and your budget:
-  - extra land drops: `f:commander id<=WUG o:"additional land" -t:land`
-  - land recursion: `f:commander id<=WUG o:"play lands from your graveyard"`
-  - top control: `f:commander id<=WUG o:"top card of your library" -t:instant -t:sorcery`
-  - protection: `f:commander id<=WUG t:artifact (o:"hexproof" or o:"shroud") cmc<=3`
-  - evasion: `f:commander id<=WUG o:"can't be blocked" cmc<=3`
-  - team finishers: `f:commander id<=WUG (o:"creatures you control get" or o:"creatures you control gain" or o:"double strike")`
-  - drain finishers: `f:commander id<=BRG o:"each opponent loses"`
-  - putting a card back on top: `o:"on top of your library" owner:"its owner's library"`
-    — then read the **cost**: Penance's is free, Conch Horn's sacrifices itself.
-- Price every candidate from `.cache/card-index.json` before it goes in a spec.
-- Say in the review which search produced a non-obvious pick, so the reasoning
-  is checkable later.
-
-### Check cuts against EDHREC
-
-Before cutting a card, check how often decks with the same commander play it:
-`https://json.edhrec.com/pages/commanders/<slug>.json` (slug: lowercase name,
-punctuation dropped, spaces as hyphens, e.g. `tidus-yunas-guardian`). For each
-card in `container.json_dict.cardlists[].cardviews[]`, `num_decks /
-potential_decks` is its inclusion rate and `synergy` how much more it shows up
-here than in other decks of those colours. Read it as a sanity check, not a
-ranking: most lists for a precon commander are near-stock, so every precon card
-looks popular.
-
-- Cutting a card that is in **≥ 60%** of that commander's decks needs a reason
-  in its `why` that EDHREC can't see (it works against this direction, a
-  strictly better card replaces it).
-- When two cards are equally weak on paper, cut the one with the lower
-  inclusion rate. That's how Counter Blitz kept Gatta and Luzzu (60%) and cut
-  Summoner's Sending (25%) instead.
-- Don't treat a low rate as a reason to cut on its own: new cards (Loading Zone,
-  12%) haven't been picked up yet.
+| Rule | In the spec |
+|---|---|
+| Count finishers before and after | the `Win conditions` metric and its interaction row, which lists them; `verify_comparison.py` fails when a direction drops below stock without a `win_conditions_note` saying why |
+| Write how it wins | `how_to_play.summary`, naming the finishers and the board |
+| Say how it loses | the direction's `pitch` |
+| A cut something else depends on | the swap's `dependency_note`, or pick another cut |
+| A cut EDHREC says most decks keep | the swap's `why` |
 
 ## Scryfall data (local only)
 
@@ -237,8 +85,11 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
 
 ## Steps
 
-1. **Load the deck.** Read `decks/<deck>.md`. Also call `mcp__mtg-search__get_deck`
-   with the deck's card list or precon name; its output gives roles for each card.
+1. **Load the deck.** Read `decks/<deck>.md` and run
+   `python3 tools/deck_stats.py "<Deck>"` (types, curve, colours). Call
+   `mcp__mtg-search__get_deck` with the output of `deck_stats.py "<Deck>"
+   --list` (or the precon's name) and `format`: it gives a role for each
+   card, which is how to count the categories below.
 
 2. **Analyse the stock list.** The build script computes the curve; you supply
    the judgement:
@@ -270,10 +121,10 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
      direction then gets `10 − len(core)` swaps of its own.
    - Cut the weakest cards first: cards that cost too much for their effect,
      do nothing on the board, or work against the direction. Finishers are not
-     "weakest" just because they're expensive; see rule 2 under **Win
-     conditions are a column**.
-   - Design each direction as one plan (see **Every direction is a plan**
-     above): write down the enablers, the payoffs, the support and the
+     "weakest" just because they're expensive; see rule 2 under **Rules for
+     finishers** in `principles.md`.
+   - Design each direction as one plan (see **A deck is a plan** in
+     `principles.md`): write down the enablers, the payoffs, the support and the
      finishers it needs, then choose cards that fill the gaps in the stock
      ledger. If the six direction cards don't reference each other, it's still
      a card list; if none of them is or feeds a finisher, it's an engine with no
@@ -290,13 +141,17 @@ file, reduced to `.cache/card-index.json`. The cache is **not in git**
    because prices drift between the weekly refreshes. Prefer cheap
    functional reprints, e.g. Ramunap Excavator over Crucible of Worlds.
 
-5. **Find cards with the tools, not from memory.** Search by role (see **Search
-   by role** above). With `mcp__mtg-search__search_cards`, set `color_identity`
-   and `format="commander"` and send 2–4 queries worded like rules text; without
-   it, use Scryfall search syntax. Check any card you name from memory against
-   Scryfall before it reaches the spec. For a token, counter, trigger or
+5. **Find cards with the tools, not from memory** (**Finding cards** in
+   `principles.md`): `python3 tools/pool.py "<Deck>"` for loose cards first,
+   then `mcp__mtg-search__search_cards` with `color_identity` and
+   `format="commander"`, one need per call, one or two queries worded like
+   rules text; then `python3 tools/pool.py --cards … --deck "<Deck>"` for what is
+   owned and what the rest costs. A card with a loose copy gets
+   `"owned": true` on its swap. Read every card's whole text
+   before it reaches the spec (`pool.py` prints it; `mcp__mtg-search__get_card`
+   for a card seen only in search results). For a token, counter, trigger or
    damage doubler, run `tools/multipliers.py` against the deck before you rate
-   it (rule 8 under **Every direction is a plan**).
+   it (**A multiplier is only worth what it multiplies** in `principles.md`).
    Don't add Game Changers unless the user wants a higher bracket, and below
    bracket 4 never add a Permanent Fast Mana Game Changer, a card that
    completes a two-card combo, or a second extra-turn card (see **Brackets**).
@@ -350,8 +205,8 @@ creatures.
    deck's finishers? If either is yes, cut a different card, or (for a
    finisher) make sure the direction adds one back. Check its EDHREC inclusion
    rate (see **Check cuts against EDHREC**). Record the reason in the swap's
-   `why`. Then ask **what else needs it** (rule 7 under **Every direction is
-   a plan**): the cards that search for it or name its subtypes, and the
+   `why`. Then ask **what else needs it** (rule 1 under **Rules for cuts** in
+   `principles.md`): the cards that search for it or name its subtypes, and the
    engine side it sits on. `verify_comparison.py` lists these mechanically
    (step 4). For each flag, decide which it is and say so in the swap's
    `"dependency_note"`: an accepted cost ("keeps the only red source"), or a
@@ -451,66 +306,58 @@ mass-entry text) and `buylists/README.md` (combined total). Apply the swaps to
 `decks/<deck>.md` only once the user has the cards.
 
 When the user says they bought the cards:
-1. Append one row per card to `inventory.csv`
-   (`Count,Name,Set,Number,Location,Source,Acquired,Notes`) with Location
-   `Loose`. Set is the Scryfall set code of the printing bought and Number its
-   collector number when the set has several versions of the card (showcase,
-   borderless, extended art): ask the user for the printing on the order
-   rather than guess, and leave Set empty when they don't know
-   (`python3 tools/printings.py "<card>"` lists the candidates). The site
-   shows the printing recorded here. Source is the shop (e.g.
-   `Cardmarket`), Acquired the date, Notes `for <Deck> (<direction>), replaces
-   <card>`. Never remove rows for cut cards; they're still owned.
+1. Add them to the inventory with `python3 tools/add_cards.py <list> --source
+   <Shop> --notes "for <Deck> (<direction>)"` (the **collection** skill: the
+   printing comes from the order, never a guess). Rows for cut cards stay;
+   they're still owned.
 2. Apply the swaps to the deck file:
    `python3 tools/apply_direction.py comparisons/<deck>-upgrades.json <direction-id>`
    (reads the spec's `deck`, normally the stock snapshot in `decks/precon/`,
-   and writes `decks/<deck>.md` with a changelog entry).
-3. `python3 tools/sync_inventory.py` to update the Location column (the new
-   cards move into the deck's box, cut cards become `Loose`). It must report
-   no `warning:` lines. A copy is in one place and sync never takes a card
-   out of a deck that lists it, so a warning means two decks list the same
-   single copy. Then `python3 tools/check_inventory.py` must pass: it checks
-   every deck holds its whole list and is legal in its format.
-4. `python3 tools/tokens.py` to rewrite each deck file's `## Tokens` section:
-   the tokens the deck now makes that its precon didn't come with.
-   `apply_direction.py` does this itself; run it after any swap made by hand.
+   and writes `decks/<deck>.md` with a changelog entry and its Tokens
+   section).
+3. `python3 tools/sync_inventory.py` moves the copies: the new cards into the
+   deck's box, the cut cards to `Loose`. A `warning:` line means the deck
+   lists a card its box can't get: the only copy is in another deck, or it
+   isn't owned. Then `python3 tools/check_inventory.py` must pass.
 
 ## Every deck change goes in the comparison
 
 The deck page on the website, built from the spec, is where the user reads
-what their deck is and why. A swap made only in `decks/<deck>.md` (a card from
-a booster, a review fix, a card brought back from the precon) is invisible
-there, which is how Counter Blitz ended up two swaps ahead of its own
-comparison. Whenever you change a deck file, in the same commit:
+what their deck is and why. A swap made only in `decks/<deck>.md` is
+invisible there, which is how Counter Blitz ended up two swaps ahead of its
+own comparison. So a swap after the direction was applied (a card from a
+booster, a review fix, a card brought back from the precon) is made with
 
-1. Record the swap in the spec's `deck_changes` (`date`, `in`, `out`, `why`).
-   The deck page's **History** lists it under its date. While its card stays
-   in the deck, the **Swaps** overview shows its `why` as the reason the card
-   is there, so write the why about the card going in. If the swap brings back
-   a card an earlier swap cut, reword that earlier swap's why too: it is now
-   shown next to whatever precon card its card ends up replacing.
-2. If a swap in the picked direction was recommended but isn't bought or
-   applied yet, mark it `"pending": true` instead of leaving it looking done.
-   A `deck_changes` entry takes `"pending": true` too: a swap that is decided
-   but not made (the deck file still has the old card). The deck page shows it
-   as Planned, and the verifier checks that it fits the deck as it is.
-3. Keep `played_deck` pointing at `decks/<deck>.md`.
-   Run `python3 tools/tokens.py` so the deck file's `## Tokens` section (shown
-   under the decklist on the deck page) matches the new list.
-4. Rebuild the page and run `verify_comparison.py`. It fails unless the stock
-   list plus the core, the picked direction (minus pending swaps) and
+```
+python3 tools/swap.py "<Deck>" --in "Card In" --out "Card Out" --why "…"
+```
+
+which writes the deck file, its changelog, the spec's `deck_changes`, the
+Tokens section and the inventory in one go (the **deck-building** skill has
+the workflow around it). What the tool can't do for you:
+
+1. **Write the why about the card going in.** While the card stays in the
+   deck, the **Swaps** overview shows it as the reason the card is there. If
+   the swap brings back a card an earlier swap cut, reword that earlier
+   swap's why too: it is now shown next to whatever precon card its card ends
+   up replacing.
+2. **A swap that is decided but not made** goes in the spec by hand with
+   `"pending": true` (in the picked direction or in `deck_changes`). The deck
+   page shows it as Planned, and the verifier checks that it fits the deck
+   as it is. Remove the flag when `swap.py` makes it.
+3. **Rebuild the page and run `verify_comparison.py`.** It fails unless the
+   stock list plus the core, the picked direction (minus pending swaps) and
    `deck_changes` reproduces the played deck card for card. Changes apply in
    date order: those dated after `bracket3.applied` come after the package
    (so a later change may bring back a card the package cut), and a package
    is checked against the deck as it was on its `applied` or `declined` date.
-5. If the swap takes out a card that the picked direction's `how_to_play`
-   (or an applied package's `notes`) names, rewrite that point. The deck page
-   strikes through card names that have left the deck, but the guide is what
-   the user plays from, so it should describe the deck as it is.
+4. **Keep the guide true.** If the swap takes out a card that the picked
+   direction's `how_to_play` (or an applied package's `notes`) names, rewrite
+   that point. The deck page strikes through card names that have left the
+   deck, but the guide is what the user plays from.
 
-This also applies to one-off swaps that never went through the three-direction
-workflow. The changelog in the deck file and `deck_changes` in the spec say the
-same thing; write both.
+A shelved spec is not written to: the deck is the stock list for now and
+`swap.py` records such a swap in the changelog only.
 
 ## Brackets
 

@@ -105,7 +105,8 @@ FORMATS = {f.name.lower(): f for f in (
     Format("Oathbreaker", 60, command={"Oathbreaker": (1, 2), "Signature Spell": (1, 2)}, leaders="Oathbreaker",
            legality="oathbreaker", types={"Oathbreaker": ("Planeswalker",), "Signature Spell": ("Instant", "Sorcery")},
            paired=("Oathbreaker", "Signature Spell"),
-           note="One Signature Spell for each Oathbreaker; two Oathbreakers only with partner."),
+           note="The Oathbreaker is a planeswalker and sets the colour identity; the Signature Spell is an instant or "
+                "sorcery inside it. One Signature Spell for each Oathbreaker; two Oathbreakers only with partner."),
     Format("Brawl", 100, command={"Commander": (1, 2)}, leaders="Commander", legality="brawl", life=25),
     Format("Standard Brawl", 60, command={"Commander": (1, 1)}, leaders="Commander", legality="standardbrawl", life=25),
     Format("Pauper Commander", 100, command={"Commander": (1, 2)}, leaders="Commander", legality="paupercommander",
@@ -119,6 +120,43 @@ LEGALITIES = sorted({f.legality for f in FORMATS.values() if f.legality})
 
 
 # ---------------------------------------------------------------- deck files
+
+def changelog_mentions(text, name):
+    """Where a deck file's changelog names `name`, oldest first: [(day, cut, words)].
+
+    A card that isn't on the list but is named there was cut (`cut`: the entry has it after a minus sign), or
+    weighed and left out. `words` is the entry around the name, for a reader to see which."""
+    if "## Changelog" not in text:
+        return []
+    found, day = [], None
+    want = re.compile(r"(?<![\w'’])" + re.escape(name) + r"(?![\w'’])", re.I)
+    for ln in text.split("## Changelog", 1)[1].splitlines():
+        m = re.match(r"- (\d{4}-\d{2}-\d{2})", ln)
+        if m:
+            day = m.group(1)
+        elif ln.startswith("## "):
+            break
+        for hit in want.finditer(ln) if day else []:
+            a, b = max(0, hit.start() - 90), min(len(ln), hit.end() + 150)
+            words = ("…" if a else "") + ln[a:b].strip() + ("…" if b < len(ln) else "")
+            lead = ln[:hit.start()]
+            listed = lead.rfind("Out:")             # "Out: A, B, C (why)": a list runs until its first bracket
+            cut = lead.rstrip().endswith("−") or listed >= 0 and "(" not in lead[listed:] and "In:" not in lead[listed:]
+            found.append((day, cut, words))
+    return found
+
+
+def changelog_dates(text, name):
+    """The days on which a deck file's changelog names `name`, oldest first."""
+    return list(dict.fromkeys(day for day, _, _ in changelog_mentions(text, name)))
+
+
+def was_in(text, name):
+    """"cut 2027-01-01" or "named in its changelog 2027-01-01" for a card the deck's changelog knows, else ""."""
+    hits = changelog_mentions(text, name)
+    cuts = [day for day, cut, _ in hits if cut]
+    return f"cut {cuts[-1]}" if cuts else f"named in its changelog {hits[-1][0]}" if hits else ""
+
 
 @dataclass
 class Deck:
@@ -226,9 +264,14 @@ def all_decks(deck_dir=DECK_DIR):
 
 
 def find_deck(name, decks):
-    """The deck called `name` (its title, its file name or a path to it), or None."""
+    """The deck called `name` (its title, its file name or a path to it), or None.
+
+    A path to a deck file outside decks/ is read too: a draft of a deck that isn't built yet."""
     k = key(Path(name).stem if name.endswith(".md") else name)
-    return next((d for d in decks if k in (key(d.title), key(d.slug))), None)
+    found = next((d for d in decks if k in (key(d.title), key(d.slug))), None)
+    if found is None and name.endswith(".md") and Path(name).is_file():
+        return load_deck(Path(name).resolve())
+    return found
 
 
 # ---------------------------------------------------------------- rules

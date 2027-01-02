@@ -45,7 +45,8 @@ GOOD_SET_TYPES = {"core", "expansion", "commander", "masters", "draft_innovation
 
 # ---------------------------------------------------------------- card index
 
-INDEX_SCHEMA = 4      # 2: colour identity and format legalities (tools/decks.py). 3: every printing (tools/printings.py)
+INDEX_SCHEMA = 5      # 2: colour identity and format legalities (tools/decks.py). 3: every printing (tools/printings.py)
+#                       5: rules text and the mana a card makes (tools/pool.py, tools/deck_stats.py)
 IMAGE_HOST = "https://cards.scryfall.io"
 
 
@@ -68,6 +69,16 @@ def print_entry(card):
             "paper": int("paper" in card.get("games", [])),
             "finishes": card.get("finishes") or [], "promo_types": card.get("promo_types") or [],
             "uri": card.get("scryfall_uri", "").split("?")[0]}
+
+
+def rules(card):
+    """What a card says and makes: its rules text (both faces, " // " between them), power/toughness or
+    loyalty, and the colours of mana it can produce."""
+    faces = card.get("card_faces") or []
+    text = card.get("oracle_text") or " // ".join(f.get("oracle_text", "") for f in faces)
+    first = card if "power" in card or "loyalty" in card else (faces[0] if faces else {})
+    stats = f"{first['power']}/{first['toughness']}" if "power" in first else first.get("loyalty") or ""
+    return {"oracle_text": text, "stats": stats, "produced_mana": card.get("produced_mana") or []}
 
 
 def legalities(card):
@@ -118,6 +129,7 @@ def build_index():
                     "game_changer": card.get("game_changer", False),
                     "color_identity": card.get("color_identity") or [],
                     "legalities": legalities(card),
+                    **rules(card),
                 }
                 if playable:
                     real.add(k)
@@ -184,6 +196,7 @@ def api_entry(card):
         "game_changer": bool(card.get("game_changer", False)),
         "color_identity": card.get("color_identity") or [],
         "legalities": legalities(card),
+        **rules(card),
         "usd": usd, "eur": eur,
         "usd_set": card.get("set_name") if usd is not None else None,
         "eur_set": card.get("set_name") if eur is not None else None,
